@@ -128,7 +128,7 @@ input::placeholder{color:#6b6f76}
     </div>
 
     <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; background: #ffffff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
+      <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
           <div style="min-width: 0">
             <div style="font-size: 13px; font-weight: 600; color: {{ card.tagColor }}">{{ card.tag }}</div>
@@ -137,6 +137,17 @@ input::placeholder{color:#6b6f76}
           <button onClick="{{ closeCard }}" aria-label="Stäng" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #eef0f3; font-size: 18px; color: #10151c">×</button>
         </div>
         <div style="font-size: 14px; line-height: 1.4; margin-top: 4px; color: #333a44">{{ card.body }}</div>
+        <sc-if value="{{ card.hasCap }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 10px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600"><span>{{ card.capText }}</span><span style="color: #0e5a36">{{ card.capFree }}</span></div>
+            <div style="margin-top: 4px; height: 8px; border-radius: 999px; background: #eceef1; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{ card.capBar }}; background: {{ card.capColor }}"></div></div>
+          </div>
+        </sc-if>
+        <div style="margin-top: 8px; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 10px; row-gap: 3px; font-size: 13px; line-height: 1.35">
+          <sc-for list="{{ card.facts }}" as="f" hint-placeholder-count="4">
+            <span style="color: #5b6068">{{ f.k }}</span><span style="color: #10151c; font-weight: 500">{{ f.v }}</span>
+          </sc-for>
+        </div>
         <sc-if value="{{ card.canRoute }}" hint-placeholder-val="{{ true }}">
           <a href="Vag.dc.html" style="margin-top: 10px; display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 16px; background: #10151c; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Visa väg dit</a>
         </sc-if>
@@ -184,18 +195,30 @@ class Component extends DCLogic {
       threat: { label: 'Hot och varningar', bg: '#d7261e', fg: '#ffffff', border: '#ffffff', dot: '#d7261e' }
     };
     const PTS = [
-      { id: 's1', type: 'shelter', x: 146, y: 248, name: 'Skyddsrum Katarina', body: '420 platser · 600 m bort · öppet nu. Ta med vatten, mediciner och laddare.' },
-      { id: 's2', type: 'shelter', x: 180, y: 280, name: 'Skyddsrum Liljeholmen', body: '650 platser · 1,4 km bort · öppet nu.' },
-      { id: 's3', type: 'shelter', x: 76, y: 356, name: 'Skyddsrum Möllevången, Malmö', body: '300 platser · öppet vid flyglarm.' },
-      { id: 's4', type: 'shelter', x: 62, y: 300, name: 'Skyddsrum Gårda, Göteborg', body: '500 platser · öppet vid flyglarm.' },
-      { id: 'w1', type: 'water', x: 138, y: 276, name: 'Nödvatten Hornstull', body: 'Tankbil kl. 08–20 · 900 m bort. Ta med egna dunkar, max 20 liter per person.' },
-      { id: 'w2', type: 'water', x: 138, y: 222, name: 'Nödvatten Gävle centrum', body: 'Tankbil kl. 10–18.' },
-      { id: 'm1', type: 'med', x: 178, y: 246, name: 'Akutmottagning city', body: 'Öppen · väntetid ca 40 min · 2,1 km bort. Ring 112 vid livsfara.' },
-      { id: 'm2', type: 'med', x: 184, y: 150, name: 'Sjukhus Umeå', body: 'Öppet för akuta fall.' },
-      { id: 'r1', type: 'meet', x: 122, y: 262, name: 'Återsamlingsplats Eriksdalsbadet', body: 'Här kan du få information, mat och hjälp att hitta anhöriga.' },
-      { id: 't1', type: 'threat', x: 160, y: 312, name: 'Drönarobservation, Gotland', body: 'Flera drönare rapporterade kl. 14.31. Håll dig inomhus inom det markerade området.' },
-      { id: 't2', type: 'threat', x: 214, y: 262, name: 'Skadad sjökabel', body: 'Störningar i tele- och datatrafik kan förekomma i regionen.' },
-      { id: 't3', type: 'threat', x: 192, y: 388, name: 'Störd GPS-signal', body: 'Navigering i båt och flyg kan visa fel position i området.' }
+      { id: 's1', type: 'shelter', x: 146, y: 248, name: 'Skyddsrum Katarina', body: 'Bergrum under Katarinaberget. Ingång från gården, skylt med blå triangel på orange botten.', cap: 420, used: 310,
+        facts: [['Öppet', 'Dygnet runt vid flyglarm'], ['Avstånd', '600 m · ca 8 min'], ['Tillgängligt', 'Hiss och ramp vid ingång B'], ['Husdjur', 'Tillåtna i bur eller koppel'], ['Finns', 'Toalett, vatten, filtar, första hjälpen'], ['Ta med', 'Mediciner, laddare, id-handling']] },
+      { id: 's2', type: 'shelter', x: 180, y: 280, name: 'Skyddsrum Liljeholmen', body: 'Under parkeringshuset. Skyddsrumsvärd finns på plats.', cap: 650, used: 140,
+        facts: [['Öppet', 'Dygnet runt vid flyglarm'], ['Avstånd', '1,4 km · ca 18 min'], ['Tillgängligt', 'Ramp, ingen hiss'], ['Husdjur', 'Tillåtna i bur'], ['Finns', 'Toalett, vatten, filtar'], ['Ta med', 'Mediciner, laddare, varma kläder']] },
+      { id: 's3', type: 'shelter', x: 76, y: 356, name: 'Skyddsrum Möllevången, Malmö', body: 'Källare under skolan.', cap: 300, used: 0,
+        facts: [['Öppet', 'Öppnas vid flyglarm'], ['Tillgängligt', 'Hiss'], ['Husdjur', 'Ej tillåtna'], ['Finns', 'Toalett, vatten']] },
+      { id: 's4', type: 'shelter', x: 62, y: 300, name: 'Skyddsrum Gårda, Göteborg', body: 'Bergrum vid Gårdatorget.', cap: 500, used: 0,
+        facts: [['Öppet', 'Öppnas vid flyglarm'], ['Tillgängligt', 'Ramp'], ['Husdjur', 'Tillåtna i bur'], ['Finns', 'Toalett, vatten, filtar']] },
+      { id: 'w1', type: 'water', x: 138, y: 276, name: 'Nödvatten Hornstull', body: 'Tankbil från kommunen. Vattnet är drickbart direkt.',
+        facts: [['Öppet', 'Kl. 08–20'], ['Avstånd', '900 m · ca 12 min'], ['Mängd', 'Max 20 liter per person'], ['Kö just nu', 'Ca 15 min'], ['Ta med', 'Rena dunkar med lock'], ['Påfyllning', 'Nästa tankbil kl. 16']] },
+      { id: 'w2', type: 'water', x: 138, y: 222, name: 'Nödvatten Gävle centrum', body: 'Tankbil på Stortorget.',
+        facts: [['Öppet', 'Kl. 10–18'], ['Mängd', 'Max 20 liter per person'], ['Ta med', 'Egna dunkar']] },
+      { id: 'm1', type: 'med', x: 178, y: 246, name: 'Akutmottagning city', body: 'Ring 112 vid livsfara. Ring 1177 för råd om det inte är akut.',
+        facts: [['Öppet', 'Dygnet runt'], ['Väntetid', 'Ca 40 min'], ['Avstånd', '2,1 km'], ['Tar emot', 'Akuta skador och sjukdom'], ['Tillgängligt', 'Hiss, rullstol finns']] },
+      { id: 'm2', type: 'med', x: 184, y: 150, name: 'Sjukhus Umeå', body: 'Akutmottagningen tar emot akuta fall.',
+        facts: [['Öppet', 'Dygnet runt'], ['Väntetid', 'Ca 1 h']] },
+      { id: 'r1', type: 'meet', x: 122, y: 262, name: 'Återsamlingsplats Eriksdalsbadet', body: 'Hit kan du gå för information, mat och värme, och för att hitta anhöriga.',
+        facts: [['Öppet', 'Dygnet runt'], ['Avstånd', '1,1 km · ca 14 min'], ['Erbjuder', 'Mat, värme, laddning av telefon'], ['Hjälp', 'Krisstöd och hjälp att hitta anhöriga']] },
+      { id: 't1', type: 'threat', x: 160, y: 312, name: 'Drönarobservation, Gotland', body: 'Håll dig inomhus inom det markerade området.',
+        facts: [['Rapporterat', 'Kl. 14.31'], ['Område', 'Ca 20 km runt Visby'], ['Råd', 'Stanna inomhus, dela inte bilder']] },
+      { id: 't2', type: 'threat', x: 214, y: 262, name: 'Skadad sjökabel', body: 'Störningar i tele- och datatrafik kan förekomma.',
+        facts: [['Rapporterat', 'Kl. 11.05'], ['Påverkan', 'Långsammare internet i regionen'], ['Råd', 'Ladda ner offline-kartan']] },
+      { id: 't3', type: 'threat', x: 192, y: 388, name: 'Störd GPS-signal', body: 'Navigering i båt och flyg kan visa fel position.',
+        facts: [['Sedan', 'I morse'], ['Påverkan', 'GPS i båt, flyg och mobil'], ['Råd', 'Använd sjökort och kompass till sjöss']] }
     ];
     const z = s.zoom;
     const visible = PTS.filter(p => s.on[p.type] && (crisis || p.type !== 'threat'));
@@ -213,7 +236,13 @@ class Component extends DCLogic {
     const selP = PTS.find(p => p.id === s.sel && visible.includes(p));
     let card = null;
     if (s.answer) card = { tag: 'Assistenten svarar', tagColor: '#1f4fd1', title: s.answer.title, body: s.answer.body, canRoute: !!s.answer.to };
-    else if (selP) card = { tag: T[selP.type].label, tagColor: selP.type === 'threat' ? '#b81e17' : '#4a5160', title: selP.name, body: selP.body, canRoute: selP.type !== 'threat' };
+    else if (selP) {
+      const pct = selP.cap ? Math.round(selP.used / selP.cap * 100) : 0;
+      card = { tag: T[selP.type].label, tagColor: selP.type === 'threat' ? '#b81e17' : '#4a5160', title: selP.name, body: selP.body, canRoute: selP.type !== 'threat',
+        facts: (selP.facts || []).map(f => ({ k: f[0], v: f[1] })), hasCap: !!selP.cap,
+        capText: selP.cap ? (selP.used ? selP.used + ' av ' + selP.cap + ' platser upptagna' : selP.cap + ' platser · tomt just nu') : '',
+        capFree: selP.cap ? (selP.cap - selP.used) + ' lediga' : '', capBar: pct + '%', capColor: pct > 85 ? '#d7261e' : (pct > 60 ? '#e07b00' : '#16a05a') };
+    }
     const now = new Date();
     const hhmm = String(now.getHours()).padStart(2, '0') + '.' + String(now.getMinutes()).padStart(2, '0');
     return {
@@ -244,7 +273,7 @@ class Component extends DCLogic {
         let p = 0;
         const t = setInterval(() => { p += 10; if (p >= 100) { clearInterval(t); this.setState({ dl: 'done', pct: 100 }); } else this.setState({ pct: p }); }, 200);
       },
-      hasCard: !!card, card: card || { tag: '', tagColor: '#000', title: '', body: '', canRoute: false },
+      hasCard: !!card, card: Object.assign({ tag: '', tagColor: '#000', title: '', body: '', canRoute: false, facts: [], hasCap: false, capText: '', capFree: '', capBar: '0%', capColor: '#16a05a' }, card || {}),
       closeCard: () => this.setState({ sel: null, answer: null, routed: false }),
       route: () => this.setState({ routed: true }),
       routeLabel: s.routed ? 'Vägbeskrivning startad (simulerad)' : 'Visa väg dit',
