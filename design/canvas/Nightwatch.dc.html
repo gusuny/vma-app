@@ -79,10 +79,9 @@ class Component extends DCLogic {
       summary: '• Flyglarm 02.14–02.51 i Stockholms län. Det är avblåst.\n• Hela familjen markerade OK under natten.\n• Strömavbrott på Södermalm sedan 04.30, nödvatten öppnar 08.00 vid Hornstull.',
       rows: [
         { k: 'Larm', v: 'Inga aktiva larm just nu', dot: '#5fbf87' },
-        { k: 'Familjen', v: '4 av 4 är OK · senast Lisa 02.55', dot: '#5fbf87' },
+        { k: 'Familjen', v: '4 av 4 är OK', dot: '#5fbf87' },
         { k: 'Ström och vatten', v: 'Strömavbrott sedan 04.30 · nödvatten 08–20, 900 m', dot: '#e0a050' },
-        { k: 'Närmaste skyddsrum', v: 'Skyddsrum Katarina, 600 m · öppet', dot: '#8a8274' },
-        { k: 'Batteri', v: '34 % · räcker ca 2 dygn i Nightwatch', dot: '#8a8274' }
+        { k: 'Närmaste skyddsrum', v: 'Skyddsrum Katarina, 600 m · öppet', dot: '#8a8274' }
       ],
       alarmOn: s.alarm, swBg: s.alarm ? '#3f8f63' : '#3a362f', knob: s.alarm ? '23px' : '3px',
       toggleAlarm: () => this.setState({ alarm: !s.alarm }),
