@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Närkanal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f4fd1}a:hover{color:#163a9c}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+input::placeholder{color:#6b6f76}
+@keyframes wave{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wave{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 18px 16px 10px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <div style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px">Närkanal</div>
+      <span style="font-size: 13px; font-weight: 600; color: #0e5a36; background: #e6f3ea; border-radius: 999px; padding: 4px 10px">Utan mobilnät</span>
+    </div>
+    <div style="font-size: 14px; color: #4a5160; margin-top: 2px">Kvarteret Katarina · 6 telefoner i närheten</div>
+    <div style="display: flex; background: #eef0f3; border-radius: 999px; padding: 3px; margin-top: 12px">
+      <button onClick="{{ tabVoice }}" aria-pressed="{{ isVoice }}" style="flex: 1; border: 0; border-radius: 999px; height: 38px; font-size: 15px; font-weight: 600; background: {{ vBg }}; color: #10151c">Röst</button>
+      <button onClick="{{ tabText }}" aria-pressed="{{ isText }}" style="flex: 1; border: 0; border-radius: 999px; height: 38px; font-size: 15px; font-weight: 600; background: {{ tBg }}; color: #10151c">Meddelanden</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isVoice }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 16px 12px; gap: 10px">
+      <div style="flex: 1; min-height: 0; overflow-y: auto">
+        <sc-for list="{{ clips }}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eceef1">
+            <div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: {{ c.bg }}; color: #ffffff; display: grid; place-items: center">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg>
+            </div>
+            <div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 15px">{{ c.who }}</div><div style="font-size: 13px; color: #5b6068">{{ c.what }}</div></div>
+            <span style="flex: none; font-size: 13px; color: #5b6068; white-space: nowrap">{{ c.len }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px">
+        <button onClick="{{ talk }}" aria-pressed="{{ talking }}" aria-label="Håll inne för att prata" style="position: relative; width: 120px; height: 120px; border-radius: 50%; border: 0; background: {{ pttBg }}; color: #ffffff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(31,79,209,.35)">
+          <sc-if value="{{ talking }}" hint-placeholder-val="{{ false }}"><span class="wave" style="position: absolute; inset: 0; border-radius: 50%; border: 4px solid #c71f18; animation: wave 1s ease-out infinite"></span></sc-if>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+        </button>
+        <div style="font-size: 14px; font-weight: 600; color: #333a44">{{ pttText }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isText }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 16px 12px; gap: 10px">
+      <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ texts }}" as="t" hint-placeholder-count="3">
+          <div style="align-self: {{ t.align }}; max-width: 290px">
+            <div style="font-size: 12px; font-weight: 600; color: #5b6068; margin-bottom: 2px; text-align: {{ t.ta }}">{{ t.who }}</div>
+            <div style="border-radius: 16px; padding: 9px 13px; font-size: 15px; line-height: 1.4; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.text }}</div>
+            <div style="font-size: 12px; color: #6b6f76; margin-top: 2px; text-align: {{ t.ta }}">{{ t.hops }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <form onSubmit="{{ send }}" style="display: flex; gap: 8px">
+        <label for="mesh" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Meddelande</label>
+        <input id="mesh" value="{{ q }}" onChange="{{ typeQ }}" placeholder="Skriv till alla i närheten…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #10151c">
+        <button type="submit" aria-label="Skicka" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+        </button>
+      </form>
+    </div>
+  </sc-if>
+
+  <div style="padding: 0 16px 10px; font-size: 12px; color: #6b6f76">Simulerat: i en riktig app går meddelanden via Bluetooth och wifi mellan telefoner.</div>
+  <dc-import name="BottomNav" active="mer" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'voice', talking: false, mine: 0, q: '', texts: [
+      { who: 'Anna, 120 m', text: 'Finns det någon med första hjälpen-kit på Högbergsgatan?', hops: 'via 2 telefoner · 15.02', me: false },
+      { who: 'Ahmed, 300 m', text: 'Jag har ett. Kommer om 5 min.', hops: 'via 3 telefoner · 15.03', me: false }
+    ] };
+  }
+  renderVals() {
+    const s = this.state;
+    const voice = s.tab === 'voice';
+    const clips = [
+      { who: 'Anna, 120 m', what: 'Vatten finns i Katarinaskolans kök', len: '0:12', bg: '#6b4bd6' },
+      { who: 'Skyddsrumsvärd Katarina', what: 'Plats för 80 till, ingång från gården', len: '0:08', bg: '#1f4fd1' },
+      { who: 'Ahmed, 300 m', what: 'Hissen står still i nummer 14', len: '0:06', bg: '#0b8fb0' }
+    ];
+    for (let i = 0; i < s.mine; i++) clips.unshift({ who: 'Du', what: 'Röstmeddelande skickat till 6 telefoner', len: '0:05', bg: '#16a05a' });
+    return {
+      isVoice: voice, isText: !voice,
+      vBg: voice ? '#ffffff' : 'transparent', tBg: voice ? 'transparent' : '#ffffff',
+      tabVoice: () => this.setState({ tab: 'voice' }), tabText: () => this.setState({ tab: 'text' }),
+      clips, talking: s.talking, pttBg: s.talking ? '#c71f18' : '#1f4fd1',
+      pttText: s.talking ? 'Sänder… tryck igen för att skicka' : 'Tryck för att prata',
+      talk: () => this.setState(s.talking ? { talking: false, mine: s.mine + 1 } : { talking: true }),
+      texts: s.texts.map((t) => ({ ...t, align: t.me ? 'flex-end' : 'flex-start', ta: t.me ? 'right' : 'left', bg: t.me ? '#1f4fd1' : '#f0f1f4', fg: t.me ? '#ffffff' : '#10151c' })),
+      q: s.q, typeQ: (e) => this.setState({ q: e.target.value }),
+      send: (e) => { e.preventDefault(); const q = s.q.trim(); if (!q) return; this.setState({ q: '', texts: [...s.texts, { who: 'Du', text: q, hops: 'Skickas vidare via 6 telefoner i närheten', me: true }] }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

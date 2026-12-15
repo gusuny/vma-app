@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Nyheter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f4fd1}a:hover{color:#163a9c}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 20px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 28px">Nyheter</h1>
+    <span style="font-size: 13px; color: #5b6068">Uppdaterat 15.05</span>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #10151c; color: #ffffff; border-radius: 18px; padding: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <div style="font-size: 13px; font-weight: 600; color: #b9c6f2">Läget just nu · sammanfattat av assistenten</div>
+        <button onClick="{{ summarize }}" aria-label="Sammanfatta igen" style="flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #2a3140; color: #ffffff; display: grid; place-items: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path></svg>
+        </button>
+      </div>
+      <div style="margin-top: 6px; font-size: 15px; line-height: 1.5; white-space: pre-line">{{ summary }}</div>
+      <div style="margin-top: 8px; font-size: 12px; color: #9aa3b5">{{ sumSource }}</div>
+    </div>
+
+    <div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+        <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex: none; height: 36px; border-radius: 999px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.name }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
+        <button onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="text-align: left; border: 0; border-bottom: 1px solid #eceef1; background: transparent; color: #10151c; padding: 12px 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700">
+            <span style="border-radius: 999px; padding: 2px 8px; background: {{ n.tagBg }}; color: {{ n.tagFg }}">{{ n.tag }}</span>
+            <span style="color: #5b6068; font-weight: 600">{{ n.src }} · {{ n.time }}</span>
+          </span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">{{ n.title }}</span>
+          <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 15px; line-height: 1.45; color: #333a44">{{ n.body }}</span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; color: #6b6f76">Påhittade nyheter för demon.</div>
+  </div>
+
+  <dc-import name="BottomNav" active="nyheter" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.sample = null;
+    this.state = { filter: 'alla', open: 'n3', summary: null, real: false, busy: false };
+  }
+  componentDidMount() {
+    try { const c = window.claude; if (c && c.use) c.use('sample').then((s) => { if (s) this.sample = s; }).catch(() => {}); } catch (e) {}
+  }
+  items() {
+    return [
+      { id: 'n1', kind: 'officiellt', local: true, src: 'Kommunen', time: '15.05', title: 'Skyddsrummen på Södermalm är öppna dygnet runt', body: 'Skyddsrummen hålls öppna tills vidare. Ta med vatten, mediciner och laddare. Husdjur får följa med i bur eller koppel.' },
+      { id: 'n2', kind: 'officiellt', local: true, src: 'Elbolaget', time: '14.40', title: 'Strömmen tillbaka i större delen av Södermalm', body: 'Några kvarter runt Hornstull saknar fortfarande ström. Beräknad lagning i kväll.' },
+      { id: 'n3', kind: 'faktakoll', local: true, src: 'Faktakoll', time: '14.20', title: 'Falskt: ”Kranvattnet i Stockholm är förgiftat”', body: 'Påståendet sprids i sociala medier från nya konton. Det finns inga belägg. Kommunen meddelar att kranvattnet går att dricka. Dela inte rykten vidare.' },
+      { id: 'n4', kind: 'lokalt', local: true, src: 'Lokalradio', time: '13.50', title: 'Tunnelbanan går med begränsad trafik', body: 'Gröna linjen går var 20:e minut. Räkna med trängsel vid Slussen.' },
+      { id: 'n5', kind: 'officiellt', local: false, src: 'Nationell info', time: '12.30', title: 'Presskonferens om läget i landet kl. 17', body: 'Sänds i radio och tv. Appen sammanfattar de viktigaste beskeden efteråt.' }
+    ];
+  }
+  async summarize() {
+    if (this.state.busy) return;
+    this.setState({ busy: true });
+    let text = null;
+    if (this.sample) {
+      try {
+        const src = this.items().map((n) => '- ' + n.title + ': ' + n.body).join('\n');
+        const r = await this.sample('Sammanfatta läget för en person på Södermalm i Stockholm utifrån nyheterna nedan. Exakt tre korta punkter på svenska, börja varje rad med "• ". Lyft fram det man behöver göra. Nämn att ett rykte är falskt om det finns ett. Hitta inte på något.\n\n' + src, { modelTier: 'quick', cache: false });
+        text = r.text; this.setState({ real: true });
+      } catch (e) { text = null; }
+    }
+    if (!text) { await new Promise((r) => setTimeout(r, 700)); text = null; }
+    this.setState({ busy: false, summary: text });
+  }
+  renderVals() {
+    const s = this.state;
+    const F = [{ id: 'alla', name: 'Alla' }, { id: 'lokalt', name: 'Mitt område' }, { id: 'officiellt', name: 'Officiellt' }, { id: 'faktakoll', name: 'Faktakoll' }];
+    const T = { officiellt: ['Officiellt', '#e8eefc', '#163a9c'], faktakoll: ['Desinformation', '#fde8e7', '#a3121a'], lokalt: ['Lokalt', '#f3f1ec', '#4c473c'] };
+    const list = this.items().filter((n) => s.filter === 'alla' || (s.filter === 'lokalt' ? n.local : n.kind === s.filter));
+    return {
+      summary: s.busy ? 'Sammanfattar…' : (s.summary || '• Skyddsrummen på Södermalm är öppna dygnet runt.\n• Strömmen är nästan tillbaka, men inte runt Hornstull.\n• Ryktet om förgiftat kranvatten är falskt. Vattnet går att dricka.'),
+      sumSource: s.real ? 'Sammanfattat av AI (Claude) från nyheterna nedan.' : 'Simulerad sammanfattning för demon.',
+      summarize: () => this.summarize(),
+      filters: F.map((f) => ({ name: f.name, on: f.id === s.filter, bg: f.id === s.filter ? '#10151c' : '#ffffff', fg: f.id === s.filter ? '#ffffff' : '#10151c', border: f.id === s.filter ? '#10151c' : '#d3d6db', pick: () => this.setState({ filter: f.id }) })),
+      news: list.map((n) => { const t = T[n.kind]; const open = s.open === n.id; return { ...n, open, tag: t[0], tagBg: t[1], tagFg: t[2], toggle: () => this.setState({ open: open ? null : n.id }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>AI-assistent</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f4fd1}a:hover{color:#163a9c}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+input::placeholder{color:#6b6f76}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 18px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eceef1">
+    <div style="min-width: 0">
+      <div style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">Assistenten</div>
+      <div style="font-size: 13px; color: {{ aiColor }}; font-weight: 600">{{ aiLabel }}</div>
+    </div>
+    <div style="display: flex; background: #eef0f3; border-radius: 999px; padding: 3px">
+      <button onClick="{{ setPrep }}" aria-pressed="{{ isPrep }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ prepBg }}; color: {{ prepFg }}">Förbered</button>
+      <button onClick="{{ setCrisis }}" aria-pressed="{{ isCrisis }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ crisisBg }}; color: {{ crisisFg }}">Kris</button>
+    </div>
+  </div>
+
+  <div style="padding: 8px 16px; background: {{ ctxBg }}; color: {{ ctxFg }}; font-size: 13px; line-height: 1.35">{{ ctxText }}</div>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; align-items: {{ m.align }}; gap: 4px">
+        <sc-if value="{{ m.hasTools }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 300px">
+            <sc-for list="{{ m.tools }}" as="t" hint-placeholder-count="2">
+              <span style="font-size: 12px; font-weight: 600; color: #1f4fd1; background: #e8eefc; border-radius: 999px; padding: 3px 9px">{{ t }}</span>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="max-width: 300px; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; white-space: pre-line; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.text }}</div>
+        <sc-if value="{{ m.photo }}" hint-placeholder-val="{{ false }}">
+          <a href="Sarfoto.dc.html" style="font-size: 14px; font-weight: 600">Öppna sårfoto</a>
+        </sc-if>
+      </div>
+    </sc-for>
+    <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
+      <div style="align-self: flex-start; padding: 10px 14px; border-radius: 18px; background: #f0f1f4; font-size: 14px; color: #4a5160; animation: blink 1.2s ease-in-out infinite">Assistenten tänker…</div>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 8px; scrollbar-width: none">
+    <sc-for list="{{ sugg }}" as="g" hint-placeholder-count="3">
+      <button onClick="{{ g.go }}" style="flex: none; height: 36px; border: 1.5px solid #d3d6db; border-radius: 999px; background: #ffffff; color: #10151c; padding: 0 12px; font-size: 14px; font-weight: 500">{{ g.text }}</button>
+    </sc-for>
+  </div>
+
+  <form onSubmit="{{ send }}" style="display: flex; gap: 8px; padding: 0 16px 12px">
+    <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Skriv till assistenten</label>
+    <input id="msg" value="{{ q }}" onChange="{{ typeQ }}" placeholder="Skriv eller fråga…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #10151c">
+    <a href="Sarfoto.dc.html" aria-label="Skicka foto av skada" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #f0f1f4; color: #10151c; display: grid; place-items: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+    </a>
+    <button type="submit" aria-label="Skicka" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+    </button>
+  </form>
+
+  <dc-import name="BottomNav" active="assistent" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.sample = null;
+    this.state = { mode: 'kris', q: '', busy: false, real: false, msgs: [this.greet('kris')] };
+  }
+  greet(mode) {
+    return { role: 'ai', tools: [], text: mode === 'kris'
+      ? 'Flyglarm pågår i Stockholms län. Jag kan hitta skydd, vatten eller vård nära dig, ge råd om skador och meddela din familj. Vad behöver du?'
+      : 'Hej! Inget larm just nu. Vill du gå igenom er hemberedskap eller göra en plan för familjen?' };
+  }
+  componentDidMount() {
+    try {
+      const c = window.claude;
+      if (c && typeof c.use === 'function') {
+        c.use('sample').then((s) => { if (s) { this.sample = s; this.setState({ real: true }); } }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  data() {
+    const crisis = this.state.mode === 'kris';
+    return {
+      varningar: crisis
+        ? [{ typ: 'Flyglarm', omrade: 'Stockholms län', tid: '14.48', rad: 'Sök skydd nu' }, { typ: 'Drönare', omrade: 'Gotland', tid: '14.31', rad: 'Håll dig inomhus' }, { typ: 'Strömavbrott', omrade: 'Södermalm', tid: '13.55', rad: 'Spara batteri' }]
+        : [],
+      platser: [
+        { typ: 'skyddsrum', namn: 'Skyddsrum Katarina', meter: 600, info: '420 platser, öppet' },
+        { typ: 'skyddsrum', namn: 'Skyddsrum Liljeholmen', meter: 1400, info: '650 platser, öppet' },
+        { typ: 'vatten', namn: 'Nödvatten Hornstull', meter: 900, info: 'Tankbil 08–20, ta med dunk' },
+        { typ: 'sjukvard', namn: 'Akutmottagning city', meter: 2100, info: 'Väntetid ca 40 min' },
+        { typ: 'atersamling', namn: 'Återsamling Eriksdalsbadet', meter: 1100, info: 'Mat, värme, information' }
+      ],
+      hushall: { vuxna: 2, barn: 2, husdjur: 'katt', medicin: 'astma (barn)', plats: 'Södermalm, Stockholm' },
+      beredskap: { klart: ['vatten', 'ficklampa', 'mediciner', 'radio'], saknas: ['mat för en vecka', 'powerbank', 'kontanter', 'filtar', 'kopior av viktiga papper'] }
+    };
+  }
+  tools(used) {
+    const d = this.data();
+    const mark = (n) => used.push(n);
+    return [
+      { name: 'hamta_varningar', description: 'Hämtar aktiva VMA och varningar i användarens område.', execute: () => { mark('Varningar'); return d.varningar; } },
+      { name: 'hitta_platser', description: 'Hittar platser nära användaren. typ: skyddsrum, vatten, sjukvard eller atersamling.', inputSchema: { type: 'object', properties: { typ: { type: 'string' } }, required: ['typ'] },
+        execute: (i) => { mark('Karta: ' + i.typ); return d.platser.filter((p) => p.typ === i.typ); } },
+      { name: 'hushall', description: 'Användarens hushåll: personer, husdjur, mediciner, plats.', execute: () => { mark('Hushåll'); return d.hushall; } },
+      { name: 'hemberedskap', description: 'Vad hushållet har och saknar i hemberedskapen.', execute: () => { mark('Hemberedskap'); return d.beredskap; } },
+      { name: 'skicka_ok_status', description: 'Skickar meddelande till familj och vänner att användaren är OK.', inputSchema: { type: 'object', properties: { meddelande: { type: 'string' } } },
+        execute: () => { mark('Skickade OK'); return { skickat_till: 12 }; } }
+    ];
+  }
+  simulate(q) {
+    const t = q.toLowerCase();
+    const crisis = this.state.mode === 'kris';
+    if (/sår|blöd|skad|blod|bränn/.test(t)) return { tools: [], photo: true, text: 'Ring 112 vid livsfara.\n1. Tryck hårt direkt på såret med rent tyg.\n2. Håll trycket i minst 10 minuter.\n3. Höj skadan om det går.\nVill du fota skadan så kan jag ge mer exakta råd?' };
+    if (/vatten|dricka|törst/.test(t)) return { tools: ['Karta: vatten'], text: 'Närmast är Nödvatten Hornstull, 900 m. Tankbil kl. 08–20. Ta med rena dunkar med lock. Med två barn behöver ni cirka 12 liter per dygn.' };
+    if (/ok|familj|meddela|mamma|pappa/.test(t)) return { tools: ['Skickade OK'], text: 'Klart. Familj (4) och vänner (8) har fått: ”Jag är OK.” Jag säger till när någon svarar.' };
+    if (/förbered|packa|lista|hemma|beredskap|saknar/.test(t)) return { tools: ['Hushåll', 'Hemberedskap'], text: 'Ni har vatten, ficklampa, radio och mediciner. Det som saknas för er familj:\n• Mat för en vecka (4 personer)\n• Powerbank\n• Kontanter\n• Filtar\n• Kopior av viktiga papper\nGlöm inte extra astmamedicin till barnet och mat till katten.' };
+    if (/english|engelska|translate|översätt/.test(t)) return { tools: ['Varningar'], text: crisis ? 'Air raid warning, Stockholm County (14.48). Seek shelter now. Go to the nearest shelter or a room without windows, as low in the building as possible.' : 'There are no active warnings right now.' };
+    if (crisis) return { tools: ['Varningar', 'Hushåll', 'Karta: skyddsrum'], text: 'Det är flyglarm. Gå nu till Skyddsrum Katarina, 600 m (ca 8 min). Ta med barnens astmamedicin, vatten och telefonen. Katten kan stanna hemma om ni inte hinner. Ska jag meddela familjen när ni är framme?' };
+    return { tools: ['Hushåll', 'Karta: skyddsrum'], text: 'Inget larm just nu. Ert närmaste skyddsrum är Skyddsrum Katarina, 600 m. Gå dit en gång med barnen så att ni hittar vägen. Vill du att jag gör en familjeplan?' };
+  }
+  async ask(q) {
+    const msgs = [...this.state.msgs, { role: 'me', text: q, tools: [] }];
+    this.setState({ msgs, q: '', busy: true });
+    let reply = null;
+    if (this.sample) {
+      const used = [];
+      const crisis = this.state.mode === 'kris';
+      const intro = 'Du är assistenten i en svensk krisberedskapsapp (skolprototyp, all data är simulerad). Läge: ' + (crisis ? 'PÅGÅENDE KRIS' : 'FÖRBEREDELSE, inget larm') + '. Använd verktygen för fakta om varningar, platser och hushållet; hitta aldrig på platser. Svara på svenska (eller på användarens språk), lugnt, kort (max 70 ord), gärna i numrerade steg. Vid skador eller livsfara: börja alltid med "Ring 112 vid livsfara." och ställ aldrig diagnos.';
+      const conv = msgs.filter((m) => m.role === 'me' || m.role === 'ai').map((m) => ({ role: m.role === 'me' ? 'user' : 'assistant', content: m.text }));
+      while (conv.length && conv[0].role !== 'user') conv.shift();
+      if (conv.length) conv[0] = { role: 'user', content: intro + '\n\nAnvändaren: ' + conv[0].content };
+      try {
+        const r = await this.sample(conv, { tools: this.tools(used), cache: false, modelTier: 'quick' });
+        reply = { tools: used, text: r.text, photo: /sår|skad|blöd/i.test(q) };
+      } catch (e) { reply = null; }
+    }
+    if (!reply) { await new Promise((res) => setTimeout(res, 900)); reply = this.simulate(q); }
+    this.setState({ busy: false, msgs: [...this.state.msgs, { role: 'ai', ...reply }] });
+  }
+  renderVals() {
+    const s = this.state;
+    const crisis = s.mode === 'kris';
+    const sugg = (crisis
+      ? ['Vart ska vi gå? Vi är fyra', 'Min son blöder från armen', 'Var finns vatten?', 'Meddela familjen att jag är OK', 'Översätt larmet till engelska']
+      : ['Vad saknar vi hemma?', 'Gör en plan för familjen', 'Var är närmaste skyddsrum?']
+    ).map((text) => ({ text, go: () => { if (!s.busy) this.ask(text); } }));
+    return {
+      aiLabel: s.real ? 'Riktig AI (Claude)' : 'Simulerad AI (demo)',
+      aiColor: s.real ? '#0e7a45' : '#8a5a00',
+      isPrep: !crisis, isCrisis: crisis,
+      prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#5b6068' : '#10151c',
+      crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#5b6068',
+      setPrep: () => this.setState({ mode: 'prep', msgs: [this.greet('prep')] }),
+      setCrisis: () => this.setState({ mode: 'kris', msgs: [this.greet('kris')] }),
+      ctxBg: crisis ? '#fde8e7' : '#e6f3ea', ctxFg: crisis ? '#8f1712' : '#123d24',
+      ctxText: crisis ? 'Assistenten vet: flyglarm 14.48 · du är på Södermalm · 2 vuxna, 2 barn, katt' : 'Assistenten vet: inget larm · Södermalm · 2 vuxna, 2 barn, katt',
+      msgs: s.msgs.map((m) => ({ text: m.text, tools: m.tools || [], hasTools: (m.tools || []).length > 0, photo: !!m.photo,
+        align: m.role === 'me' ? 'flex-end' : 'flex-start', bg: m.role === 'me' ? '#1f4fd1' : '#f0f1f4', fg: m.role === 'me' ? '#ffffff' : '#10151c' })),
+      busy: s.busy, sugg, q: s.q,
+      typeQ: (e) => this.setState({ q: e.target.value }),
+      send: (e) => { e.preventDefault(); const q = s.q.trim(); if (q && !s.busy) this.ask(q); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bottenmeny</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Huvudmeny" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #10151c; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 50%; top: -46px; transform: translateX(-50%); white-space: nowrap; background: #0e5a36; color: #ffffff; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.2)">Skickat till familj (4) och vänner (8)</div>
+  </sc-if>
+  <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cKarta }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>Karta
+  </a>
+  <a href="Assistent.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cAssistent }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>Assistent
+  </a>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
+    <button onClick="{{ toggle }}" aria-pressed="{{ sent }}" aria-label="Jag är OK – meddela familj och vänner" style="width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; border: 4px solid #ffffff; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; cursor: pointer">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
+      <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><span>OK</span></sc-if>
+    </button>
+    <span style="font-size: 12px; font-weight: 600; color: #0e7a45">Jag är OK</span>
+  </div>
+  <a href="Nyheter.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cNyheter }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"></path><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"></path><path d="M7 9h7"></path><path d="M7 12.5h7"></path><path d="M7 16h4"></path></svg>Nyheter
+  </a>
+  <a href="Mer.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cMer }}">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><rect x="14" y="14" width="6" height="6" rx="1.5"></rect></svg>Mer
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["karta","assistent","nyheter","mer"],"default":"karta"},"$preview":{"width":390,"height":88}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() {
+    const a = this.props.active ?? 'karta';
+    const c = (k) => (a === k ? '#1f4fd1' : '#5b6068');
+    const sent = this.state.sent;
+    return {
+      cKarta: c('karta'), cAssistent: c('assistent'), cNyheter: c('nyheter'), cMer: c('mer'),
+      sent, idle: !sent, okBg: sent ? '#0e7a45' : '#16a05a',
+      toggle: () => this.setState({ sent: !sent })
+    };
+  }
+}
+</script>
+</body>
+</html>
