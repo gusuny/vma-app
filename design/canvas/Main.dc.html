@@ -32,8 +32,8 @@ input::placeholder{color:#6b6f76}
       </div>
     </div>
     <div style="display: flex; background: #eef0f3; border-radius: 999px; padding: 3px">
-      <button onClick="{{ setPrep }}" aria-pressed="{{ isPrep }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ prepBg }}; color: {{ prepFg }}">Förbered</button>
-      <button onClick="{{ setCrisis }}" aria-pressed="{{ isCrisis }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ crisisBg }}; color: {{ crisisFg }}">Kris</button>
+      
+      
     </div>
   </div>
 
@@ -112,6 +112,15 @@ input::placeholder{color:#6b6f76}
       </sc-for>
     </div>
 
+    <sc-if value="{{ showDl }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ download }}" aria-label="{{ dlAria }}" style="position: absolute; left: 10px; bottom: 10px; height: 44px; max-width: 250px; border: 0; border-radius: 999px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px; background: {{ dlBg }}; color: {{ dlFg }}; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 14px; font-weight: 600; overflow: hidden">
+        <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ dlBar }}; background: rgba(31,79,209,.14)"></span>
+        <sc-if value="{{ dlDone }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
+        <sc-if value="{{ dlNotDone }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></sc-if>
+        <span style="position: relative; white-space: nowrap">{{ dlText }}</span>
+      </button>
+    </sc-if>
+
     <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; background: #ffffff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: hidden">
       <button onClick="{{ zoomIn }}" aria-label="Zooma in" style="width: 44px; height: 44px; border: 0; background: #ffffff; font-size: 22px; font-weight: 600; color: #10151c">+</button>
       <div style="height: 1px; background: #e3e5e8"></div>
@@ -149,7 +158,7 @@ input::placeholder{color:#6b6f76}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { mode: 'kris', ai: 0, on: { shelter: true, water: true, med: true, meet: true, threat: true }, sel: null, zoom: 1, ok: false, q: '', answer: null, routed: false };
+    this.state = { dl: 'idle', pct: 0, mode: 'kris', ai: 0, on: { shelter: true, water: true, med: true, meet: true, threat: true }, sel: null, zoom: 1, ok: false, q: '', answer: null, routed: false };
   }
   renderVals() {
     const s = this.state;
@@ -222,6 +231,19 @@ class Component extends DCLogic {
       zoom: z, inv: 1 / z,
       zoomIn: () => this.setState({ zoom: Math.min(3, z + 0.5) }),
       zoomOut: () => this.setState({ zoom: Math.max(1, z - 0.5) }),
+      showDl: !card,
+      dlDone: s.dl === 'done', dlNotDone: s.dl !== 'done',
+      dlText: s.dl === 'done' ? 'Offline-karta sparad · 48 MB' : (s.dl === 'loading' ? 'Laddar ner… ' + s.pct + ' %' : 'Ladda ner offline-karta'),
+      dlAria: s.dl === 'done' ? 'Offline-kartan är sparad. Tryck för att ta bort den' : 'Ladda ner offline-karta med skyddsrum, vatten och sjukvård',
+      dlBar: s.dl === 'loading' ? s.pct + '%' : '0%',
+      dlBg: s.dl === 'done' ? '#e6f3ea' : '#ffffff', dlFg: s.dl === 'done' ? '#0e5a36' : '#10151c',
+      download: () => {
+        if (s.dl === 'loading') return;
+        if (s.dl === 'done') { this.setState({ dl: 'idle', pct: 0 }); return; }
+        this.setState({ dl: 'loading', pct: 0 });
+        let p = 0;
+        const t = setInterval(() => { p += 10; if (p >= 100) { clearInterval(t); this.setState({ dl: 'done', pct: 100 }); } else this.setState({ pct: p }); }, 200);
+      },
       hasCard: !!card, card: card || { tag: '', tagColor: '#000', title: '', body: '', canRoute: false },
       closeCard: () => this.setState({ sel: null, answer: null, routed: false }),
       route: () => this.setState({ routed: true }),
