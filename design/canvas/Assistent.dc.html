@@ -190,7 +190,7 @@ class Component extends DCLogic {
       setPrep: () => this.setState({ mode: 'prep', msgs: [this.greet('prep')] }),
       setCrisis: () => this.setState({ mode: 'kris', msgs: [this.greet('kris')] }),
       ctxBg: crisis ? '#fde8e7' : '#e6f3ea', ctxFg: crisis ? '#8f1712' : '#123d24',
-      ctxText: crisis ? 'Assistenten vet: flyglarm 14.48 · du är på Södermalm · 2 vuxna, 2 barn, katt' : 'Assistenten vet: inget larm · Södermalm · 2 vuxna, 2 barn, katt',
+      ctxText: crisis ? 'Assistenten vet: flyglarm 14.48 · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt' : 'Assistenten vet: inget larm · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt',
       msgs: s.msgs.map((m) => ({ text: m.text, tools: m.tools || [], hasTools: (m.tools || []).length > 0, photo: !!m.photo,
         align: m.role === 'me' ? 'flex-end' : 'flex-start', bg: m.role === 'me' ? '#1f4fd1' : '#f0f1f4', fg: m.role === 'me' ? '#ffffff' : '#10151c' })),
       busy: s.busy, sugg, q: s.q,
