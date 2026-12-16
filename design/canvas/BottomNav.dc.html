@@ -14,6 +14,12 @@ body{margin:0}
 </style>
 </helmet>
 <nav aria-label="Huvudmeny" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #10151c; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
+  <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; align-items: center; gap: 10px; background: #0e5a36; color: #ffffff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 6px 16px rgba(0,0,0,.25)">
+      <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">Ditt OK är skickat</strong>Till Eva (mamma) ★, familjen (4) och vänner (8), enligt Mitt kort</span>
+      <button onClick="{{ undo }}" style="flex: none; height: 32px; border: 1.5px solid #9fd3b2; border-radius: 999px; background: transparent; color: #ffffff; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer">Ångra</button>
+    </div>
+  </sc-if>
   <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cKarta }}">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>Karta
   </a>
@@ -21,7 +27,10 @@ body{margin:0}
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>Assistent
   </a>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
-    <a href="OK.dc.html" aria-label="Jag är OK – meddela familj och vänner" style="width: 70px; height: 70px; margin-top: -30px; box-sizing: border-box; border-radius: 50%; border: 4px solid #ffffff; background: #16a05a; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none">OK</a>
+    <button onClick="{{ send }}" aria-label="Jag är OK – skicka till dem i Mitt kort" style="width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; border: 4px solid #ffffff; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; cursor: pointer">
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
+      <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><span>OK</span></sc-if>
+    </button>
     <span style="font-size: 12px; font-weight: 600; color: #0e7a45">Jag är OK</span>
   </div>
   <a href="Nyheter.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cNyheter }}">
@@ -34,11 +43,19 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["karta","assistent","nyheter","mer"],"default":"karta"},"$preview":{"width":390,"height":88}}'>
 class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
   renderVals() {
     const a = this.props.active ?? 'karta';
     const c = (k) => (a === k ? '#1f4fd1' : '#5b6068');
-    // OK-knappen öppnar skärmen "Jag är OK" (OK.dc.html), som hämtar mottagare från Mitt kort.
-    return { cKarta: c('karta'), cAssistent: c('assistent'), cNyheter: c('nyheter'), cMer: c('mer') };
+    const sent = this.state.sent;
+    // Ett tryck på OK skickar direkt till mottagarna som är valda i Mitt kort (Profil).
+    // Utan internet går det som SMS eller via Nödchatt.
+    return {
+      cKarta: c('karta'), cAssistent: c('assistent'), cNyheter: c('nyheter'), cMer: c('mer'),
+      sent, idle: !sent, okBg: sent ? '#0e7a45' : '#16a05a',
+      send: () => this.setState({ sent: true }),
+      undo: () => this.setState({ sent: false })
+    };
   }
 }
 </script>

@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
 
     <div style="background: #ffffff; border-radius: 18px; padding: 14px">
       <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Får mitt OK</h2>
-      <div style="font-size: 13px; color: #5b6068; margin: 2px 0 6px">Används av OK-knappen och Nödchatt</div>
+      <div style="font-size: 13px; color: #5b6068; margin: 2px 0 6px">Ett tryck på OK-knappen skickar direkt till dessa. Används också i Nödchatt.</div>
       
         <button aria-pressed="true" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: 0; border-bottom: 1px solid #eceef1; background: transparent; text-align: left; color: #10151c">
           <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #c48a00; color: #ffffff; display: grid; place-items: center; font-size: 14px; font-weight: 700">★</span>
@@ -96,13 +96,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
       <span style="flex: none; width: 48px; height: 28px; border-radius: 999px; background: #16a05a; position: relative"><span style="position: absolute; top: 3px; left: 23px; width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span>
     </button>
 
-    <a href="OK.dc.html" style="height: 48px; border-radius: 999px; background: #16a05a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; text-decoration: none">Testa OK-knappen</a>
     <div style="font-size: 12px; line-height: 1.45; color: #6b6f76">Uppgifterna delas bara när du själv trycker OK, skriver i Nödchatt eller ringer 112. Påhittad person och påhittade nummer för demon.</div>
   </div>
 
   
 
 <nav aria-label="Huvudmeny" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #10151c; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
+  
   <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: #5b6068">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>Karta
   </a>
@@ -110,7 +110,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>Assistent
   </a>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
-    <a href="OK.dc.html" aria-label="Jag är OK – meddela familj och vänner" style="width: 70px; height: 70px; margin-top: -30px; box-sizing: border-box; border-radius: 50%; border: 4px solid #ffffff; background: #16a05a; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none">OK</a>
+    <button aria-label="Jag är OK – skicka till dem i Mitt kort" style="width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; border: 4px solid #ffffff; background: #16a05a; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; cursor: pointer">
+      
+      <span>OK</span>
+    </button>
     <span style="font-size: 12px; font-weight: 600; color: #0e7a45">Jag är OK</span>
   </div>
   <a href="Nyheter.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: #5b6068">
