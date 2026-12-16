@@ -67,9 +67,14 @@ input::placeholder{color:#6b6f76}
           </div>
         </sc-for>
       </div>
+      <div style="display: flex; gap: 6px; overflow-x: auto" aria-label="Skicka till">
+        <sc-for list="{{ tos }}" as="r" hint-placeholder-count="3">
+          <button onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="flex: none; height: 34px; border-radius: 999px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ r.border }}; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.label }}</button>
+        </sc-for>
+      </div>
       <form onSubmit="{{ send }}" style="display: flex; gap: 8px">
         <label for="mesh" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Meddelande</label>
-        <input id="mesh" value="{{ q }}" onChange="{{ typeQ }}" placeholder="Skriv till alla i närheten…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #10151c">
+        <input id="mesh" value="{{ q }}" onChange="{{ typeQ }}" placeholder="{{ ph }}" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #10151c">
         <button type="submit" aria-label="Skicka" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
         </button>
@@ -85,7 +90,7 @@ input::placeholder{color:#6b6f76}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { tab: 'voice', talking: false, mine: 0, q: '', texts: [
+    this.state = { tab: 'voice', talking: false, mine: 0, q: '', to: 'alla', texts: [
       { who: 'Anna, 120 m', text: 'Finns det någon med första hjälpen-kit på Högbergsgatan?', hops: 'via 2 telefoner · 15.02', me: false },
       { who: 'Ahmed, 300 m', text: 'Jag har ett. Kommer om 5 min.', hops: 'via 3 telefoner · 15.03', me: false }
     ] };
@@ -99,7 +104,16 @@ class Component extends DCLogic {
       { who: 'Ahmed, 300 m', what: 'Hissen står still i nummer 14', len: '0:06', bg: '#0b8fb0' }
     ];
     for (let i = 0; i < s.mine; i++) clips.unshift({ who: 'Du', what: 'Röstmeddelande skickat till 6 telefoner', len: '0:05', bg: '#16a05a' });
+    // Mottagarna kommer från Mitt kort (Profil): närmast anhörig och familjen.
+    const TO = [
+      { id: 'alla', label: 'Alla i närheten', ph: 'Skriv till alla i närheten…', who: 'alla i närheten' },
+      { id: 'familj', label: 'Familjen (4)', ph: 'Skriv till familjen…', who: 'familjen (4)' },
+      { id: 'eva', label: '★ Mamma', ph: 'Skriv till Eva (mamma)…', who: 'Eva (mamma)' }
+    ];
+    const to = TO.find((r) => r.id === s.to);
     return {
+      tos: TO.map((r) => ({ ...r, on: r.id === s.to, bg: r.id === s.to ? '#10151c' : '#ffffff', fg: r.id === s.to ? '#ffffff' : '#10151c', border: r.id === s.to ? '#10151c' : '#d3d6db', pick: () => this.setState({ to: r.id }) })),
+      ph: to.ph,
       isVoice: voice, isText: !voice,
       vBg: voice ? '#ffffff' : 'transparent', tBg: voice ? 'transparent' : '#ffffff',
       tabVoice: () => this.setState({ tab: 'voice' }), tabText: () => this.setState({ tab: 'text' }),
@@ -108,7 +122,9 @@ class Component extends DCLogic {
       talk: () => this.setState(s.talking ? { talking: false, mine: s.mine + 1 } : { talking: true }),
       texts: s.texts.map((t) => ({ ...t, align: t.me ? 'flex-end' : 'flex-start', ta: t.me ? 'right' : 'left', bg: t.me ? '#1f4fd1' : '#f0f1f4', fg: t.me ? '#ffffff' : '#10151c' })),
       q: s.q, typeQ: (e) => this.setState({ q: e.target.value }),
-      send: (e) => { e.preventDefault(); const q = s.q.trim(); if (!q) return; this.setState({ q: '', texts: [...s.texts, { who: 'Du', text: q, hops: 'Skickas vidare via 6 telefoner i närheten', me: true }] }); }
+      send: (e) => { e.preventDefault(); const q = s.q.trim(); if (!q) return; const privat = s.to !== 'alla';
+        // Meddelanden till familjen krypteras så att bara de kan läsa, men hoppar ändå via telefoner i närheten.
+        this.setState({ q: '', texts: [...s.texts, { who: 'Du → ' + to.who, text: q, hops: privat ? 'Krypterat · hoppar via 6 telefoner tills det når fram' : 'Skickas vidare via 6 telefoner i närheten', me: true }] }); }
     };
   }
 }
