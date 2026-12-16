@@ -13,7 +13,6 @@ Lärarnas två krav:
 ## Mappar
 
 - `design/canvas/*.dc.html` är skärmarna från gruppens designcanvas i Claude. Formatet är speciellt (mallar med `{{ }}`, `<sc-if>`, `<sc-for>`, `<dc-import>` och en klass `extends DCLogic`). Ändra dem bara om någon ber om det, och behåll formatet. Canvasen i Claude uppdateras inte automatiskt från repot: skriv i din pull request att ändringen behöver föras in i canvasen.
-- `design/figma/*.html` är samma skärmar som vanliga HTML-filer (390 px breda). Öppna dem i en webbläsare för att se hur appen ser ut. De skapas med `node design/dc-till-html.mjs`, så ändra dem inte för hand.
 - `app/` är den riktiga webbappen i Python som ska byggas. Håll den enkel: en liten Python-webbserver och en mobilanpassad sida. Skriv kod som nybörjare kan läsa, med korta kommentarer på svenska.
 
 ## Arbetssätt (viktigt)
