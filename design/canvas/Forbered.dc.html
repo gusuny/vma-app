@@ -44,6 +44,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
       </sc-for>
     </div>
 
+    <a href="Krisguide.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #e6f3ea; color: #123d24; text-decoration: none">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path></svg>
+      <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700">Krisguiden</span><span style="display: block; font-size: 13px">Alla råd om hemberedskap, skydd och larm. Fungerar utan internet.</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+
     <div style="background: #f3f1ec; border-radius: 18px; padding: 14px">
       <h2 style="margin: 0 0 8px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Familjens plan</h2>
       <div style="display: grid; grid-template-columns: 7.5em minmax(0, 1fr); row-gap: 6px; font-size: 15px; line-height: 1.35">
@@ -78,15 +84,17 @@ class Component extends DCLogic {
   renderVals() {
     const L = [
       { id: 'vatten', name: 'Vatten', hint: 'Minst 3 liter per person och dygn' },
-      { id: 'dunkar', name: 'Dunkar med lock', hint: 'För att hämta nödvatten' },
-      { id: 'mat', name: 'Mat som håller utan kyl', hint: 'För en vecka, går att äta kall' },
-      { id: 'varme', name: 'Värme', hint: 'Filtar, sovsäckar, varma kläder' },
-      { id: 'radio', name: 'Batteriradio', hint: 'Vev, sol eller extra batterier' },
-      { id: 'ficklampa', name: 'Ficklampa och ljus', hint: 'Och tändstickor' },
-      { id: 'powerbank', name: 'Laddad powerbank', hint: 'Håll den laddad' },
-      { id: 'kontanter', name: 'Kontanter', hint: 'Kortbetalning kan sluta fungera' },
-      { id: 'medicin', name: 'Mediciner', hint: 'För minst en vecka, även astmamedicin' },
-      { id: 'papper', name: 'Viktiga papper', hint: 'Kopior av id-handlingar och försäkringar' }
+      { id: 'dunkar', name: 'Dunkar eller hinkar med lock', hint: 'För att hämta nödvatten' },
+      { id: 'mat', name: 'Mat för en vecka', hint: 'Klarar rumstemperatur, kan ätas direkt eller lagas snabbt' },
+      { id: 'varme', name: 'Värme', hint: 'Ullkläder, filtar, sovsäckar. Välj ett rum att bo i' },
+      { id: 'radio', name: 'Radio på batteri, sol eller vev', hint: 'P4 sänder även i kris och krig' },
+      { id: 'ficklampa', name: 'Ficklampa och ljus', hint: 'Och tändstickor, brandsläckare' },
+      { id: 'powerbank', name: 'Laddad powerbank', hint: 'Och billaddare till mobilen' },
+      { id: 'kontanter', name: 'Kontanter för en vecka', hint: 'I olika valörer, kortbetalning kan sluta fungera' },
+      { id: 'toalett', name: 'Nödtoalett', hint: 'Sopsäckar, hink med lock, kompostströ' },
+      { id: 'medicin', name: 'Mediciner för en månad', hint: 'Receptbelagda, även astmamedicin' },
+      { id: 'papper', name: 'Viktiga nummer och papper', hint: 'Telefonnummer och försäkringar på papper' },
+      { id: 'vaska', name: 'Packa för utrymning', hint: 'Id, mediciner, radio, varma kläder, laddare' }
     ];
     const d = this.state.done;
     const n = L.filter((x) => d[x.id]).length;

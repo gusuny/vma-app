@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
     <div style="border: 1.5px solid #eceef1; border-radius: 18px; padding: 12px 14px">
       <div style="font-size: 13px; font-weight: 600; color: #4a5160">Lokal assistent i telefonen</div>
       <div style="margin-top: 8px; align-self: flex-end; margin-left: auto; width: fit-content; max-width: 260px; background: #1f4fd1; color: #ffffff; border-radius: 16px; padding: 8px 12px; font-size: 14px">Hur renar jag vatten?</div>
-      <div style="margin-top: 8px; max-width: 290px; background: #f0f1f4; border-radius: 16px; padding: 8px 12px; font-size: 14px; line-height: 1.45">Koka vattnet i minst 3 minuter och låt det svalna under lock. Svaret kommer från den nedladdade guiden.</div>
+      <div style="margin-top: 8px; max-width: 290px; background: #f0f1f4; border-radius: 16px; padding: 8px 12px; font-size: 14px; line-height: 1.45">Koka vattnet tills det bubblar kraftigt och låt det svalna under lock. Svaret kommer från krisguiden i telefonen.</div>
     </div>
 
     <button onClick="{{ toggleSave }}" aria-pressed="{{ save }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 0; background: #f3f1ec; color: #10151c; text-align: left">
@@ -63,7 +63,7 @@ class Component extends DCLogic {
     const s = this.state.save;
     const W = [
       { n: 'Karta med skyddsrum och vatten', d: 'Nedladdad för Stockholms län', ok: true },
-      { n: 'Första hjälpen-guiden', d: 'Text och bilder, steg för steg', ok: true },
+      { n: 'Krisguiden', d: 'Larm, skydd, hemberedskap och första hjälpen', ok: true },
       { n: 'Er familjeplan och kontakter', d: 'Mötesplats, skyddsrum, telefonnummer', ok: true },
       { n: 'Nödchatt', d: 'Röst och meddelanden via telefoner i närheten', ok: true },
       { n: 'Lokal assistent', d: 'En liten AI-modell i telefonen svarar på vanliga frågor, med enklare svar', ok: true },
