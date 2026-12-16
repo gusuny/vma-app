@@ -11,8 +11,6 @@ Appen samlar det man behöver före, under och efter en kris i en enda app. Nave
 | Mapp | Innehåll |
 | --- | --- |
 | `design/canvas/` | Skärmarna från designcanvasen i Claude (en fil per skärm) |
-| `design/figma/` | Samma skärmar som vanliga HTML-filer, för import i Figma med tillägget html.to.design (bredd 390 px) |
-| `design/dc-till-html.mjs` | Skriptet som gör om canvas-filerna till Figma-filerna |
 | `app/` | Den riktiga webbappen (kommer) |
 
 ## Så jobbar vi tillsammans
