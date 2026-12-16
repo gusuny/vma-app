@@ -108,6 +108,18 @@ class Component extends DCLogic {
         { typ: 'atersamling', namn: 'Återsamling Eriksdalsbadet', meter: 1100, info: 'Mat, värme, information' }
       ],
       hushall: { vuxna: 2, barn: 2, husdjur: 'katt', medicin: 'astma (barn)', plats: 'Södermalm, Stockholm' },
+      // Utdrag ur krisguiden (sammanfattat från broschyren "Om krisen eller kriget kommer")
+      guide: [
+        { amne: 'Varningssignaler', ord: 'signal vma larm låter tuta hesa fredrik faran över beredskapslarm flyglarm', text: 'VMA: signal 7 s, paus 14 s i 2 minuter. Gå in, stäng fönster, dörrar och ventilation, lyssna på P4. Flyglarm: korta signaler i 1 minut, ta dig genast till närmaste skydd. Beredskapslarm: signal 30 s, paus 15 s i 5 minuter, högsta beredskap. Faran över: en lång signal i 30 s.' },
+        { amne: 'Skydd vid luftangrepp', ord: 'luftangrepp skydd källare garage tunnelbana dike grop rum utan fönster kärnvapen strålning kemiska', text: 'Välj närmaste skydd. Bäst är skyddsrum, sedan källare, garage eller tunnelbana under mark, rum utan fönster, tunnel eller mur. Ute utan skydd: lägg dig i en grop eller ett dike. Vid kärnvapen skyddar man sig likadant; efter ett par dagar har strålningen minskat kraftigt.' },
+        { amne: 'Skyddsrum', ord: 'skyddsrum stanna länge dagar ta med skylt toalett', text: 'Använd närmaste skyddsrum. Där finns vatten och enkla toaletter. Ta med mat, varma kläder och hygienartiklar. Räkna med att stanna några dagar. Skylten är en orange fyrkant med blå triangel.' },
+        { amne: 'Hemberedskap', ord: 'hemberedskap vecka vatten mat värme radio kontanter toalett förbered', text: 'Klara dig själv i minst en vecka. Minst 3 liter vatten per person och dygn, mat som håller i rumstemperatur, varma kläder och filtar, radio på batteri eller vev, kontanter, och sopsäckar och hink om toaletten inte går att spola.' },
+        { amne: 'Rena vatten', ord: 'rena koka vatten osäker', text: 'Är du osäker på om vattnet är rent: koka det tills det bubblar kraftigt.' },
+        { amne: 'Utrymning', ord: 'utrymma utrymning lämna packa väska', text: 'Ta med mat och vatten för några dagar, id-handlingar, kontanter, mediciner, radio, mobil och laddare, varma kläder och viktiga uppgifter på papper.' },
+        { amne: 'Stoppa en blödning', ord: 'blödning blöder blod sår tryck', text: 'Ring 112. Tryck direkt på såret med raka armar. Be någon trycka på dina händer om du blir trött. Släpp inte förrän ambulanspersonalen säger till.' },
+        { amne: 'Oro och barn', ord: 'orolig oro rädd barn prata ångest', text: 'Prata med någon, engagera dig, ta hand om sömn och mat och begränsa negativa nyheter. Med barn: förklara, lyssna, säg bara det du vet är sant och gör saker tillsammans.' },
+        { amne: 'Falska nyheter', ord: 'falsk desinformation rykte dela källa propaganda', text: 'Var vaksam på det som väcker starka känslor, dela bara från pålitliga källor och kolla flera källor. Uppgifter om att motståndet ska upphöra är falska.' }
+      ],
       beredskap: { klart: ['vatten', 'ficklampa', 'mediciner', 'radio'], saknas: ['mat för en vecka', 'powerbank', 'kontanter', 'filtar', 'kopior av viktiga papper'] }
     };
   }
@@ -119,6 +131,10 @@ class Component extends DCLogic {
       { name: 'hitta_platser', description: 'Hittar platser nära användaren. typ: skyddsrum, vatten, sjukvard eller atersamling.', inputSchema: { type: 'object', properties: { typ: { type: 'string' } }, required: ['typ'] },
         execute: (i) => { mark('Karta: ' + i.typ); return d.platser.filter((p) => p.typ === i.typ); } },
       { name: 'hushall', description: 'Användarens hushåll: personer, husdjur, mediciner, plats.', execute: () => { mark('Hushåll'); return d.hushall; } },
+      { name: 'sok_krisguide', description: 'Söker i appens krisguide (sparad offline) efter råd om larm, skydd, skyddsrum, hemberedskap, utrymning, blödning, oro och falska nyheter.', inputSchema: { type: 'object', properties: { fraga: { type: 'string' } }, required: ['fraga'] },
+        execute: (i) => { mark('Krisguide'); const w = String(i.fraga || '').toLowerCase().split(/[^a-zåäö0-9]+/).filter((x) => x.length > 2);
+          const hits = d.guide.map((g) => ({ g, p: w.filter((x) => (g.ord + ' ' + g.amne.toLowerCase()).split(' ').some((o) => o.length > 2 && (o.startsWith(x) || x.startsWith(o)))).length })).filter((h) => h.p > 0).sort((a, b) => b.p - a.p).slice(0, 2).map((h) => h.g);
+          return hits.length ? hits.map((g) => ({ amne: g.amne, text: g.text })) : [{ amne: 'Inget träffat', text: 'Guiden har inget om detta.' }]; } },
       { name: 'hemberedskap', description: 'Vad hushållet har och saknar i hemberedskapen.', execute: () => { mark('Hemberedskap'); return d.beredskap; } },
       { name: 'skicka_ok_status', description: 'Skickar meddelande till familj och vänner att användaren är OK.', inputSchema: { type: 'object', properties: { meddelande: { type: 'string' } } },
         execute: () => { mark('Skickade OK'); return { skickat_till: 12 }; } }
@@ -128,6 +144,10 @@ class Component extends DCLogic {
     const t = q.toLowerCase();
     const crisis = this.state.mode === 'kris';
     if (/sår|blöd|skad|blod|bränn/.test(t)) return { tools: [], photo: true, text: 'Ring 112 vid livsfara.\n1. Tryck hårt direkt på såret med rent tyg.\n2. Håll trycket i minst 10 minuter.\n3. Höj skadan om det går.\nVill du fota skadan så kan jag ge mer exakta råd?' };
+    if (/signal|låter|tutar|faran över|beredskapslarm|hesa/.test(t)) return { tools: ['Krisguide'], text: 'Enligt krisguiden:\n• Flyglarm: korta signaler i 1 minut. Gå till närmaste skydd.\n• VMA: 7 s signal, 14 s paus. Gå in och lyssna på P4.\n• Faran över: en lång signal i 30 sekunder.' };
+    if (/länge|stanna|ta med/.test(t)) return { tools: ['Krisguide'], text: 'Enligt krisguiden ska du räkna med att stanna några dagar i skyddsrummet. Där finns vatten och enkla toaletter. Hinner du, ta med mat, varma kläder och hygienartiklar. Du får lämna när du hör Faran över, en lång signal i 30 sekunder.' };
+    if (/orolig|rädd|oro|barnen frågar/.test(t)) return { tools: ['Krisguide'], text: 'Det är helt normalt att vara orolig. Prata med någon du litar på och begränsa nyhetsflödet. Med barnen: förklara lugnt vad som händer, lyssna, säg bara det du vet är sant och gör något tillsammans. Mår du mycket dåligt, ring 1177.' };
+    if (/rena|koka/.test(t)) return { tools: ['Krisguide'], text: 'Enligt krisguiden: om du är osäker på om vattnet är rent, koka det tills det bubblar kraftigt. Låt det svalna under lock.' };
     if (/vatten|dricka|törst/.test(t)) return { tools: ['Karta: vatten'], text: 'Närmast är Nödvatten Hornstull, 900 m. Tankbil kl. 08–20. Ta med rena dunkar med lock. Med två barn behöver ni cirka 12 liter per dygn.' };
     if (/ok|familj|meddela|mamma|pappa/.test(t)) return { tools: ['Skickade OK'], text: 'Klart. Familj (4) och vänner (8) har fått: ”Jag är OK.” Jag säger till när någon svarar.' };
     if (/förbered|packa|lista|hemma|beredskap|saknar/.test(t)) return { tools: ['Hushåll', 'Hemberedskap'], text: 'Ni har vatten, ficklampa, radio och mediciner. Det som saknas för er familj:\n• Mat för en vecka (4 personer)\n• Powerbank\n• Kontanter\n• Filtar\n• Kopior av viktiga papper\nGlöm inte extra astmamedicin till barnet och mat till katten.' };
@@ -142,7 +162,7 @@ class Component extends DCLogic {
     if (this.sample) {
       const used = [];
       const crisis = this.state.mode === 'kris';
-      const intro = 'Du är assistenten i en svensk krisberedskapsapp (skolprototyp, all data är simulerad). Läge: ' + (crisis ? 'PÅGÅENDE KRIS' : 'FÖRBEREDELSE, inget larm') + '. Använd verktygen för fakta om varningar, platser och hushållet; hitta aldrig på platser. Svara på svenska (eller på användarens språk), lugnt, kort (max 70 ord), gärna i numrerade steg. Vid skador eller livsfara: börja alltid med "Ring 112 vid livsfara." och ställ aldrig diagnos.';
+      const intro = 'Du är assistenten i en svensk krisberedskapsapp (skolprototyp, all data är simulerad). Läge: ' + (crisis ? 'PÅGÅENDE KRIS' : 'FÖRBEREDELSE, inget larm') + '. Använd verktygen för fakta om varningar, platser och hushållet; hitta aldrig på platser. För råd om larm, skydd, skyddsrum, hemberedskap, utrymning, blödning och oro: sök i krisguiden med sok_krisguide och bygg svaret på den. Svara på svenska (eller på användarens språk), lugnt, kort (max 70 ord), gärna i numrerade steg. Vid skador eller livsfara: börja alltid med "Ring 112 vid livsfara." och ställ aldrig diagnos.';
       const conv = msgs.filter((m) => m.role === 'me' || m.role === 'ai').map((m) => ({ role: m.role === 'me' ? 'user' : 'assistant', content: m.text }));
       while (conv.length && conv[0].role !== 'user') conv.shift();
       if (conv.length) conv[0] = { role: 'user', content: intro + '\n\nAnvändaren: ' + conv[0].content };
@@ -158,8 +178,8 @@ class Component extends DCLogic {
     const s = this.state;
     const crisis = s.mode === 'kris';
     const sugg = (crisis
-      ? ['Vart ska vi gå? Vi är fyra', 'Min son blöder från armen', 'Var finns vatten?', 'Meddela familjen att jag är OK', 'Översätt larmet till engelska']
-      : ['Vad saknar vi hemma?', 'Gör en plan för familjen', 'Var är närmaste skyddsrum?']
+      ? ['Vart ska vi gå? Vi är fyra', 'Min son blöder från armen', 'Hur länge ska vi stanna i skyddsrummet?', 'Var finns vatten?', 'Meddela familjen att jag är OK', 'Översätt larmet till engelska']
+      : ['Vad saknar vi hemma?', 'Vad betyder signalerna?', 'Barnen är oroliga, vad säger jag?', 'Var är närmaste skyddsrum?']
     ).map((text) => ({ text, go: () => { if (!s.busy) this.ask(text); } }));
     return {
       aiLabel: s.real ? 'Riktig AI (Claude)' : 'Simulerad AI (demo)',

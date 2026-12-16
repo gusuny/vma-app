@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Krisguide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f4fd1}a:hover{color:#163a9c}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+      <div style="background: #f3f1ec; padding: 14px 16px 16px">
+        <a href="Mer.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; font-weight: 600; color: #10151c; text-decoration: none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mer
+        </a>
+        <h1 style="margin: 4px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">Krisguide</h1>
+        <div style="font-size: 15px; color: #3d424a; margin-top: 4px">Vad du gör före, under och efter en kris eller ett krig.</div>
+        <div style="margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 8px; border-radius: 999px; background: #e6f3ea; color: #0e5a36; font-size: 13px; font-weight: 600">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Sparad i telefonen · fungerar utan internet
+        </div>
+      </div>
+
+      <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 16px">
+        <a href="Assistent.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #10151c; color: #ffffff; text-decoration: none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"></path><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">Fråga guiden</span><span style="display: block; font-size: 13px; color: #c9cdd3">Assistenten svarar utifrån guiden, även offline</span></span>
+        </a>
+
+        <div>
+          <h2 style="margin: 0 0 8px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Akut, gör så här nu</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{ akut }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ c.open }}" style="min-height: 76px; border: 0; border-radius: 16px; padding: 12px; background: #fde8e6; color: #7a130e; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 6px">
+                <span style="font-size: 15px; font-weight: 700; line-height: 1.2">{{ c.title }}</span>
+                <span style="font-size: 12px; color: #9a3a33">{{ c.sub }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="margin: 0 0 2px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Förbered dig</h2>
+          <sc-for list="{{ forbered }}" as="c" hint-placeholder-count="4">
+            <button onClick="{{ c.open }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #eceef1; background: transparent; text-align: left; color: #10151c">
+              <span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #16a05a"></span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ c.title }}</span><span style="display: block; font-size: 13px; color: #5b6068">{{ c.sub }}</span></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+
+        <div>
+          <h2 style="margin: 0 0 2px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Håll ihop och håll dig stark</h2>
+          <sc-for list="{{ stark }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.open }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #eceef1; background: transparent; text-align: left; color: #10151c">
+              <span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #6b4bd6"></span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ c.title }}</span><span style="display: block; font-size: 13px; color: #5b6068">{{ c.sub }}</span></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+
+        <div>
+          <h2 style="margin: 0 0 2px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Samhället och du</h2>
+          <sc-for list="{{ samhalle }}" as="c" hint-placeholder-count="2">
+            <button onClick="{{ c.open }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #eceef1; background: transparent; text-align: left; color: #10151c">
+              <span style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: #1f4fd1"></span>
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ c.title }}</span><span style="display: block; font-size: 13px; color: #5b6068">{{ c.sub }}</span></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a9099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="font-size: 12px; line-height: 1.45; color: #6b6f76">Sammanfattat för prototypen från broschyren ”Om krisen eller kriget kommer” (2024), som skickades till alla hushåll i Sverige. Läs originalet för fullständiga råd.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+      <div style="background: {{ d.bg }}; color: {{ d.fg }}; padding: 14px 16px 16px">
+        <button onClick="{{ back }}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: transparent; font-size: 15px; font-weight: 600; color: inherit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Krisguide
+        </button>
+        <h1 style="margin: 4px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 27px; line-height: 1.12">{{ d.title }}</h1>
+        <div style="font-size: 15px; line-height: 1.4; margin-top: 6px">{{ d.intro }}</div>
+      </div>
+
+      <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 14px">
+        <sc-if value="{{ d.isSignals }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="border: 1px solid #e3e5e8; border-radius: 16px; padding: 12px 14px">
+              <div style="font-size: 16px; font-weight: 700">Viktigt meddelande (VMA)</div>
+              <div style="display: flex; gap: 2px; height: 12px; margin: 8px 0 6px" aria-hidden="true"><span style="flex: 7; background: #d7261e; border-radius: 3px"></span><span style="flex: 14"></span><span style="flex: 7; background: #d7261e; border-radius: 3px"></span><span style="flex: 14"></span><span style="flex: 7; background: #d7261e; border-radius: 3px"></span><span style="flex: 14"></span></div>
+              <div style="font-size: 13px; color: #5b6068">Signal 7 sekunder, paus 14 sekunder, i 2 minuter</div>
+              <div style="font-size: 15px; line-height: 1.4; margin-top: 4px">Gå in. Stäng fönster, dörrar och ventilation. Lyssna på Sveriges Radio P4.</div>
+            </div>
+            <div style="border: 1px solid #e3e5e8; border-radius: 16px; padding: 12px 14px">
+              <div style="font-size: 16px; font-weight: 700">Flyglarm</div>
+              <div style="display: flex; gap: 3px; height: 12px; margin: 8px 0 6px" aria-hidden="true"><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span><span style="flex: 1"></span><span style="flex: 1; background: #d7261e; border-radius: 2px"></span></div>
+              <div style="font-size: 13px; color: #5b6068">Korta signaler i 1 minut</div>
+              <div style="font-size: 15px; line-height: 1.4; margin-top: 4px">Ta dig genast till närmaste skyddsrum, källare eller annan skyddad plats.</div>
+            </div>
+            <div style="border: 1px solid #e3e5e8; border-radius: 16px; padding: 12px 14px">
+              <div style="font-size: 16px; font-weight: 700">Beredskapslarm</div>
+              <div style="display: flex; gap: 2px; height: 12px; margin: 8px 0 6px" aria-hidden="true"><span style="flex: 30; background: #e07b00; border-radius: 3px"></span><span style="flex: 15"></span><span style="flex: 30; background: #e07b00; border-radius: 3px"></span><span style="flex: 15"></span></div>
+              <div style="font-size: 13px; color: #5b6068">Signal 30 sekunder, paus 15 sekunder, i 5 minuter</div>
+              <div style="font-size: 15px; line-height: 1.4; margin-top: 4px">Högsta beredskap i hela landet. Gå in och lyssna på P4. Har du en krigsplacering ska du genast ta dig dit.</div>
+            </div>
+            <div style="border: 1px solid #e3e5e8; border-radius: 16px; padding: 12px 14px">
+              <div style="font-size: 16px; font-weight: 700">Faran över</div>
+              <div style="display: flex; height: 12px; margin: 8px 0 6px" aria-hidden="true"><span style="flex: 1; background: #16a05a; border-radius: 3px"></span></div>
+              <div style="font-size: 13px; color: #5b6068">En lång signal i 30 sekunder</div>
+              <div style="font-size: 15px; line-height: 1.4; margin-top: 4px">Du kan lämna skyddet. Hjälp den som är skadad eller instängd.</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ d.hasSteps }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column">
+            <sc-for list="{{ d.steps }}" as="st" hint-placeholder-count="4">
+              <div style="display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid #eceef1">
+                <span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: {{ d.dot }}; color: #ffffff; display: grid; place-items: center; font-size: 13px; font-weight: 700">{{ st.n }}</span>
+                <span style="flex: 1; min-width: 0; font-size: 15px; line-height: 1.4"><span style="font-weight: 600">{{ st.h }}</span> {{ st.t }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ d.hasTip }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 10px; background: #fff4d6; color: #5c4300; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45">
+            <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e0a100; color: #ffffff; display: grid; place-items: center; font-weight: 800; font-size: 14px">!</span>
+            <span>{{ d.tip }}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ d.hasLink }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ d.link }}" style="height: 48px; border-radius: 999px; background: #10151c; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">{{ d.linkText }}</a>
+        </sc-if>
+
+        <div style="font-size: 12px; color: #6b6f76">Källa: ”Om krisen eller kriget kommer” (2024), sammanfattad.</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <dc-import name="BottomNav" active="mer" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: null }; }
+  renderVals() {
+    const RED = { bg: '#d7261e', fg: '#ffffff', dot: '#d7261e' };
+    const GREEN = { bg: '#e6f3ea', fg: '#123d24', dot: '#16a05a' };
+    const PURPLE = { bg: '#efeafd', fg: '#2c1d66', dot: '#6b4bd6' };
+    const BLUE = { bg: '#e8eefc', fg: '#14306f', dot: '#1f4fd1' };
+    // Kapitlen i guiden. steps = [rubrik, text]. Allt är sammanfattat från broschyren.
+    const C = [
+      { id: 'signaler', g: 'akut', c: RED, title: 'Varningssignaler', sub: 'VMA, flyglarm, faran över',
+        intro: 'Lär dig vad signalerna från utomhusvarningen betyder. Den testas första helgfria måndagen i mars, juni, september och december kl. 15.',
+        signals: true, steps: [],
+        tip: 'Sveriges Radio P4 är beredskapskanal och fortsätter sända i kris och krig. Ha en radio som går på batteri, sol eller vev.' },
+      { id: 'luft', g: 'akut', c: RED, title: 'Skydda dig mot luftangrepp', sub: 'Välj närmaste skydd',
+        intro: 'Ta dig genast till närmaste skydd. Från bäst till enklast:',
+        steps: [['Skyddsrum.', 'Skyddar mot tryckvågor, splitter och värme, och bäst mot nedfall och gaser.'], ['Källare, garage eller tunnelbana under mark.', ''], ['Rum utan fönster inomhus.', 'Inne är alltid bättre än ute.'], ['Tunnel eller vid en mur.', 'Ger ett visst skydd.'], ['Ute utan skydd:', 'lägg dig ner, gärna hopkrupen i en grop eller ett dike.']],
+        tip: 'Vid kärnvapen, kemiska eller biologiska vapen skyddar du dig på samma sätt. Efter ett par dagar har strålningen minskat kraftigt.',
+        link: 'Main.dc.html', linkText: 'Visa närmaste skyddsrum på kartan' },
+      { id: 'blodning', g: 'akut', c: RED, title: 'Stoppa en blödning', sub: 'Tryck hårt och släpp inte',
+        intro: 'Se först till att både du och den skadade är i säkerhet.',
+        steps: [['Ring 112', 'eller be någon annan ringa.'], ['Tryck direkt på såret', 'med raka armar, gärna med en hopknölad tröja eller halsduk.'], ['Be om hjälp', 'om du blir trött: någon kan trycka på dina händer.'], ['Släpp inte', 'förrän ambulanspersonalen säger till.']],
+        link: 'Sarfoto.dc.html', linkText: 'Få råd från ett foto av skadan' },
+      { id: 'terror', g: 'akut', c: RED, title: 'Terrorattentat', sub: 'Fly, sök skydd, larma',
+        intro: 'Om du drabbas, agera direkt.',
+        steps: [['Fly.', 'Ta dig långt från platsen.'], ['Sök skydd.', 'Kan du inte fly: lås in dig eller göm dig. Sätt telefonen på ljudlöst.'], ['Larma.', 'Ring 112 och berätta vad som hänt.'], ['Tänk på', 'att bara ringa om du behöver hjälp, att inte ringa någon som kan vara i fara och att inte sprida rykten.']] },
+      { id: 'hem', g: 'forbered', c: GREEN, title: 'Hemberedskap', sub: 'Klara dig själv i minst en vecka',
+        intro: 'Om något allvarligt händer går hjälpen först till dem som behöver den mest. De flesta måste klara sig själva i minst en vecka.',
+        steps: [['Vatten:', 'minst 3 liter per person och dygn, och dunkar med lock.'], ['Värme:', 'varma kläder, filtar, sovsäckar. Välj ett rum att bo i om strömmen går.'], ['Kommunikation:', 'radio på batteri, sol eller vev, powerbank och viktiga nummer på papper.'], ['Mat:', 'sådant som klarar rumstemperatur och går fort att laga eller äta direkt.'], ['Pengar:', 'kontanter för en vecka och flera sätt att betala.'], ['Toalett:', 'sopsäckar, hink med lock och kompostströ om det inte går att spola.'], ['Övrigt:', 'ficklampa, första hjälpen, mediciner för en månad, tankad bil.']],
+        tip: 'Frys vatten i PET-flaskor, men fyll dem inte ända upp. De blir kylklampar om strömmen går, och sedan dricksvatten.',
+        link: 'Forbered.dc.html', linkText: 'Öppna din checklista' },
+      { id: 'utrymning', g: 'forbered', c: GREEN, title: 'Utrymning', sub: 'Vad du tar med om du måste lämna',
+        intro: 'Du kan snabbt behöva lämna ett område. Följ myndigheternas besked i VMA och P4. Den som inte klarar sig själv får hjälp.',
+        steps: [['Mat och vatten', 'för några dagar.'], ['Id-handlingar,', 'bankkort och kontanter.'], ['Mediciner och hjälpmedel,', 'till exempel hörapparat.'], ['Radio,', 'mobil och laddare.'], ['Varma kläder,', 'regnkläder, ombyte och hygienartiklar.'], ['Karta och kompass,', 'och viktiga uppgifter på papper.']] },
+      { id: 'skyddsrum', g: 'forbered', c: GREEN, title: 'Skyddsrum', sub: 'Du använder det som är närmast',
+        intro: 'Du hör inte till något särskilt skyddsrum. Vid höjd beredskap har du rätt att gå in i det närmaste.',
+        steps: [['Skylten:', 'en orange fyrkant med en blå triangel.'], ['Där finns', 'vatten och enkla toaletter.'], ['Ta med', 'mat, varma kläder och hygienartiklar om du hinner.'], ['Var beredd', 'på att stanna i några dagar.'], ['Klart på 48 timmar:', 'fastighetsägaren ställer i ordning rummet vid höjd beredskap.']],
+        tip: 'Ta reda på var skyddsrum och andra skyddade platser finns nära ditt hem, din skola och ditt jobb.',
+        link: 'Main.dc.html', linkText: 'Visa skyddsrum på kartan' },
+      { id: 'stod', g: 'forbered', c: GREEN, title: 'Om du behöver extra stöd', sub: 'Gör en egen krisplan',
+        intro: 'Stöd från kommunen fortsätter i kris och krig, men du behöver också en egen plan.',
+        steps: [['Prata', 'med anhöriga, grannar eller assistenter om vilken hjälp du kan behöva.'], ['Skriv en krisplan', 'med mediciner och hjälpmedel.'], ['Planera vägen', 'till skyddsrum och andra skyddade platser.'], ['Ledarhund och assistanshund', 'får följa med in i skyddsrum.'], ['Nedsatt syn eller hörsel:', 'använd uppläsning och notiser för VMA.']],
+        link: 'Mer.dc.html', linkText: 'Stor text och uppläsning' },
+      { id: 'djur', g: 'forbered', c: GREEN, title: 'Husdjur', sub: 'En veckas beredskap för djuret',
+        intro: 'Du ansvarar för ditt djur även i kris och krig.',
+        steps: [['Foder och vatten', 'för minst en vecka.'], ['Mediciner', 'som djuret behöver.'], ['Bur', 'eller annat att bära djuret i.'], ['Nummer på papper:', 'veterinär, försäkring och id-nummer.'], ['Vid luftangrepp', 'får husdjur följa med till källare, garage och tunnelbana.']] },
+      { id: 'paverkan', g: 'stark', c: PURPLE, title: 'Falska nyheter och påverkan', sub: 'Tänk efter innan du delar',
+        intro: 'Andra länder och aktörer sprider lögner, förfalskade bilder och röster för att skapa oro och misstro.',
+        steps: [['Var vaksam', 'på sådant som väcker starka känslor.'], ['Dela bara', 'det du vet kommer från en pålitlig källa.'], ['Kolla', 'om flera olika källor säger samma sak.'], ['Vid en allvarlig händelse,', 'sök bekräftad information från myndigheter.']],
+        tip: 'Om Sverige blir angripet ger vi aldrig upp. Alla uppgifter om att motståndet ska upphöra är falska.',
+        link: 'Nyheter.dc.html', linkText: 'Till nyheter med faktakoll' },
+      { id: 'digital', g: 'stark', c: PURPLE, title: 'Digital säkerhet', sub: 'Skydda dina konton',
+        intro: 'Cyberattacker kan slå ut viktiga system. Så bidrar du:',
+        steps: [['Långa lösenord', 'med bokstäver, siffror och tecken.'], ['Klicka inte', 'på länkar eller bilagor från okända avsändare.'], ['Uppdatera', 'så fort det kommer säkerhetsuppdateringar.'], ['Säkerhetskopiera', 'det viktigaste, till exempel på ett usb-minne.']] },
+      { id: 'oro', g: 'stark', c: PURPLE, title: 'Om du är orolig', sub: 'Och hur du pratar med barn',
+        intro: 'Det är normalt att känna oro. Det här kan hjälpa:',
+        steps: [['Prata', 'med anhöriga, vänner eller grannar.'], ['Engagera dig', 'och hjälp andra att förbereda sig.'], ['Ta hand om dig:', 'mat, sömn och rörelse.'], ['Begränsa', 'flödet av negativa nyheter.'], ['Med barn:', 'förklara vad som händer, lyssna, säg bara det du vet är sant, och gör saker tillsammans.']],
+        tip: 'Mår du mycket dåligt, kontakta vården eller ring 1177.' },
+      { id: 'beredskap', g: 'samhalle', c: BLUE, title: 'Höjd beredskap och totalförsvar', sub: 'Vad som gäller för dig',
+        intro: 'Sverige har ett totalförsvar med militärt och civilt försvar, och är med i Nato. Vid krig eller krigsfara kan regeringen besluta om höjd beredskap.',
+        steps: [['Totalförsvarsplikt', 'gäller från året du fyller 16 till året du fyller 70.'], ['Krigsplacering:', 'har du fått en, ska du ta dig dit vid höjd beredskap.'], ['Annars', 'fortsätter du gå till ditt vanliga jobb.'], ['Engagera dig:', 'gå en HLR-kurs, bli blodgivare eller gå med i en frivillig försvarsorganisation.']] },
+      { id: 'nummer', g: 'samhalle', c: BLUE, title: 'Viktiga nummer', sub: '112, 114 14, 113 13, 1177',
+        intro: 'Skriv också upp numren på papper.',
+        steps: [['112', 'Akut nödläge: ambulans, räddningstjänst och polis.'], ['114 14', 'Polisen när det inte är bråttom.'], ['113 13', 'Information om allvarliga olyckor och kriser.'], ['1177', 'Råd om du är sjuk eller skadad.']] }
+    ];
+    const s = this.state;
+    const tile = (x) => ({ title: x.title, sub: x.sub, open: () => this.setState({ open: x.id }) });
+    const cur = C.find((x) => x.id === s.open);
+    const d = cur ? {
+      title: cur.title, intro: cur.intro, bg: cur.c.bg, fg: cur.c.fg, dot: cur.c.dot,
+      isSignals: !!cur.signals,
+      hasSteps: cur.steps.length > 0,
+      steps: cur.steps.map((st, i) => ({ n: i + 1, h: st[0], t: st[1] })),
+      hasTip: !!cur.tip, tip: cur.tip || '',
+      hasLink: !!cur.link, link: cur.link || '', linkText: cur.linkText || ''
+    } : { title: '', intro: '', bg: '#ffffff', fg: '#10151c', dot: '#10151c', isSignals: false, hasSteps: false, steps: [], hasTip: false, tip: '', hasLink: false, link: '', linkText: '' };
+    return {
+      showList: !cur, showDetail: !!cur, d,
+      akut: C.filter((x) => x.g === 'akut').map(tile),
+      forbered: C.filter((x) => x.g === 'forbered').map(tile),
+      stark: C.filter((x) => x.g === 'stark').map(tile),
+      samhalle: C.filter((x) => x.g === 'samhalle').map(tile),
+      back: () => this.setState({ open: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
