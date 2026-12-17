@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hushållsplan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#12305a}a:hover{color:#0b1f3a}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+    <div style="background: #0b1f3a; color: #ffffff; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <a href="Forbered.dc.html" aria-label="Tillbaka till Förbered" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #1d3a63; color: #ffffff; display: grid; place-items: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+        </a>
+        <div style="flex: 1; min-width: 0">
+          <h1 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">Er hushållsplan</h1>
+          <div style="font-size: 13px; color: #b8c4d6">{{ planSub }}</div>
+        </div>
+      </div>
+
+      <div role="group" aria-label="Välj profil" style="display: flex; gap: 6px; flex-wrap: wrap">
+        <sc-for list="{{ profiles }}" as="pr" hint-placeholder-count="3">
+          <button onClick="{{ pr.pick }}" aria-pressed="{{ pr.on }}" style="height: 34px; border-radius: 16px; border: 1.5px solid {{ pr.border }}; background: {{ pr.bg }}; color: {{ pr.fg }}; padding: 0 12px; font-size: 13px; font-weight: 600">{{ pr.name }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <span style="height: 28px; border-radius: 8px; background: #1d3a63; padding: 0 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600">{{ c }}</span>
+        </sc-for>
+        <a href="Intervju.dc.html" style="height: 28px; border-radius: 8px; padding: 0 6px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: #b8c4d6">Ändra</a>
+      </div>
+    </div>
+
+    <div style="padding: 14px 16px 6px">
+      <h2 style="margin: 0 0 8px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px">En vecka hemma kräver</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ needs }}" as="n" hint-placeholder-count="3">
+          <div style="border-radius: 16px; background: {{ n.bg }}; color: {{ n.fg }}; padding: 10px">
+            <div style="font-size: 12px; font-weight: 600">{{ n.label }}</div>
+            <div style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.15; margin-top: 2px">{{ n.value }}</div>
+            <div style="font-size: 12px; line-height: 1.3; margin-top: 2px">{{ n.note }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: {{ g.dot }}"></span>
+            <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px">{{ g.title }}</h2>
+            <span style="margin-left: auto; font-size: 13px; color: #4d5868">{{ g.count }}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+              <button onClick="{{ it.toggle }}" aria-pressed="{{ it.done }}" style="width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-radius: 16px; border: 1.5px solid {{ it.border }}; background: {{ it.bg }}; text-align: left; color: #0b1f3a">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: {{ it.iconBg }}; color: {{ it.iconFg }}; display: grid; place-items: center">
+                  <sc-if value="{{ it.isWater }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></sc-if>
+                  <sc-if value="{{ it.isHeat }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.5 0-6-2.4-6-5.6 0-3.6 3-5.4 3.6-9.4 2.4 1.4 3.6 3.6 3.6 5.6 1-.6 1.6-1.6 1.8-2.8 1.8 1.6 3 3.8 3 6.6 0 3.2-2.5 5.6-6 5.6z"></path></svg></sc-if>
+                  <sc-if value="{{ it.isMed }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"></rect><path d="M9.5 9.5l5 5"></path></svg></sc-if>
+                  <sc-if value="{{ it.isFood }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"></rect><path d="M6 9h12"></path><path d="M10 13h4"></path></svg></sc-if>
+                  <sc-if value="{{ it.isRadio }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M7 8l9-5"></path><circle cx="15.5" cy="14" r="2.5"></circle><path d="M6.5 12.5h3"></path><path d="M6.5 15.5h3"></path></svg></sc-if>
+                  <sc-if value="{{ it.isPeople }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"></path><path d="M15 14.5c3 0 6 2 6 5.5"></path></svg></sc-if>
+                  <sc-if value="{{ it.isPower }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"></path></svg></sc-if>
+                  <sc-if value="{{ it.isPet }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="1.8"></circle><circle cx="10" cy="6" r="1.8"></circle><circle cx="14" cy="6" r="1.8"></circle><circle cx="18" cy="10" r="1.8"></circle><path d="M12 11c-3 0-5.5 4-5.5 6.5 0 1.8 1.6 2.5 3 2.1 1-.3 1.7-.6 2.5-.6s1.5.3 2.5.6c1.4.4 3-.3 3-2.1 0-2.5-2.5-6.5-5.5-6.5z"></path></svg></sc-if>
+                  <sc-if value="{{ it.isCash }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6.5 9.5v.01"></path><path d="M17.5 14.5v.01"></path></svg></sc-if>
+                </span>
+                <span style="flex: 1; min-width: 0">
+                  <span style="display: block; font-size: 15px; font-weight: 700; line-height: 1.3; text-decoration: {{ it.strike }}">{{ it.title }}</span>
+                  <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #4d5868">{{ it.why }}</span>
+                </span>
+                <span style="flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: {{ it.boxBg }}; border: 2px solid {{ it.boxBorder }}; color: #ffffff">
+                  <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+
+      <a href="Forrad.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 20px; background: #e7ecf3; color: #0b1f3a; text-decoration: none">
+        <span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #12305a; color: #ffffff; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+        <span style="flex: 1"><span style="display: block; font-weight: 700; font-size: 15px">Hur länge räcker ert förråd?</span><span style="display: block; font-size: 13px; color: #4d5868">Fota skafferiet, så räknar vi dagarna</span></span>
+      </a>
+      <div style="font-size: 12px; line-height: 1.45; color: #4d5868">Bygger på de allmänna råden i Om krisen eller kriget kommer, valda och ordnade efter er profil. {{ srcNote }}</div>
+    </div>
+  </div>
+
+  <dc-import name="BottomNav" active="mer" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let saved = null;
+    try { const raw = window.localStorage.getItem('vma.profil'); if (raw) saved = JSON.parse(raw); } catch (e) {}
+    this.saved = saved && saved.hushall ? saved : null;
+    this.state = { which: this.saved ? 'egen' : 'familj', done: {} };
+    this.EX = {
+      familj: { hushall: { vuxna: 2, barn: 2, aldre: 0 }, bostad: 'lagenhet', uppvarmning: 'el', vatten: 'kommun', mediciner: ['astma'], husdjur: ['katt'], beroenden: [], natverk: 'slakt' },
+      pension: { hushall: { vuxna: 0, barn: 0, aldre: 1 }, bostad: 'landet', uppvarmning: 'ved', vatten: 'brunn', mediciner: ['annat'], husdjur: ['hund'], beroenden: ['ingenbil', 'hemtjanst'], natverk: 'grannar' }
+    };
+  }
+  plan(p) {
+    const h = p.hushall || {};
+    const pers = (h.vuxna || 0) + (h.barn || 0) + (h.aldre || 0) || 1;
+    const has = (k, v) => (p[k] || []).includes(v);
+    const dog = has('husdjur', 'hund');
+    const water = pers * 3 * 7 + (dog ? 7 : 0);
+    const A = [];
+    const add = (id, pri, icon, title, why) => A.push({ id, pri, icon, title, why });
+    if (p.vatten === 'brunn') add('vatten', 1, 'water', 'Lagra ' + water + ' liter vatten och skaffa dunkar', 'Brunnspumpen stannar när strömmen går. Räknat på 3 liter per person och dygn' + (dog ? ', plus vatten till hunden.' : '.'));
+    else add('vatten', 1, 'water', 'Lagra ' + water + ' liter vatten', '3 liter per person och dygn i en vecka för ' + pers + (pers === 1 ? ' person' : ' personer') + (dog ? ', plus till hunden.' : '.'));
+    if (p.uppvarmning === 'el') add('varme', 1, 'heat', 'Gör ett rum varmt utan el', 'Ni har eluppvärmning, så det blir kallt fort vid strömavbrott. Välj ett litet rum och samla filtar och sovsäckar där.');
+    else if (p.uppvarmning === 'olja') add('varme', 1, 'heat', 'Planera värmen utan el', 'Brännaren och pumpen behöver el. Samla filtar och sovsäckar i ett rum.');
+    else if (p.uppvarmning === 'ved') add('varme', 2, 'heat', 'Torr ved för en vecka inomhus', 'Med vedspis klarar ni värmen själva. Kolla sotningen och att brandvarnaren fungerar.');
+    else add('varme', 2, 'heat', 'Filtar och sovsäckar till alla', 'Fjärrvärmen kan också stanna om elen går.');
+    if (has('mediciner', 'astma')) add('medicin', 1, 'med', 'Extra astmamedicin för minst en vecka', 'Ni angav astma. Fråga vårdcentralen om en extra inhalator.');
+    if (has('mediciner', 'insulin')) add('kyl', 1, 'med', 'Kylväska och kylklampar till insulinet', 'Kylen slutar fungera vid strömavbrott. Fråga apoteket hur länge ert insulin håller i rumstemperatur.');
+    if (has('mediciner', 'annat')) add('medicin2', 1, 'med', 'Mediciner för minst en vecka extra', 'Ni tar medicin varje dag. Hämta ut nästa förpackning i god tid.');
+    if (has('beroenden', 'elhjalp')) add('elhjalp', 1, 'power', 'Reservström för hjälpmedlet', 'Fråga den som skrev ut hjälpmedlet om batteri eller vad ni gör om strömmen går.');
+    if (has('beroenden', 'hemtjanst')) add('hemtjanst', 2, 'people', 'Fråga hemtjänsten om deras krisplan', 'Ta reda på hur de når er om telefonerna inte fungerar.');
+    if (has('beroenden', 'ingenbil') && p.bostad === 'landet') add('skjuts', 2, 'people', 'Bestäm skjuts med en granne', 'Ni har ingen bil och bor långt från service.');
+    add('radio', 2, 'radio', 'Batteri- eller vevradio', 'Viktigt meddelande till allmänheten sänds i Sveriges Radio P4, även när mobilnätet ligger nere.');
+    if (p.bostad === 'landet' && p.uppvarmning === 'ved') add('mat', 2, 'food', 'Mat för en vecka som går att laga på vedspisen', (pers * 3 * 7) + ' måltider. Gryn, pasta, ris, konserver.');
+    else add('mat', 2, 'food', 'Mat för en vecka som går att äta kall', (pers * 3 * 7) + ' måltider. Utan el kan ni inte laga mat på spisen.');
+    if ((h.barn || 0) > 0) add('barn', 2, 'people', 'Barnens mat och något att göra', 'Mat barnen känner igen, och spel eller böcker som fungerar utan ström.');
+    if (p.natverk === 'ingen') add('natverk', 2, 'people', 'Bestäm vem ni kan höra av er till', 'Ni har ingen nära. Prata med en granne i förväg.');
+    else if (p.natverk === 'grannar') add('natverk', 3, 'people', 'Kom överens med grannarna', 'Vem har ved, radio eller bil? Vem kollar till vem?');
+    else add('natverk', 3, 'people', 'Bestäm var ni möts', 'Släkt nära är en tillgång. Bestäm en mötesplats om telefonerna inte fungerar.');
+    if (has('husdjur', 'katt') || dog || has('husdjur', 'annat')) add('djur', 3, 'pet', 'Djurmat ' + (has('husdjur', 'katt') ? 'och kattsand ' : '') + 'för en vecka', 'Ni angav ' + (p.husdjur || []).map((x) => ({ katt: 'katt', hund: 'hund', annat: 'andra djur' }[x])).join(' och ') + '.');
+    add('kontanter', 3, 'cash', 'Kontanter i små valörer', 'Kort och Swish kan sluta fungera.');
+    if (p.bostad !== 'landet') add('skyddsrum', 3, 'people', 'Ta reda på var närmaste skyddsrum är', 'Skylten sitter ofta vid porten. Kartan i appen visar de närmaste.');
+    return { A, pers, water };
+  }
+  chips(p) {
+    const h = p.hushall || {};
+    const ppl = [];
+    if (h.vuxna) ppl.push(h.vuxna + (h.vuxna === 1 ? ' vuxen' : ' vuxna'));
+    if (h.barn) ppl.push(h.barn + ' barn');
+    if (h.aldre) ppl.push(h.aldre === 1 ? '1 pensionär' : h.aldre + ' pensionärer');
+    const L = { lagenhet: 'Lägenhet', radhus: 'Villa i tätort', landet: 'Hus på landet', fjarr: 'Fjärrvärme', el: 'Eluppvärmning', ved: 'Vedspis', olja: 'Olja eller pellets', brunn: 'Egen brunn', astma: 'Astma', insulin: 'Insulin', annat: 'Daglig medicin', katt: 'Katt', hund: 'Hund', elhjalp: 'Elhjälpmedel', hemtjanst: 'Hemtjänst', ingenbil: 'Ingen bil' };
+    return [ppl.join(', '), L[p.bostad], L[p.uppvarmning], p.vatten === 'brunn' ? L.brunn : null]
+      .concat((p.mediciner || []).map((x) => L[x]), (p.husdjur || []).map((x) => (x === 'annat' ? 'Andra djur' : L[x])), (p.beroenden || []).map((x) => L[x])).filter(Boolean);
+  }
+  renderVals() {
+    const s = this.state;
+    const p = s.which === 'egen' && this.saved ? this.saved : this.EX[s.which] || this.EX.familj;
+    const { A, pers, water } = this.plan(p);
+    const key = s.which;
+    const done = s.done[key] || {};
+    const ICON = ['water', 'heat', 'med', 'food', 'radio', 'people', 'power', 'pet', 'cash'];
+    const PRI = { 1: { bg: '#fde8e7', fg: '#d7261e' }, 2: { bg: '#fff1e6', fg: '#a34400' }, 3: { bg: '#efeae2', fg: '#3c424d' } };
+    const mk = (a) => {
+      const d = !!done[a.id];
+      const o = { title: a.title, why: a.why, done: d,
+        toggle: () => this.setState({ done: { ...s.done, [key]: { ...done, [a.id]: !d } } }),
+        bg: d ? '#f6f2ec' : '#ffffff', border: d ? '#e7e1d7' : '#e7e1d7', strike: d ? 'line-through' : 'none',
+        iconBg: d ? '#e6f3ea' : PRI[a.pri].bg, iconFg: d ? '#0e5a36' : PRI[a.pri].fg,
+        boxBg: d ? '#16a05a' : '#ffffff', boxBorder: d ? '#16a05a' : '#b9bec6' };
+      ICON.forEach((k) => { o['is' + k.charAt(0).toUpperCase() + k.slice(1)] = a.icon === k; });
+      return o;
+    };
+    const G = [
+      { pri: 1, title: 'Gör först', dot: '#d7261e' },
+      { pri: 2, title: 'Gör den här månaden', dot: '#e07b00' },
+      { pri: 3, title: 'När ni har tid', dot: '#8a9099' }
+    ].map((g) => {
+      const its = A.filter((a) => a.pri === g.pri);
+      const n = its.filter((a) => done[a.id]).length;
+      return { ...g, items: its.map(mk), count: n + ' av ' + its.length + ' klart' };
+    }).filter((g) => g.items.length);
+    const total = A.length;
+    const nDone = A.filter((a) => done[a.id]).length;
+    const heat = { el: ['1 varmt rum', 'Utan el'], olja: ['1 varmt rum', 'Utan el'], ved: ['Ved 7 dygn', 'Torr, inomhus'], fjarr: ['Filtar', 'Till alla'] }[p.uppvarmning] || ['Filtar', 'Till alla'];
+    const opts = [];
+    if (this.saved) opts.push({ id: 'egen', name: 'Er profil' });
+    opts.push({ id: 'familj', name: 'Exempel: barnfamilj' }, { id: 'pension', name: 'Exempel: pensionär' });
+    return {
+      planSub: total + ' åtgärder · ' + nDone + ' klara · för ' + pers + (pers === 1 ? ' person' : ' personer'),
+      profiles: opts.map((o) => {
+        const on = o.id === s.which;
+        return { name: o.name, on, pick: () => this.setState({ which: o.id }), bg: on ? '#ffffff' : 'transparent', fg: on ? '#0b1f3a' : '#ffffff', border: on ? '#ffffff' : '#3a5275' };
+      }),
+      chips: this.chips(p),
+      needs: [
+        { label: 'Vatten', value: water + ' l', note: '3 l per person och dygn', bg: '#e7ecf3', fg: '#12305a' },
+        { label: 'Mat', value: (pers * 21) + ' mål', note: '3 mål om dagen', bg: '#f6f2ec', fg: '#3d362b' },
+        { label: 'Värme', value: heat[0], note: heat[1], bg: '#fff1e6', fg: '#6b2a00' }
+      ],
+      groups: G,
+      srcNote: s.which === 'egen' ? 'Profilen kommer från er intervju.' : 'Exempelprofil. Gör intervjun för en egen plan.'
+    };
+  }
+}
+</script>
+</body>
+</html>
