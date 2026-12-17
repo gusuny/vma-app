@@ -54,7 +54,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffffff;outline-offset:3p
       <a href="Vag.dc.html" style="height: 54px; border-radius: 16px; background: #0b1f3a; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; text-decoration: none">Visa vägen dit
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
       </a>
-      <button onClick="{{ toggle }}" style="height: 44px; border: 1.5px solid #cfc8bc; border-radius: 16px; background: #ffffff; color: #0b1f3a; font-size: 15px; font-weight: 600">Jag hinner inte dit</button>
+      <div style="display: flex; gap: 8px">
+        <button onClick="{{ toggle }}" style="flex: 1; height: 48px; border: 1.5px solid #cfc8bc; border-radius: 16px; background: #ffffff; color: #0b1f3a; font-size: 14px; font-weight: 600; padding: 0 6px; white-space: nowrap">Jag hinner inte dit</button>
+        <!-- Fungerar som OK-knappen: skickar OK till dem i Mitt kort -->
+        <button onClick="{{ sakerPlats }}" aria-pressed="{{ okSkickat }}" style="flex: 1; height: 48px; border: 0; border-radius: 16px; background: {{ sakerBg }}; color: #ffffff; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>{{ sakerText }}</button>
+      </div>
+      <sc-if value="{{ okSkickat }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="font-size: 14px; line-height: 1.4; color: #0e5a36; background: #e6f3ea; border-radius: 16px; padding: 10px 12px">OK skickat {{ okTid }} till dem i Mitt kort. Stanna där du är tills du hör Faran över. Tryck igen för att ångra.</div>
+      </sc-if>
     </div>
   </sc-if>
 
@@ -87,7 +94,22 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { indoor: false }; }
   renderVals() {
     const i = this.state.indoor;
-    return { showRoute: !i, showIndoor: i, toggle: () => this.setState({ indoor: !i }) };
+    // OK-status delas med OK-knappen i menyn och i Skyddsrum ('redo-ok-tid' i telefonens minne)
+    let okTid = '';
+    try { okTid = localStorage.getItem('redo-ok-tid') || ''; } catch (e) { okTid = ((typeof window !== 'undefined' && window.__redo) || {})['redo-ok-tid'] || ''; }
+    const sparaOk = (tid) => {
+      try { if (tid) localStorage.setItem('redo-ok-tid', tid); else localStorage.removeItem('redo-ok-tid'); }
+      catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo['redo-ok-tid'] = tid; } }
+      this.setState({ ver: Date.now() });
+    };
+    return {
+      showRoute: !i, showIndoor: i, toggle: () => this.setState({ indoor: !i }),
+      // "Redan på säker plats" fungerar som OK-knappen. Ett tryck till ångrar.
+      okSkickat: !!okTid, okTid,
+      sakerText: okTid ? 'OK skickat' : 'Redan på säker plats',
+      sakerBg: okTid ? '#0e7a45' : '#16a05a',
+      sakerPlats: () => { const d = new Date(); sparaOk(okTid ? '' : d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0')); }
+    };
   }
 }
 </script>
