@@ -11,12 +11,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+/* Nattläge: när data-tema="mork" byts ljusa färger mot mörka. Larmrött och OK-grönt behålls. */
+[data-tema="mork"][style*="background: #ffffff"], [data-tema="mork"] [style*="background: #ffffff"], [data-tema="mork"][style*="background: rgb(255, 255, 255)"], [data-tema="mork"] [style*="background: rgb(255, 255, 255)"]{background:#121821!important}
+[data-tema="mork"][style*="background: #f6f2ec"], [data-tema="mork"] [style*="background: #f6f2ec"], [data-tema="mork"][style*="background: rgb(246, 242, 236)"], [data-tema="mork"] [style*="background: rgb(246, 242, 236)"]{background:#1b222c!important}
+[data-tema="mork"][style*="background: #efeae2"], [data-tema="mork"] [style*="background: #efeae2"], [data-tema="mork"][style*="background: rgb(239, 234, 226)"], [data-tema="mork"] [style*="background: rgb(239, 234, 226)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #ece6da"], [data-tema="mork"] [style*="background: #ece6da"], [data-tema="mork"][style*="background: rgb(236, 230, 218)"], [data-tema="mork"] [style*="background: rgb(236, 230, 218)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e7e1d7"], [data-tema="mork"] [style*="background: #e7e1d7"], [data-tema="mork"][style*="background: rgb(231, 225, 215)"], [data-tema="mork"] [style*="background: rgb(231, 225, 215)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e4ded4"], [data-tema="mork"] [style*="background: #e4ded4"], [data-tema="mork"][style*="background: rgb(228, 222, 212)"], [data-tema="mork"] [style*="background: rgb(228, 222, 212)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e6f3ea"], [data-tema="mork"] [style*="background: #e6f3ea"], [data-tema="mork"][style*="background: rgb(230, 243, 234)"], [data-tema="mork"] [style*="background: rgb(230, 243, 234)"]{background:#13301f!important}
+[data-tema="mork"][style*="background: #e7ecf3"], [data-tema="mork"] [style*="background: #e7ecf3"], [data-tema="mork"][style*="background: rgb(231, 236, 243)"], [data-tema="mork"] [style*="background: rgb(231, 236, 243)"]{background:#1c2a3d!important}
+[data-tema="mork"][style*="background: #fff1e6"], [data-tema="mork"] [style*="background: #fff1e6"], [data-tema="mork"][style*="background: rgb(255, 241, 230)"], [data-tema="mork"] [style*="background: rgb(255, 241, 230)"]{background:#3a2a12!important}
+[data-tema="mork"][style*="background: #fff4d6"], [data-tema="mork"] [style*="background: #fff4d6"], [data-tema="mork"][style*="background: rgb(255, 244, 214)"], [data-tema="mork"] [style*="background: rgb(255, 244, 214)"]{background:#3a2a12!important}
+[data-tema="mork"][style*="background: #fde8e7"], [data-tema="mork"] [style*="background: #fde8e7"], [data-tema="mork"][style*="background: rgb(253, 232, 231)"], [data-tema="mork"] [style*="background: rgb(253, 232, 231)"]{background:#3a1614!important}
+[data-tema="mork"][style*="background: #fde8e6"], [data-tema="mork"] [style*="background: #fde8e6"], [data-tema="mork"][style*="background: rgb(253, 232, 230)"], [data-tema="mork"] [style*="background: rgb(253, 232, 230)"]{background:#3a1614!important}
+[data-tema="mork"][style*="background: #efeafd"], [data-tema="mork"] [style*="background: #efeafd"], [data-tema="mork"][style*="background: rgb(239, 234, 253)"], [data-tema="mork"] [style*="background: rgb(239, 234, 253)"]{background:#2a2346!important}
+[data-tema="mork"][style*="background: #0b1f3a"], [data-tema="mork"] [style*="background: #0b1f3a"], [data-tema="mork"][style*="background: rgb(11, 31, 58)"], [data-tema="mork"] [style*="background: rgb(11, 31, 58)"]{background:#2f5d9e!important}
+[data-tema="mork"][style*="background: #12305a"], [data-tema="mork"] [style*="background: #12305a"], [data-tema="mork"][style*="background: rgb(18, 48, 90)"], [data-tema="mork"] [style*="background: rgb(18, 48, 90)"]{background:#2f5d9e!important}
+[data-tema="mork"][style*="background: #e3f1f1"], [data-tema="mork"] [style*="background: #e3f1f1"], [data-tema="mork"][style*="background: rgb(227, 241, 241)"], [data-tema="mork"] [style*="background: rgb(227, 241, 241)"]{background:#123232!important}
+[data-tema="mork"][style*="color: #0b1f3a"], [data-tema="mork"] [style*="color: #0b1f3a"], [data-tema="mork"][style*="color: rgb(11, 31, 58)"], [data-tema="mork"] [style*="color: rgb(11, 31, 58)"]{color:#e8ecf2!important}
+[data-tema="mork"][style*="color: #12305a"], [data-tema="mork"] [style*="color: #12305a"], [data-tema="mork"][style*="color: rgb(18, 48, 90)"], [data-tema="mork"] [style*="color: rgb(18, 48, 90)"]{color:#e8ecf2!important}
+[data-tema="mork"][style*="color: #4d5868"], [data-tema="mork"] [style*="color: #4d5868"], [data-tema="mork"][style*="color: rgb(77, 88, 104)"], [data-tema="mork"] [style*="color: rgb(77, 88, 104)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #5d6675"], [data-tema="mork"] [style*="color: #5d6675"], [data-tema="mork"][style*="color: rgb(93, 102, 117)"], [data-tema="mork"] [style*="color: rgb(93, 102, 117)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #3e4a5c"], [data-tema="mork"] [style*="color: #3e4a5c"], [data-tema="mork"][style*="color: rgb(62, 74, 92)"], [data-tema="mork"] [style*="color: rgb(62, 74, 92)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #2a3647"], [data-tema="mork"] [style*="color: #2a3647"], [data-tema="mork"][style*="color: rgb(42, 54, 71)"], [data-tema="mork"] [style*="color: rgb(42, 54, 71)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #123d24"], [data-tema="mork"] [style*="color: #123d24"], [data-tema="mork"][style*="color: rgb(18, 61, 36)"], [data-tema="mork"] [style*="color: rgb(18, 61, 36)"]{color:#8fd3a8!important}
+[data-tema="mork"][style*="color: #0e5a36"], [data-tema="mork"] [style*="color: #0e5a36"], [data-tema="mork"][style*="color: rgb(14, 90, 54)"], [data-tema="mork"] [style*="color: rgb(14, 90, 54)"]{color:#8fd3a8!important}
+[data-tema="mork"][style*="color: #6b2a00"], [data-tema="mork"] [style*="color: #6b2a00"], [data-tema="mork"][style*="color: rgb(107, 42, 0)"], [data-tema="mork"] [style*="color: rgb(107, 42, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #5c4300"], [data-tema="mork"] [style*="color: #5c4300"], [data-tema="mork"][style*="color: rgb(92, 67, 0)"], [data-tema="mork"] [style*="color: rgb(92, 67, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #4a3600"], [data-tema="mork"] [style*="color: #4a3600"], [data-tema="mork"][style*="color: rgb(74, 54, 0)"], [data-tema="mork"] [style*="color: rgb(74, 54, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #5a2500"], [data-tema="mork"] [style*="color: #5a2500"], [data-tema="mork"][style*="color: rgb(90, 37, 0)"], [data-tema="mork"] [style*="color: rgb(90, 37, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #8f1712"], [data-tema="mork"] [style*="color: #8f1712"], [data-tema="mork"][style*="color: rgb(143, 23, 18)"], [data-tema="mork"] [style*="color: rgb(143, 23, 18)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #a3121a"], [data-tema="mork"] [style*="color: #a3121a"], [data-tema="mork"][style*="color: rgb(163, 18, 26)"], [data-tema="mork"] [style*="color: rgb(163, 18, 26)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #7a1410"], [data-tema="mork"] [style*="color: #7a1410"], [data-tema="mork"][style*="color: rgb(122, 20, 16)"], [data-tema="mork"] [style*="color: rgb(122, 20, 16)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #2c1d66"], [data-tema="mork"] [style*="color: #2c1d66"], [data-tema="mork"][style*="color: rgb(44, 29, 102)"], [data-tema="mork"] [style*="color: rgb(44, 29, 102)"]{color:#cfc3ff!important}
+[data-tema="mork"][style*="color: #0f6e6e"], [data-tema="mork"] [style*="color: #0f6e6e"], [data-tema="mork"][style*="color: rgb(15, 110, 110)"], [data-tema="mork"] [style*="color: rgb(15, 110, 110)"]{color:#7fd1d1!important}
+[data-tema="mork"][style*="color: #4c473c"], [data-tema="mork"] [style*="color: #4c473c"], [data-tema="mork"][style*="color: rgb(76, 71, 60)"], [data-tema="mork"] [style*="color: rgb(76, 71, 60)"]{color:#c9c2b4!important}
+[data-tema="mork"][style*="color: #3c424d"], [data-tema="mork"] [style*="color: #3c424d"], [data-tema="mork"][style*="color: rgb(60, 66, 77)"], [data-tema="mork"] [style*="color: rgb(60, 66, 77)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #3d424a"], [data-tema="mork"] [style*="color: #3d424a"], [data-tema="mork"][style*="color: rgb(61, 66, 74)"], [data-tema="mork"] [style*="color: rgb(61, 66, 74)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #7a130e"], [data-tema="mork"] [style*="color: #7a130e"], [data-tema="mork"][style*="color: rgb(122, 19, 14)"], [data-tema="mork"] [style*="color: rgb(122, 19, 14)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #9a3a33"], [data-tema="mork"] [style*="color: #9a3a33"], [data-tema="mork"][style*="color: rgb(154, 58, 51)"], [data-tema="mork"] [style*="color: rgb(154, 58, 51)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #6b5512"], [data-tema="mork"] [style*="color: #6b5512"], [data-tema="mork"][style*="color: rgb(107, 85, 18)"], [data-tema="mork"] [style*="color: rgb(107, 85, 18)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="solid #e7e1d7"], [data-tema="mork"] [style*="solid #e7e1d7"], [data-tema="mork"][style*="solid rgb(231, 225, 215)"], [data-tema="mork"] [style*="solid rgb(231, 225, 215)"]{border-color:#333c48!important}
+[data-tema="mork"][style*="solid #cfc8bc"], [data-tema="mork"] [style*="solid #cfc8bc"], [data-tema="mork"][style*="solid rgb(207, 200, 188)"], [data-tema="mork"] [style*="solid rgb(207, 200, 188)"]{border-color:#3b4552!important}
+[data-tema="mork"][style*="solid #e4ded4"], [data-tema="mork"] [style*="solid #e4ded4"], [data-tema="mork"][style*="solid rgb(228, 222, 212)"], [data-tema="mork"] [style*="solid rgb(228, 222, 212)"]{border-color:#333c48!important}
+[data-tema="mork"][style*="solid #e6e7ea"], [data-tema="mork"] [style*="solid #e6e7ea"], [data-tema="mork"][style*="solid rgb(230, 231, 234)"], [data-tema="mork"] [style*="solid rgb(230, 231, 234)"]{border-color:#333c48!important}
+[data-tema="mork"] a{color:#e8ecf2}
+@keyframes okpuls{0%{box-shadow:0 0 0 0 rgba(199,31,24,.55)}70%{box-shadow:0 0 0 14px rgba(199,31,24,0)}100%{box-shadow:0 0 0 0 rgba(199,31,24,0)}}
 </style>
 </helmet>
-<nav aria-label="Huvudmeny" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #0b1f3a; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
+<nav aria-label="Huvudmeny" data-tema="{{ tema }}" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #0b1f3a; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
+  <sc-if value="{{ maste }}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; align-items: center; gap: 10px; background: #c71f18; color: #ffffff; border-radius: 20px; padding: 10px 14px; box-shadow: 0 6px 16px rgba(0,0,0,.25); font-size: 13px; line-height: 1.35">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3 L22 20 H2 Z"></path><path d="M12 10 v4"></path><path d="M12 17.5 v.01"></path></svg>
+      <span style="flex: 1; min-width: 0"><strong style="display: block; font-size: 14px">{{ larmTitel }}: risk för liv och hälsa</strong>Tryck på OK när du är i säkerhet, så ser din familj att du är OK.</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg>
+    </div>
+  </sc-if>
   <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
     <div role="status" onClick="{{ hide }}" title="Tryck för att stänga" style="position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; align-items: center; gap: 10px; background: #0e5a36; color: #ffffff; border-radius: 20px; padding: 10px 12px; box-shadow: 0 6px 16px rgba(0,0,0,.25); cursor: pointer">
-      <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">Ditt OK är skickat</strong>Till Eva (mamma) ★, familjen (4) och vänner (8), enligt Mitt kort</span>
+      <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">Ditt OK är skickat {{ okTid }}</strong>Till Eva (mamma) ★, familjen (4) och vänner (8), enligt Mitt kort</span>
       <button onClick="{{ undo }}" style="flex: none; height: 32px; border: 1.5px solid #9fd3b2; border-radius: 16px; background: transparent; color: #ffffff; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer">Ångra</button>
       <button onClick="{{ hide }}" aria-label="Stäng" style="flex: none; width: 32px; height: 32px; border: none; border-radius: 16px; background: rgba(255,255,255,.15); color: #ffffff; display: grid; place-items: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
@@ -28,7 +81,7 @@ body{margin:0}
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>Assistent
   </a>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
-    <button onClick="{{ send }}" aria-label="Jag är OK – skicka till dem i Mitt kort" style="width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; border: 4px solid #ffffff; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; cursor: pointer">
+    <button onClick="{{ send }}" aria-label="Jag är OK – skicka till dem i Mitt kort" style="width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; border: 4px solid #ffffff; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(16,120,70,.4); animation: {{ puls }}; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; cursor: pointer">
       <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
       <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}"><span>OK</span></sc-if>
     </button>
@@ -44,24 +97,57 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["karta","assistent","nyheter","mer"],"default":"karta"},"$preview":{"width":390,"height":88}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { sent: false, toast: false }; }
+  // OK-status delas mellan alla skärmar via telefonens minne (localStorage):
+  //  'redo-ok-tid'   = klockslaget när man tryckte OK (tomt = inte skickat)
+  //  'redo-livsfara' = namnet på ett larm med risk för liv och hälsa (sätts av kartan och larmskärmen)
+  constructor(p) { super(p); this.state = { toast: false, ver: 0 }; }
+  las(nyckel) {
+    try { return localStorage.getItem(nyckel) || ''; } catch (e) { return ((typeof window !== 'undefined' && window.__redo) || {})[nyckel] || ''; }
+  }
+  spara(nyckel, varde) {
+    try { if (varde) localStorage.setItem(nyckel, varde); else localStorage.removeItem(nyckel); }
+    catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo[nyckel] = varde; } }
+    this.setState({ ver: this.state.ver + 1 });
+  }
+  componentDidMount() {
+    // Kolla varannan sekund om OK har skickats eller ett larm har kommit från en annan skärm
+    this.senast = this.las('redo-ok-tid') + '|' + this.las('redo-livsfara');
+    this.koll = setInterval(() => {
+      const nu = this.las('redo-ok-tid') + '|' + this.las('redo-livsfara');
+      if (nu !== this.senast) { this.senast = nu; this.setState({ ver: this.state.ver + 1 }); }
+    }, 2000);
+  }
+  componentWillUnmount() { clearInterval(this.koll); }
   renderVals() {
     const a = this.props.active ?? 'karta';
     const c = (k) => (a === k ? '#12305a' : '#4d5868');
-    const sent = this.state.sent;
+    const okTid = this.las('redo-ok-tid');
+    const larm = this.las('redo-livsfara');
+    const sent = !!okTid;
     // Ett tryck på OK skickar direkt till mottagarna som är valda i Mitt kort (Profil).
     // Utan internet går det som SMS eller via Nödchatt.
     return {
+      // Nattläge (mörkt gränssnitt) slås på under Mer och sparas i telefonens minne
+      tema: (() => { try { return localStorage.getItem('redo-tema') === 'mork' ? 'mork' : 'ljus'; } catch (e) { return 'ljus'; } })(),
       cKarta: c('karta'), cAssistent: c('assistent'), cNyheter: c('nyheter'), cMer: c('mer'),
-      sent, idle: !sent, okBg: sent ? '#0e7a45' : '#16a05a',
+      sent, idle: !sent, okBg: sent ? '#0e7a45' : '#16a05a', okTid,
       toast: this.state.toast,
+      // Vid larm med risk för liv och hälsa måste man trycka OK: rutan och den pulserande ringen
+      // syns tills man har gjort det.
+      maste: !!larm && !sent && !this.state.toast, larmTitel: larm.split(' – ')[0],
+      puls: larm && !sent ? 'okpuls 1.4s ease-out infinite' : 'none',
       // Första trycket skickar och visar bekräftelsen. Trycker man igen medan
       // bekräftelsen syns stängs den bara (inget skickas en gång till).
-      send: () => this.setState(this.state.toast ? { toast: false } : { sent: true, toast: true }),
+      send: () => {
+        if (this.state.toast) { this.setState({ toast: false }); return; }
+        const d = new Date();
+        this.spara('redo-ok-tid', d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0'));
+        this.setState({ toast: true });
+      },
       // Ett tryck på bekräftelserutan (eller krysset) stänger den. OK:et är fortfarande skickat.
       hide: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ toast: false }); },
       // Ångra tar tillbaka OK:et.
-      undo: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ sent: false, toast: false }); }
+      undo: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.spara('redo-ok-tid', ''); this.setState({ toast: false }); }
     };
   }
 }

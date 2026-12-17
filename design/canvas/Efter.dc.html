@@ -11,12 +11,57 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+/* Nattläge: när data-tema="mork" byts ljusa färger mot mörka. Larmrött och OK-grönt behålls. */
+[data-tema="mork"][style*="background: #ffffff"], [data-tema="mork"] [style*="background: #ffffff"], [data-tema="mork"][style*="background: rgb(255, 255, 255)"], [data-tema="mork"] [style*="background: rgb(255, 255, 255)"]{background:#121821!important}
+[data-tema="mork"][style*="background: #f6f2ec"], [data-tema="mork"] [style*="background: #f6f2ec"], [data-tema="mork"][style*="background: rgb(246, 242, 236)"], [data-tema="mork"] [style*="background: rgb(246, 242, 236)"]{background:#1b222c!important}
+[data-tema="mork"][style*="background: #efeae2"], [data-tema="mork"] [style*="background: #efeae2"], [data-tema="mork"][style*="background: rgb(239, 234, 226)"], [data-tema="mork"] [style*="background: rgb(239, 234, 226)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #ece6da"], [data-tema="mork"] [style*="background: #ece6da"], [data-tema="mork"][style*="background: rgb(236, 230, 218)"], [data-tema="mork"] [style*="background: rgb(236, 230, 218)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e7e1d7"], [data-tema="mork"] [style*="background: #e7e1d7"], [data-tema="mork"][style*="background: rgb(231, 225, 215)"], [data-tema="mork"] [style*="background: rgb(231, 225, 215)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e4ded4"], [data-tema="mork"] [style*="background: #e4ded4"], [data-tema="mork"][style*="background: rgb(228, 222, 212)"], [data-tema="mork"] [style*="background: rgb(228, 222, 212)"]{background:#252e3a!important}
+[data-tema="mork"][style*="background: #e6f3ea"], [data-tema="mork"] [style*="background: #e6f3ea"], [data-tema="mork"][style*="background: rgb(230, 243, 234)"], [data-tema="mork"] [style*="background: rgb(230, 243, 234)"]{background:#13301f!important}
+[data-tema="mork"][style*="background: #e7ecf3"], [data-tema="mork"] [style*="background: #e7ecf3"], [data-tema="mork"][style*="background: rgb(231, 236, 243)"], [data-tema="mork"] [style*="background: rgb(231, 236, 243)"]{background:#1c2a3d!important}
+[data-tema="mork"][style*="background: #fff1e6"], [data-tema="mork"] [style*="background: #fff1e6"], [data-tema="mork"][style*="background: rgb(255, 241, 230)"], [data-tema="mork"] [style*="background: rgb(255, 241, 230)"]{background:#3a2a12!important}
+[data-tema="mork"][style*="background: #fff4d6"], [data-tema="mork"] [style*="background: #fff4d6"], [data-tema="mork"][style*="background: rgb(255, 244, 214)"], [data-tema="mork"] [style*="background: rgb(255, 244, 214)"]{background:#3a2a12!important}
+[data-tema="mork"][style*="background: #fde8e7"], [data-tema="mork"] [style*="background: #fde8e7"], [data-tema="mork"][style*="background: rgb(253, 232, 231)"], [data-tema="mork"] [style*="background: rgb(253, 232, 231)"]{background:#3a1614!important}
+[data-tema="mork"][style*="background: #fde8e6"], [data-tema="mork"] [style*="background: #fde8e6"], [data-tema="mork"][style*="background: rgb(253, 232, 230)"], [data-tema="mork"] [style*="background: rgb(253, 232, 230)"]{background:#3a1614!important}
+[data-tema="mork"][style*="background: #efeafd"], [data-tema="mork"] [style*="background: #efeafd"], [data-tema="mork"][style*="background: rgb(239, 234, 253)"], [data-tema="mork"] [style*="background: rgb(239, 234, 253)"]{background:#2a2346!important}
+[data-tema="mork"][style*="background: #0b1f3a"], [data-tema="mork"] [style*="background: #0b1f3a"], [data-tema="mork"][style*="background: rgb(11, 31, 58)"], [data-tema="mork"] [style*="background: rgb(11, 31, 58)"]{background:#2f5d9e!important}
+[data-tema="mork"][style*="background: #12305a"], [data-tema="mork"] [style*="background: #12305a"], [data-tema="mork"][style*="background: rgb(18, 48, 90)"], [data-tema="mork"] [style*="background: rgb(18, 48, 90)"]{background:#2f5d9e!important}
+[data-tema="mork"][style*="background: #e3f1f1"], [data-tema="mork"] [style*="background: #e3f1f1"], [data-tema="mork"][style*="background: rgb(227, 241, 241)"], [data-tema="mork"] [style*="background: rgb(227, 241, 241)"]{background:#123232!important}
+[data-tema="mork"][style*="color: #0b1f3a"], [data-tema="mork"] [style*="color: #0b1f3a"], [data-tema="mork"][style*="color: rgb(11, 31, 58)"], [data-tema="mork"] [style*="color: rgb(11, 31, 58)"]{color:#e8ecf2!important}
+[data-tema="mork"][style*="color: #12305a"], [data-tema="mork"] [style*="color: #12305a"], [data-tema="mork"][style*="color: rgb(18, 48, 90)"], [data-tema="mork"] [style*="color: rgb(18, 48, 90)"]{color:#e8ecf2!important}
+[data-tema="mork"][style*="color: #4d5868"], [data-tema="mork"] [style*="color: #4d5868"], [data-tema="mork"][style*="color: rgb(77, 88, 104)"], [data-tema="mork"] [style*="color: rgb(77, 88, 104)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #5d6675"], [data-tema="mork"] [style*="color: #5d6675"], [data-tema="mork"][style*="color: rgb(93, 102, 117)"], [data-tema="mork"] [style*="color: rgb(93, 102, 117)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #3e4a5c"], [data-tema="mork"] [style*="color: #3e4a5c"], [data-tema="mork"][style*="color: rgb(62, 74, 92)"], [data-tema="mork"] [style*="color: rgb(62, 74, 92)"]{color:#a9b2bf!important}
+[data-tema="mork"][style*="color: #2a3647"], [data-tema="mork"] [style*="color: #2a3647"], [data-tema="mork"][style*="color: rgb(42, 54, 71)"], [data-tema="mork"] [style*="color: rgb(42, 54, 71)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #123d24"], [data-tema="mork"] [style*="color: #123d24"], [data-tema="mork"][style*="color: rgb(18, 61, 36)"], [data-tema="mork"] [style*="color: rgb(18, 61, 36)"]{color:#8fd3a8!important}
+[data-tema="mork"][style*="color: #0e5a36"], [data-tema="mork"] [style*="color: #0e5a36"], [data-tema="mork"][style*="color: rgb(14, 90, 54)"], [data-tema="mork"] [style*="color: rgb(14, 90, 54)"]{color:#8fd3a8!important}
+[data-tema="mork"][style*="color: #6b2a00"], [data-tema="mork"] [style*="color: #6b2a00"], [data-tema="mork"][style*="color: rgb(107, 42, 0)"], [data-tema="mork"] [style*="color: rgb(107, 42, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #5c4300"], [data-tema="mork"] [style*="color: #5c4300"], [data-tema="mork"][style*="color: rgb(92, 67, 0)"], [data-tema="mork"] [style*="color: rgb(92, 67, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #4a3600"], [data-tema="mork"] [style*="color: #4a3600"], [data-tema="mork"][style*="color: rgb(74, 54, 0)"], [data-tema="mork"] [style*="color: rgb(74, 54, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #5a2500"], [data-tema="mork"] [style*="color: #5a2500"], [data-tema="mork"][style*="color: rgb(90, 37, 0)"], [data-tema="mork"] [style*="color: rgb(90, 37, 0)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="color: #8f1712"], [data-tema="mork"] [style*="color: #8f1712"], [data-tema="mork"][style*="color: rgb(143, 23, 18)"], [data-tema="mork"] [style*="color: rgb(143, 23, 18)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #a3121a"], [data-tema="mork"] [style*="color: #a3121a"], [data-tema="mork"][style*="color: rgb(163, 18, 26)"], [data-tema="mork"] [style*="color: rgb(163, 18, 26)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #7a1410"], [data-tema="mork"] [style*="color: #7a1410"], [data-tema="mork"][style*="color: rgb(122, 20, 16)"], [data-tema="mork"] [style*="color: rgb(122, 20, 16)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #2c1d66"], [data-tema="mork"] [style*="color: #2c1d66"], [data-tema="mork"][style*="color: rgb(44, 29, 102)"], [data-tema="mork"] [style*="color: rgb(44, 29, 102)"]{color:#cfc3ff!important}
+[data-tema="mork"][style*="color: #0f6e6e"], [data-tema="mork"] [style*="color: #0f6e6e"], [data-tema="mork"][style*="color: rgb(15, 110, 110)"], [data-tema="mork"] [style*="color: rgb(15, 110, 110)"]{color:#7fd1d1!important}
+[data-tema="mork"][style*="color: #4c473c"], [data-tema="mork"] [style*="color: #4c473c"], [data-tema="mork"][style*="color: rgb(76, 71, 60)"], [data-tema="mork"] [style*="color: rgb(76, 71, 60)"]{color:#c9c2b4!important}
+[data-tema="mork"][style*="color: #3c424d"], [data-tema="mork"] [style*="color: #3c424d"], [data-tema="mork"][style*="color: rgb(60, 66, 77)"], [data-tema="mork"] [style*="color: rgb(60, 66, 77)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #3d424a"], [data-tema="mork"] [style*="color: #3d424a"], [data-tema="mork"][style*="color: rgb(61, 66, 74)"], [data-tema="mork"] [style*="color: rgb(61, 66, 74)"]{color:#c3cad4!important}
+[data-tema="mork"][style*="color: #7a130e"], [data-tema="mork"] [style*="color: #7a130e"], [data-tema="mork"][style*="color: rgb(122, 19, 14)"], [data-tema="mork"] [style*="color: rgb(122, 19, 14)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #9a3a33"], [data-tema="mork"] [style*="color: #9a3a33"], [data-tema="mork"][style*="color: rgb(154, 58, 51)"], [data-tema="mork"] [style*="color: rgb(154, 58, 51)"]{color:#ffb3ad!important}
+[data-tema="mork"][style*="color: #6b5512"], [data-tema="mork"] [style*="color: #6b5512"], [data-tema="mork"][style*="color: rgb(107, 85, 18)"], [data-tema="mork"] [style*="color: rgb(107, 85, 18)"]{color:#f3c98a!important}
+[data-tema="mork"][style*="solid #e7e1d7"], [data-tema="mork"] [style*="solid #e7e1d7"], [data-tema="mork"][style*="solid rgb(231, 225, 215)"], [data-tema="mork"] [style*="solid rgb(231, 225, 215)"]{border-color:#333c48!important}
+[data-tema="mork"][style*="solid #cfc8bc"], [data-tema="mork"] [style*="solid #cfc8bc"], [data-tema="mork"][style*="solid rgb(207, 200, 188)"], [data-tema="mork"] [style*="solid rgb(207, 200, 188)"]{border-color:#3b4552!important}
+[data-tema="mork"][style*="solid #e4ded4"], [data-tema="mork"] [style*="solid #e4ded4"], [data-tema="mork"][style*="solid rgb(228, 222, 212)"], [data-tema="mork"] [style*="solid rgb(228, 222, 212)"]{border-color:#333c48!important}
+[data-tema="mork"][style*="solid #e6e7ea"], [data-tema="mork"] [style*="solid #e6e7ea"], [data-tema="mork"][style*="solid rgb(230, 231, 234)"], [data-tema="mork"] [style*="solid rgb(230, 231, 234)"]{border-color:#333c48!important}
+[data-tema="mork"] a{color:#e8ecf2}
 a{color:#12305a}a:hover{color:#0b1f3a}
 button{font:inherit;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2px}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div data-tema="{{ tema }}" style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
   <div style="background: #0f6e6e; color: #ffffff; padding: 10px 18px 18px">
     <a href="Mer.dc.html" aria-label="Tillbaka till Mer" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none; margin: 0 0 6px -4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mer</a>
@@ -30,7 +75,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
       <div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #ffffff; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; font-weight: 800">3/4</div>
       <div style="flex: 1; min-width: 0">
         <div style="font-weight: 700; font-size: 16px">Hitta anhöriga</div>
-        <div style="font-size: 14px; color: #b81e17; font-weight: 600">Lisa behöver hjälp · 1,2 km bort</div>
+        <div style="font-size: 14px; color: #4d5868; font-weight: 600">Lisa har inte svarat</div>
       </div>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
     </a>
@@ -80,6 +125,8 @@ class Component extends DCLogic {
     const s = this.state.sent;
     const R = [{ id: 'hus', t: 'Skadad byggnad' }, { id: 'vag', t: 'Blockerad väg' }, { id: 'el', t: 'El eller vatten' }];
     return {
+      // Nattläge (mörkt gränssnitt) slås på under Mer och sparas i telefonens minne
+      tema: (() => { try { return localStorage.getItem('redo-tema') === 'mork' ? 'mork' : 'ljus'; } catch (e) { return 'ljus'; } })(),
       help: [
         { n: 'Mat och värme', d: 'Återsamling Eriksdalsbadet · öppet dygnet runt', m: '1,1 km', c: '#6b4bd6' },
         { n: 'Nödvatten', d: 'Hornstull · tankbil 08–20', m: '900 m', c: '#0b8fb0' },
