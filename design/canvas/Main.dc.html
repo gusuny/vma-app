@@ -9,46 +9,46 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1f4fd1}a:hover{color:#163a9c}
+a{color:#12305a}a:hover{color:#0b1f3a}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
-input::placeholder{color:#6b6f76}
+button:focus-visible,input:focus-visible{outline:3px solid #12305a;outline-offset:2px}
+input::placeholder{color:#5d6675}
 .chips::-webkit-scrollbar{display:none}
 @keyframes pulse{0%{transform:translate(-50%,-50%) scale(.6);opacity:.7}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pulse{animation:none!important}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 16px 6px">
     <div style="display: flex; align-items: center; gap: 10px">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ff6a13"></circle><path d="M17 7 L27 25 H7 Z" fill="#1f4fd1"></path></svg>
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0b1f3a"></rect><path d="M32 9 L14 15 V31 C14 43 22 51 32 56" fill="none" stroke="#f7934c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M32 9 L50 15 V31 C50 43 42 51 32 56" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M22.5 25 A12 12 0 0 1 41.5 25" fill="none" stroke="#ffd400" stroke-width="2.6" stroke-linecap="round"></path><path d="M19 22 A16.5 16.5 0 0 1 45 22" fill="none" stroke="#f7934c" stroke-width="2.6" stroke-linecap="round"></path><path d="M27 46 V29 H34 A5.5 5.5 0 0 1 34 40 H27 M33 40 L39.5 47" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       <div>
-        <div style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.1">Skyddsrum</div>
-        <div style="font-size: 13px; color: #5b6068">Simulerad data</div>
+        <div style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 1px; line-height: 1">REDO</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #4d5868; margin-top: 3px">KRIS &amp; BEREDSKAP</div>
       </div>
     </div>
-    <a href="Nightwatch.dc.html" style="display: flex; align-items: center; gap: 6px; height: 40px; border-radius: 999px; padding: 0 14px 0 10px; background: #10151c; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">
+    <a href="Nightwatch.dc.html" style="display: flex; align-items: center; gap: 6px; height: 40px; border-radius: 16px; padding: 0 14px 0 10px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
       Nightwatch
     </a>
   </div>
 
-  <button onClick="{{ nextAlert }}" aria-label="Visa nästa meddelande" style="margin: 8px 16px 0; border: 0; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: {{ vmaBg }}; color: {{ vmaFg }}">
+  <button onClick="{{ nextAlert }}" aria-label="Visa nästa meddelande" style="margin: 8px 16px 0; border: 0; border-radius: 20px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: {{ vmaBg }}; color: {{ vmaFg }}">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3 L22 20 H2 Z"></path><path d="M12 10 v4"></path><path d="M12 17.5 v.01"></path></svg>
     <div style="flex: 1; min-width: 0">
       <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; opacity: .9"><span>{{ vmaTag }}</span><span>{{ vmaCount }}</span></div>
-      <div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; margin-top: 2px">{{ alert.t }}</div>
+      <div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; margin-top: 2px">{{ alert.t }}</div>
       <div style="font-size: 14px; line-height: 1.35; margin-top: 3px">{{ alert.s }}</div>
     </div>
   </button>
 
   <div class="chips" style="display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 0; scrollbar-width: none">
     <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
-      <button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="flex: none; height: 36px; border-radius: 999px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}">
+      <button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="flex: none; height: 36px; border-radius: 16px; padding: 0 12px 0 8px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ c.border }}; background: {{ c.bg }}; color: {{ c.fg }}">
         <span style="width: 14px; height: 14px; border-radius: 50%; background: {{ c.dot }}; border: 2px solid #ffffff"></span>{{ c.label }}
       </button>
     </sc-for>
@@ -80,7 +80,7 @@ input::placeholder{color:#6b6f76}
         <div style="position: absolute; left: {{ ov.zone.left }}; top: {{ ov.zone.top }}; width: 5%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(215,38,30,.16); border: {{ sw.ov }} dashed #d7261e"></div>
       </sc-if>
 
-      <div style="position: absolute; left: {{ ov.me.left }}; top: {{ ov.me.top }}; width: 14px; height: 14px; transform: translate(-50%,-50%) scale({{ inv }}); border-radius: 50%; background: #1f4fd1; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35)"></div>
+      <div style="position: absolute; left: {{ ov.me.left }}; top: {{ ov.me.top }}; width: 14px; height: 14px; transform: translate(-50%,-50%) scale({{ inv }}); border-radius: 50%; background: #12305a; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,.35)"></div>
       <div class="pulse" style="position: absolute; left: {{ ov.me.left }}; top: {{ ov.me.top }}; width: 18px; height: 18px; scale: {{ inv }}; border-radius: 50%; background: rgba(31,79,209,.35); animation: pulse 2s ease-out infinite"></div>
 
       <sc-for list="{{ labels }}" as="lb" hint-placeholder-count="6">
@@ -102,7 +102,7 @@ input::placeholder{color:#6b6f76}
     </div>
 
     <sc-if value="{{ showDl }}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{ download }}" aria-label="{{ dlAria }}" style="position: absolute; left: 10px; bottom: 10px; height: 44px; max-width: 250px; border: 0; border-radius: 999px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px; background: {{ dlBg }}; color: {{ dlFg }}; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 14px; font-weight: 600; overflow: hidden">
+      <button onClick="{{ download }}" aria-label="{{ dlAria }}" style="position: absolute; left: 10px; bottom: 10px; height: 44px; max-width: 250px; border: 0; border-radius: 16px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px; background: {{ dlBg }}; color: {{ dlFg }}; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 14px; font-weight: 600; overflow: hidden">
         <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ dlBar }}; background: rgba(31,79,209,.14)"></span>
         <sc-if value="{{ dlDone }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
         <sc-if value="{{ dlNotDone }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></sc-if>
@@ -110,92 +110,92 @@ input::placeholder{color:#6b6f76}
       </button>
     </sc-if>
 
-    <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; background: #ffffff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: hidden">
-      <button onClick="{{ zoomIn }}" aria-label="Zooma in" style="width: 44px; height: 44px; border: 0; background: #ffffff; font-size: 22px; font-weight: 600; color: #10151c">+</button>
-      <div style="height: 1px; background: #e3e5e8"></div>
-      <button onClick="{{ zoomOut }}" aria-label="Zooma ut" style="width: 44px; height: 44px; border: 0; background: #ffffff; font-size: 22px; font-weight: 600; color: #10151c">−</button>
+    <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; background: #ffffff; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: hidden">
+      <button onClick="{{ zoomIn }}" aria-label="Zooma in" style="width: 44px; height: 44px; border: 0; background: #ffffff; font-size: 22px; font-weight: 600; color: #0b1f3a">+</button>
+      <div style="height: 1px; background: #e4ded4"></div>
+      <button onClick="{{ zoomOut }}" aria-label="Zooma ut" style="width: 44px; height: 44px; border: 0; background: #ffffff; font-size: 22px; font-weight: 600; color: #0b1f3a">−</button>
     </div>
-    <div style="position: absolute; right: 10px; top: 108px; display: flex; flex-direction: column; background: #ffffff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: hidden">
-      <button onClick="{{ openLayers }}" aria-label="Kartlager" aria-pressed="{{ layersOpen }}" style="width: 44px; height: 44px; border: 0; background: {{ layersBtnBg }}; color: #10151c; display: grid; place-items: center">
+    <div style="position: absolute; right: 10px; top: 108px; display: flex; flex-direction: column; background: #ffffff; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: hidden">
+      <button onClick="{{ openLayers }}" aria-label="Kartlager" aria-pressed="{{ layersOpen }}" style="width: 44px; height: 44px; border: 0; background: {{ layersBtnBg }}; color: #0b1f3a; display: grid; place-items: center">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"></path><path d="M2 13l10 5 10-5"></path><path d="M2 17.5l10 5 10-5"></path></svg>
       </button>
-      <div style="height: 1px; background: #e3e5e8"></div>
-      <button onClick="{{ openLegend }}" aria-label="Teckenförklaring" aria-pressed="{{ legendOpen }}" style="width: 44px; height: 44px; border: 0; background: {{ legendBtnBg }}; color: #10151c; display: grid; place-items: center">
+      <div style="height: 1px; background: #e4ded4"></div>
+      <button onClick="{{ openLegend }}" aria-label="Teckenförklaring" aria-pressed="{{ legendOpen }}" style="width: 44px; height: 44px; border: 0; background: {{ legendBtnBg }}; color: #0b1f3a; display: grid; place-items: center">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.01"></path></svg>
       </button>
     </div>
 
     <sc-if value="{{ layersOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; left: 10px; right: 64px; top: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
-        <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px">Kartlager</div><button onClick="{{ closePanel }}" aria-label="Stäng" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #eef0f3; font-size: 18px; color: #10151c">×</button></div>
-        <div style="font-size: 13px; font-weight: 600; color: #5b6068; margin-top: 8px">Kartstil</div>
+      <div style="position: absolute; left: 10px; right: 64px; top: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
+        <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px">Kartlager</div><button onClick="{{ closePanel }}" aria-label="Stäng" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efeae2; font-size: 18px; color: #0b1f3a">×</button></div>
+        <div style="font-size: 13px; font-weight: 600; color: #4d5868; margin-top: 8px">Kartstil</div>
         <div style="display: flex; gap: 6px; margin-top: 6px">
           <sc-for list="{{ bases }}" as="b" hint-placeholder-count="3">
-            <button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="flex: 1; height: 36px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1.5px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.name }}</button>
+            <button onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="flex: 1; height: 36px; border-radius: 16px; font-size: 13px; font-weight: 600; border: 1.5px solid {{ b.border }}; background: {{ b.bg }}; color: {{ b.fg }}">{{ b.name }}</button>
           </sc-for>
         </div>
-        <div style="font-size: 13px; font-weight: 600; color: #5b6068; margin-top: 12px">Lager</div>
+        <div style="font-size: 13px; font-weight: 600; color: #4d5868; margin-top: 12px">Lager</div>
         <sc-for list="{{ layerList }}" as="l" hint-placeholder-count="4">
-          <button onClick="{{ l.toggle }}" aria-pressed="{{ l.on }}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 0; border: 0; border-bottom: 1px solid #eceef1; background: transparent; color: #10151c; text-align: left">
-            <span style="flex: none; width: 23px; height: 14px; border-radius: 4px; background: {{ l.swatch }}; border: 1.5px solid {{ l.edge }}"></span>
-            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{ l.name }}</span><span style="display: block; font-size: 12px; color: #5b6068">{{ l.d }}</span></span>
-            <span style="flex: none; width: 40px; height: 24px; border-radius: 999px; background: {{ l.swBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ l.knob }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></span></span>
+          <button onClick="{{ l.toggle }}" aria-pressed="{{ l.on }}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 0; border: 0; border-bottom: 1px solid #e7e1d7; background: transparent; color: #0b1f3a; text-align: left">
+            <span style="flex: none; width: 23px; height: 14px; border-radius: 16px; background: {{ l.swatch }}; border: 1.5px solid {{ l.edge }}"></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{ l.name }}</span><span style="display: block; font-size: 12px; color: #4d5868">{{ l.d }}</span></span>
+            <span style="flex: none; width: 40px; height: 24px; border-radius: 16px; background: {{ l.swBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ l.knob }}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></span></span>
           </button>
         </sc-for>
       </div>
     </sc-if>
 
     <sc-if value="{{ legendOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; left: 10px; right: 64px; top: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
-        <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px">Teckenförklaring</div><button onClick="{{ closePanel }}" aria-label="Stäng" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #eef0f3; font-size: 18px; color: #10151c">×</button></div>
+      <div style="position: absolute; left: 10px; right: 64px; top: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
+        <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px">Teckenförklaring</div><button onClick="{{ closePanel }}" aria-label="Stäng" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efeae2; font-size: 18px; color: #0b1f3a">×</button></div>
         <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 7px; font-size: 14px">
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1f4fd1; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3; display: grid; place-items: center; color: #ffffff"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 H2 Z" fill="currentColor"></path></svg></span>Skyddsrum</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0b8fb0; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3; display: grid; place-items: center; color: #ffffff"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C12 2 5 10.5 5 15 a7 7 0 0 0 14 0 C19 10.5 12 2 12 2 Z" fill="currentColor"></path></svg></span>Nödvatten</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #12305a; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8; display: grid; place-items: center; color: #ffffff"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 H2 Z" fill="currentColor"></path></svg></span>Skyddsrum</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0b8fb0; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8; display: grid; place-items: center; color: #ffffff"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C12 2 5 10.5 5 15 a7 7 0 0 0 14 0 C19 10.5 12 2 12 2 Z" fill="currentColor"></path></svg></span>Nödvatten</div>
           <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; border: 2px solid #d7261e; display: grid; place-items: center; color: #d7261e"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"></path></svg></span>Sjukvård</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #6b4bd6; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3"></span>Återsamlingsplats</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #d7261e; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3; display: grid; place-items: center; color: #ffffff; font-weight: 800; font-size: 13px">!</span>Hot eller varning</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0f6e6e; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3; display: grid; place-items: center; color: #ffffff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 10v11"></path><circle cx="12" cy="8" r="2"></circle><path d="M7.5 3.5a7 7 0 0 0 0 9"></path><path d="M16.5 3.5a7 7 0 0 1 0 9"></path></svg></span>Sambandscentral</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 26px; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1f4fd1; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #c9cdd3"></span></span>Du är här</div>
-          <div style="height: 1px; background: #eceef1"></div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 4px; background: rgba(215,38,30,.16); border: 1.5px dashed #d7261e"></span>Riskområde</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 4px; background: rgba(224,123,0,.25); border: 1.5px dashed #e07b00"></span>Strömavbrott</div>
-          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 4px; background: repeating-linear-gradient(45deg, rgba(90,96,108,.45) 0 3px, transparent 3px 8px); border: {{ sw.ov }} solid #5a606c"></span>Störd mobiltäckning</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #6b4bd6; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8"></span>Återsamlingsplats</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #d7261e; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8; display: grid; place-items: center; color: #ffffff; font-weight: 800; font-size: 13px">!</span>Hot eller varning</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0f6e6e; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8; display: grid; place-items: center; color: #ffffff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 10v11"></path><circle cx="12" cy="8" r="2"></circle><path d="M7.5 3.5a7 7 0 0 0 0 9"></path><path d="M16.5 3.5a7 7 0 0 1 0 9"></path></svg></span>Sambandscentral</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 26px; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #12305a; border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbc4b8"></span></span>Du är här</div>
+          <div style="height: 1px; background: #e7e1d7"></div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 16px; background: rgba(215,38,30,.16); border: 1.5px dashed #d7261e"></span>Riskområde</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 16px; background: rgba(224,123,0,.25); border: 1.5px dashed #e07b00"></span>Strömavbrott</div>
+          <div style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 23px; height: 14px; border-radius: 16px; background: repeating-linear-gradient(45deg, rgba(90,96,108,.45) 0 3px, transparent 3px 8px); border: {{ sw.ov }} solid #5a606c"></span>Störd mobiltäckning</div>
           <div style="display: flex; align-items: center; gap: 10px"><svg width="26" height="14" aria-hidden="true" style="flex: none"><path d="M2 7h22" stroke="#16a05a" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"></path></svg>Evakueringsväg</div>
         </div>
       </div>
     </sc-if>
 
     <sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}">
-      <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
+      <div style="position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: calc(100% - 20px); overflow-y: auto; background: #ffffff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2)">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
           <div style="min-width: 0">
             <div style="font-size: 13px; font-weight: 600; color: {{ card.tagColor }}">{{ card.tag }}</div>
-            <div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ card.title }}</div>
+            <div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ card.title }}</div>
           </div>
-          <button onClick="{{ closeCard }}" aria-label="Stäng" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #eef0f3; font-size: 18px; color: #10151c">×</button>
+          <button onClick="{{ closeCard }}" aria-label="Stäng" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efeae2; font-size: 18px; color: #0b1f3a">×</button>
         </div>
-        <div style="font-size: 14px; line-height: 1.4; margin-top: 4px; color: #333a44">{{ card.body }}</div>
+        <div style="font-size: 14px; line-height: 1.4; margin-top: 4px; color: #2a3647">{{ card.body }}</div>
         <sc-if value="{{ card.hasCap }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top: 10px">
             <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600"><span>{{ card.capText }}</span><span style="color: #0e5a36">{{ card.capFree }}</span></div>
-            <div style="margin-top: 4px; height: 8px; border-radius: 999px; background: #eceef1; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{ card.capBar }}; background: {{ card.capColor }}"></div></div>
+            <div style="margin-top: 4px; height: 8px; border-radius: 16px; background: #e7e1d7; overflow: hidden"><div style="height: 100%; border-radius: 16px; width: {{ card.capBar }}; background: {{ card.capColor }}"></div></div>
           </div>
         </sc-if>
         <div style="margin-top: 8px; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 10px; row-gap: 3px; font-size: 13px; line-height: 1.35">
           <sc-for list="{{ card.facts }}" as="f" hint-placeholder-count="4">
-            <span style="color: #5b6068">{{ f.k }}</span><span style="color: #10151c; font-weight: 500">{{ f.v }}</span>
+            <span style="color: #4d5868">{{ f.k }}</span><span style="color: #0b1f3a; font-weight: 500">{{ f.v }}</span>
           </sc-for>
         </div>
         <sc-if value="{{ card.canRoute }}" hint-placeholder-val="{{ true }}">
-          <a href="Vag.dc.html" style="margin-top: 10px; display: inline-flex; align-items: center; height: 40px; border-radius: 999px; padding: 0 16px; background: #10151c; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Visa väg dit</a>
+          <a href="Vag.dc.html" style="margin-top: 10px; display: inline-flex; align-items: center; height: 40px; border-radius: 16px; padding: 0 16px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Visa väg dit</a>
         </sc-if>
       </div>
     </sc-if>
   </div>
 
   <a href="Assistent.dc.html" style="display: flex; gap: 8px; align-items: center; margin: 10px 16px 0; text-decoration: none">
-    <span style="flex: 1; min-width: 0; height: 48px; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #6b6f76; display: flex; align-items: center">Fråga assistenten: vad gör jag nu?</span>
-    <span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
+    <span style="flex: 1; min-width: 0; height: 48px; border-radius: 16px; padding: 0 18px; background: #efeae2; font-size: 16px; color: #5d6675; display: flex; align-items: center">Fråga assistenten: vad gör jag nu?</span>
+    <span style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #12305a; color: #ffffff; display: grid; place-items: center">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
     </span>
   </a>
@@ -230,7 +230,7 @@ class Component extends DCLogic {
     const list = crisis ? ALERTS.kris : ALERTS.prep;
     const ai = s.ai % list.length;
     const T = {
-      shelter: { label: 'Skyddsrum', bg: '#1f4fd1', fg: '#ffffff', border: '#ffffff', dot: '#1f4fd1' },
+      shelter: { label: 'Skyddsrum', bg: '#12305a', fg: '#ffffff', border: '#ffffff', dot: '#12305a' },
       water: { label: 'Vatten', bg: '#0b8fb0', fg: '#ffffff', border: '#ffffff', dot: '#0b8fb0' },
       med: { label: 'Sjukvård', bg: '#ffffff', fg: '#d7261e', border: '#d7261e', dot: '#ffffff' },
       meet: { label: 'Återsamling', bg: '#6b4bd6', fg: '#ffffff', border: '#ffffff', dot: '#6b4bd6' },
@@ -360,15 +360,15 @@ class Component extends DCLogic {
     });
     const chips = Object.keys(T).map(k => {
       const on = s.on[k];
-      return { label: T[k].label, on, dot: T[k].dot, bg: on ? '#10151c' : '#ffffff', fg: on ? '#ffffff' : '#10151c', border: on ? '#10151c' : '#d3d6db',
+      return { label: T[k].label, on, dot: T[k].dot, bg: on ? '#0b1f3a' : '#ffffff', fg: on ? '#ffffff' : '#0b1f3a', border: on ? '#0b1f3a' : '#cfc8bc',
         toggle: () => this.setState({ on: { ...s.on, [k]: !on }, sel: null }) };
     });
     const selP = PTS.find(p => p.id === s.sel && visible.includes(p));
     let card = null;
-    if (s.answer) card = { tag: 'Assistenten svarar', tagColor: '#1f4fd1', title: s.answer.title, body: s.answer.body, canRoute: !!s.answer.to };
+    if (s.answer) card = { tag: 'Assistenten svarar', tagColor: '#12305a', title: s.answer.title, body: s.answer.body, canRoute: !!s.answer.to };
     else if (selP) {
       const pct = selP.cap ? Math.round(selP.used / selP.cap * 100) : 0;
-      card = { tag: T[selP.type].label, tagColor: selP.type === 'threat' ? '#b81e17' : '#4a5160', title: selP.name, body: selP.body, canRoute: selP.type !== 'threat',
+      card = { tag: T[selP.type].label, tagColor: selP.type === 'threat' ? '#b81e17' : '#3e4a5c', title: selP.name, body: selP.body, canRoute: selP.type !== 'threat',
         facts: (selP.facts || []).map(f => ({ k: f[0], v: f[1] })), hasCap: !!selP.cap,
         capText: selP.cap ? (selP.used ? selP.used + ' av ' + selP.cap + ' platser upptagna' : selP.cap + ' platser · tomt just nu') : '',
         capFree: selP.cap ? (selP.cap - selP.used) + ' lediga' : '', capBar: pct + '%', capColor: pct > 85 ? '#d7261e' : (pct > 60 ? '#e07b00' : '#16a05a') };
@@ -377,8 +377,8 @@ class Component extends DCLogic {
     const hhmm = String(now.getHours()).padStart(2, '0') + '.' + String(now.getMinutes()).padStart(2, '0');
     return {
       isPrep: !crisis, isCrisis: crisis,
-      prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#5b6068' : '#10151c',
-      crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#5b6068',
+      prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#4d5868' : '#0b1f3a',
+      crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#4d5868',
       setPrep: () => this.setState({ mode: 'prep', ai: 0, sel: null, answer: null }),
       setCrisis: () => this.setState({ mode: 'kris', ai: 0, sel: null, answer: null }),
       vmaBg: crisis ? '#c71f18' : '#e6f3ea', vmaFg: crisis ? '#ffffff' : '#123d24',
@@ -395,12 +395,12 @@ class Component extends DCLogic {
         return { waterFill: B[0], landFill: B[1], landStroke: B[2], sweFill: B[3], sweStroke: B[4], labelFill: B[5], sweLabel: B[6], seaLabel: B[7], reliefStroke: '#8f9a74', reliefOpacity: B[8] };
       })(),
       layersOpen: s.panel === 'layers', legendOpen: s.panel === 'legend',
-      layersBtnBg: s.panel === 'layers' ? '#e8eefc' : '#ffffff', legendBtnBg: s.panel === 'legend' ? '#e8eefc' : '#ffffff',
+      layersBtnBg: s.panel === 'layers' ? '#e7ecf3' : '#ffffff', legendBtnBg: s.panel === 'legend' ? '#e7ecf3' : '#ffffff',
       openLayers: () => this.setState({ panel: s.panel === 'layers' ? null : 'layers', sel: null }),
       openLegend: () => this.setState({ panel: s.panel === 'legend' ? null : 'legend', sel: null }),
       closePanel: () => this.setState({ panel: null }),
       bases: [['standard', 'Standard'], ['terrang', 'Terräng'], ['mork', 'Mörk']].map(([id, name]) => ({ name, on: s.base === id,
-        bg: s.base === id ? '#10151c' : '#ffffff', fg: s.base === id ? '#ffffff' : '#10151c', border: s.base === id ? '#10151c' : '#d3d6db',
+        bg: s.base === id ? '#0b1f3a' : '#ffffff', fg: s.base === id ? '#ffffff' : '#0b1f3a', border: s.base === id ? '#0b1f3a' : '#cfc8bc',
         pick: () => this.setState({ base: id }) })),
       layerList: [
         ['risk', 'Riskområden', 'Områden med aktiva hot', 'rgba(215,38,30,.16)', '#d7261e'],
@@ -449,7 +449,7 @@ class Component extends DCLogic {
       dlText: s.dl === 'done' ? 'Sparad offline: karta och skyddsrum' : (s.dl === 'loading' ? 'Laddar ner… ' + s.pct + ' %' : 'Ladda ner karta och skyddsrum'),
       dlAria: s.dl === 'done' ? 'Offline-kartan med alla skyddsrum är sparad. Tryck för att ta bort den' : 'Ladda ner offline-karta med alla skyddsrum i Sverige, vatten och sjukvård',
       dlBar: s.dl === 'loading' ? s.pct + '%' : '0%',
-      dlBg: s.dl === 'done' ? '#e6f3ea' : '#ffffff', dlFg: s.dl === 'done' ? '#0e5a36' : '#10151c',
+      dlBg: s.dl === 'done' ? '#e6f3ea' : '#ffffff', dlFg: s.dl === 'done' ? '#0e5a36' : '#0b1f3a',
       download: () => {
         if (s.dl === 'loading') return;
         if (s.dl === 'done') { this.setState({ dl: 'idle', pct: 0 }); return; }

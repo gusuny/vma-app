@@ -8,24 +8,24 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1f4fd1}a:hover{color:#163a9c}
+a{color:#12305a}a:hover{color:#0b1f3a}
 button{font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2px}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
   <div style="background: #0e5a36; color: #ffffff; padding: 24px 20px 20px">
     <div style="font-size: 14px; font-weight: 600; opacity: .9">Skyddsrum Katarina · 14.56</div>
-    <h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 36px; line-height: 1.05">Du är i skydd.</h1>
+    <h1 style="margin: 6px 0 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.05">Du är i skydd.</h1>
     <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45">Stanna här tills larmet blåses av. Appen säger till när faran är över.</p>
   </div>
 
   <div style="padding: 16px 20px 0; display: flex; gap: 14px; align-items: center">
-    <button onClick="{{ toggleOk }}" aria-pressed="{{ okSent }}" aria-label="Jag är OK – meddela familj och vänner" style="flex: none; width: 84px; height: 84px; border-radius: 50%; border: 5px solid {{ okRing }}; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 26px; box-shadow: 0 6px 18px rgba(16,120,70,.3)">
+    <button onClick="{{ toggleOk }}" aria-pressed="{{ okSent }}" aria-label="Jag är OK – meddela familj och vänner" style="flex: none; width: 84px; height: 84px; border-radius: 50%; border: 5px solid {{ okRing }}; background: {{ okBg }}; color: #ffffff; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 26px; box-shadow: 0 6px 18px rgba(16,120,70,.3)">
       <sc-if value="{{ okSent }}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
       <sc-if value="{{ okIdle }}" hint-placeholder-val="{{ true }}"><span>OK</span></sc-if>
     </button>
@@ -34,19 +34,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
 
   <div style="padding: 18px 20px 0">
     <div style="display: flex; justify-content: space-between; align-items: baseline">
-      <h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Familjen</h2>
-      <span style="font-size: 13px; color: #4a5160">{{ summary }}</span>
+      <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Familjen</h2>
+      <span style="font-size: 13px; color: #3e4a5c">{{ summary }}</span>
     </div>
     <div style="margin-top: 8px; display: flex; flex-direction: column">
       <sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eceef1">
-          <div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #eef0f3; display: grid; place-items: center; font-weight: 700; font-size: 15px">{{ p.initial }}</div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e7e1d7">
+          <div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #efeae2; display: grid; place-items: center; font-weight: 700; font-size: 15px">{{ p.initial }}</div>
           <div style="flex: 1; min-width: 0">
             <div style="font-weight: 600; font-size: 16px">{{ p.name }}</div>
             <div style="font-size: 13px; font-weight: 600; color: {{ p.color }}">{{ p.status }}</div>
           </div>
           <sc-if value="{{ p.canNudge }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ p.nudge }}" style="flex: none; height: 36px; border: 1.5px solid #d3d6db; border-radius: 999px; background: #ffffff; color: #10151c; padding: 0 14px; font-size: 14px; font-weight: 600">{{ p.nudgeLabel }}</button>
+            <button onClick="{{ p.nudge }}" style="flex: none; height: 36px; border: 1.5px solid #cfc8bc; border-radius: 16px; background: #ffffff; color: #0b1f3a; padding: 0 14px; font-size: 14px; font-weight: 600">{{ p.nudgeLabel }}</button>
           </sc-if>
         </div>
       </sc-for>
@@ -54,18 +54,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
   </div>
 
   <div style="padding: 16px 20px 0">
-    <h2 style="margin: 0 0 8px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Medan du väntar</h2>
+    <h2 style="margin: 0 0 8px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Medan du väntar</h2>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <a href="Assistent.dc.html" style="border-radius: 14px; background: #e8eefc; color: #10151c; padding: 12px; font-size: 14px; line-height: 1.35; text-decoration: none"><strong style="display: block; font-size: 15px; color: #1f4fd1">Fråga assistenten</strong>Första hjälpen, vatten, vad händer nu</a>
-      <div style="border-radius: 14px; background: #f3f1ec; padding: 12px; font-size: 14px; line-height: 1.35"><strong style="display: block; font-size: 15px">Spara batteri</strong>Sänk ljusstyrkan, stäng av appar du inte behöver</div>
-      <div style="border-radius: 14px; background: #f3f1ec; padding: 12px; font-size: 14px; line-height: 1.35"><strong style="display: block; font-size: 15px">Räkna med några dagar</strong>Här finns vatten och enkla toaletter</div>
-      <a href="Krisguide.dc.html" style="border-radius: 14px; background: #efeafd; color: #2c1d66; padding: 12px; font-size: 14px; line-height: 1.35; text-decoration: none"><strong style="display: block; font-size: 15px">Krisguiden</strong>Om du är orolig, prata med barn</a>
+      <a href="Assistent.dc.html" style="border-radius: 20px; background: #e7ecf3; color: #0b1f3a; padding: 12px; font-size: 14px; line-height: 1.35; text-decoration: none"><strong style="display: block; font-size: 15px; color: #12305a">Fråga assistenten</strong>Första hjälpen, vatten, vad händer nu</a>
+      <div style="border-radius: 20px; background: #f6f2ec; padding: 12px; font-size: 14px; line-height: 1.35"><strong style="display: block; font-size: 15px">Spara batteri</strong>Sänk ljusstyrkan, stäng av appar du inte behöver</div>
+      <div style="border-radius: 20px; background: #f6f2ec; padding: 12px; font-size: 14px; line-height: 1.35"><strong style="display: block; font-size: 15px">Räkna med några dagar</strong>Här finns vatten och enkla toaletter</div>
+      <a href="Krisguide.dc.html" style="border-radius: 20px; background: #efeafd; color: #2c1d66; padding: 12px; font-size: 14px; line-height: 1.35; text-decoration: none"><strong style="display: block; font-size: 15px">Krisguiden</strong>Om du är orolig, prata med barn</a>
     </div>
   </div>
 
   <div style="margin-top: auto; padding: 12px 20px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 15px">
     <a href="Main.dc.html" style="font-weight: 600">Tillbaka till kartan</a>
-    <span style="color: #6b6f76; font-size: 13px">Simulerade kontakter</span>
+    <span style="color: #5d6675; font-size: 13px">Simulerade kontakter</span>
   </div>
 </div>
 </x-dc>
@@ -76,7 +76,7 @@ class Component extends DCLogic {
     const s = this.state;
     const P = [
       { id: 'a', name: 'Mamma', status: 'OK · i skydd 14.52', color: '#0e7a45' },
-      { id: 'b', name: 'Johan', status: 'Har inte svarat', color: '#6b6f76', canNudge: true },
+      { id: 'b', name: 'Johan', status: 'Har inte svarat', color: '#5d6675', canNudge: true },
       { id: 'c', name: 'Lisa', status: 'Behöver hjälp · 1,2 km bort', color: '#b81e17', canNudge: true, help: true },
       { id: 'd', name: 'Pappa', status: 'OK · hemma i källaren 14.50', color: '#0e7a45' }
     ];

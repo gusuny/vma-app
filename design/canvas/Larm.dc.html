@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{color:#ffffff}a:hover{color:#ffe2df}
@@ -33,39 +33,39 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffffff;outline-offset:3p
   </div>
 
   <div>
-    <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.02">Flyglarm.<br>Sök skydd nu.</h1>
+    <h1 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.02">Flyglarm.<br>Sök skydd nu.</h1>
     <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.45">Stockholms län. Gå till närmaste skyddsrum. Om du inte hinner: ett rum utan fönster, så långt ner i huset som möjligt.</p>
   </div>
 
   <sc-if value="{{ showRoute }}" hint-placeholder-val="{{ true }}">
-    <div style="background: #ffffff; color: #10151c; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #ffffff; color: #0b1f3a; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
       <div style="display: flex; gap: 12px; align-items: center">
-        <div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
+        <div style="flex: none; width: 44px; height: 44px; border-radius: 16px; background: #12305a; color: #ffffff; display: grid; place-items: center">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 H2 Z" fill="currentColor"></path></svg>
         </div>
         <div>
-          <div style="font-size: 13px; font-weight: 600; color: #4a5160">Närmaste skyddsrum</div>
-          <div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">Skyddsrum Katarina</div>
-          <div style="font-size: 14px; color: #333a44">600 m · ca 8 min att gå · öppet</div>
+          <div style="font-size: 13px; font-weight: 600; color: #3e4a5c">Närmaste skyddsrum</div>
+          <div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Skyddsrum Katarina</div>
+          <div style="font-size: 14px; color: #2a3647">600 m · ca 8 min att gå · öppet</div>
         </div>
       </div>
-      <a href="Vag.dc.html" style="height: 54px; border-radius: 999px; background: #10151c; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; text-decoration: none">Visa vägen dit
+      <a href="Vag.dc.html" style="height: 54px; border-radius: 16px; background: #0b1f3a; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 700; text-decoration: none">Visa vägen dit
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
       </a>
-      <button onClick="{{ toggle }}" style="height: 44px; border: 1.5px solid #d3d6db; border-radius: 999px; background: #ffffff; color: #10151c; font-size: 15px; font-weight: 600">Jag hinner inte dit</button>
+      <button onClick="{{ toggle }}" style="height: 44px; border: 1.5px solid #cfc8bc; border-radius: 16px; background: #ffffff; color: #0b1f3a; font-size: 15px; font-weight: 600">Jag hinner inte dit</button>
     </div>
   </sc-if>
 
   <sc-if value="{{ showIndoor }}" hint-placeholder-val="{{ false }}">
-    <div style="background: #ffffff; color: #10151c; border-radius: 20px; padding: 16px">
-      <div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 8px">Skydda dig där du är</div>
+    <div style="background: #ffffff; color: #0b1f3a; border-radius: 20px; padding: 16px">
+      <div style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px; margin-bottom: 8px">Skydda dig där du är</div>
       <ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5">
         <li>Gå in. Källare, garage eller tunnelbana under mark skyddar bäst, annars ett rum utan fönster.</li>
         <li>Håll avstånd till fönster och glasdörrar.</li>
         <li>Är du ute utan skydd: lägg dig ner i en grop eller ett dike.</li>
         <li>Lyssna på Sveriges Radio P4 för nya besked. Stanna tills du hör Faran över.</li>
       </ol>
-      <button onClick="{{ toggle }}" style="margin-top: 12px; height: 44px; width: 100%; border: 1.5px solid #d3d6db; border-radius: 999px; background: #ffffff; color: #10151c; font-size: 15px; font-weight: 600">Tillbaka till skyddsrummet</button>
+      <button onClick="{{ toggle }}" style="margin-top: 12px; height: 44px; width: 100%; border: 1.5px solid #cfc8bc; border-radius: 16px; background: #ffffff; color: #0b1f3a; font-size: 15px; font-weight: 600">Tillbaka till skyddsrummet</button>
     </div>
   </sc-if>
 
