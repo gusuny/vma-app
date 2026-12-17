@@ -8,25 +8,25 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1f4fd1}a:hover{color:#163a9c}
+a{color:#12305a}a:hover{color:#0b1f3a}
 button{font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2px}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
   <div style="padding: 20px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
-    <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 28px">Nyheter</h1>
-    <span style="font-size: 13px; color: #5b6068">Uppdaterat 15.05</span>
+    <h1 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 28px">Nyheter</h1>
+    <span style="font-size: 13px; color: #4d5868">Uppdaterat 15.05</span>
   </div>
 
   <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 14px">
-    <div style="background: #10151c; color: #ffffff; border-radius: 18px; padding: 14px">
+    <div style="background: #0b1f3a; color: #ffffff; border-radius: 6px; padding: 14px">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
-        <div style="font-size: 13px; font-weight: 600; color: #b9c6f2">Läget just nu · sammanfattat av assistenten</div>
+        <div style="font-size: 13px; font-weight: 600; color: #b8c4d6">Läget just nu · sammanfattat av assistenten</div>
         <button onClick="{{ summarize }}" aria-label="Sammanfatta igen" style="flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #2a3140; color: #ffffff; display: grid; place-items: center">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path></svg>
         </button>
@@ -37,26 +37,26 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
 
     <div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
       <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-        <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex: none; height: 36px; border-radius: 999px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.name }}</button>
+        <button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex: none; height: 36px; border-radius: 4px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.name }}</button>
       </sc-for>
     </div>
 
     <div style="display: flex; flex-direction: column">
       <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
-        <button onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="text-align: left; border: 0; border-bottom: 1px solid #eceef1; background: transparent; color: #10151c; padding: 12px 0; display: flex; flex-direction: column; gap: 4px">
+        <button onClick="{{ n.toggle }}" aria-expanded="{{ n.open }}" style="text-align: left; border: 0; border-bottom: 1px solid #e7e1d7; background: transparent; color: #0b1f3a; padding: 12px 0; display: flex; flex-direction: column; gap: 4px">
           <span style="display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 700">
-            <span style="border-radius: 999px; padding: 2px 8px; background: {{ n.tagBg }}; color: {{ n.tagFg }}">{{ n.tag }}</span>
-            <span style="color: #5b6068; font-weight: 600">{{ n.src }} · {{ n.time }}</span>
+            <span style="border-radius: 4px; padding: 2px 8px; background: {{ n.tagBg }}; color: {{ n.tagFg }}">{{ n.tag }}</span>
+            <span style="color: #4d5868; font-weight: 600">{{ n.src }} · {{ n.time }}</span>
           </span>
-          <span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">{{ n.title }}</span>
+          <span style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">{{ n.title }}</span>
           <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size: 15px; line-height: 1.45; color: #333a44">{{ n.body }}</span>
+            <span style="font-size: 15px; line-height: 1.45; color: #2a3647">{{ n.body }}</span>
           </sc-if>
         </button>
       </sc-for>
     </div>
-    <div style="background: #efeafd; color: #2c1d66; border-radius: 18px; padding: 14px">
-      <h2 style="margin: 0 0 6px; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px">Innan du delar något</h2>
+    <div style="background: #efeafd; color: #2c1d66; border-radius: 6px; padding: 14px">
+      <h2 style="margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px">Innan du delar något</h2>
       <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5">
         <li>Väcker det starka känslor? Var extra vaksam.</li>
         <li>Dela bara från källor du litar på.</li>
@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2p
       </ul>
       <a href="Krisguide.dc.html" style="display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: #4a2fb0">Läs mer i krisguiden</a>
     </div>
-    <div style="font-size: 12px; color: #6b6f76">Påhittade nyheter för demon.</div>
+    <div style="font-size: 12px; color: #5d6675">Påhittade nyheter för demon.</div>
   </div>
 
   <dc-import name="BottomNav" active="nyheter" hint-size="390px,88px"></dc-import>
@@ -107,13 +107,13 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const F = [{ id: 'alla', name: 'Alla' }, { id: 'lokalt', name: 'Mitt område' }, { id: 'officiellt', name: 'Officiellt' }, { id: 'faktakoll', name: 'Faktakoll' }];
-    const T = { officiellt: ['Officiellt', '#e8eefc', '#163a9c'], faktakoll: ['Desinformation', '#fde8e7', '#a3121a'], lokalt: ['Lokalt', '#f3f1ec', '#4c473c'] };
+    const T = { officiellt: ['Officiellt', '#e7ecf3', '#0b1f3a'], faktakoll: ['Desinformation', '#fde8e7', '#a3121a'], lokalt: ['Lokalt', '#f6f2ec', '#4c473c'] };
     const list = this.items().filter((n) => s.filter === 'alla' || (s.filter === 'lokalt' ? n.local : n.kind === s.filter));
     return {
       summary: s.busy ? 'Sammanfattar…' : (s.summary || '• Skyddsrummen på Södermalm är öppna dygnet runt.\n• Strömmen är nästan tillbaka, men inte runt Hornstull.\n• Ryktet om förgiftat kranvatten är falskt. Vattnet går att dricka.'),
       sumSource: s.real ? 'Sammanfattat av AI (Claude) från nyheterna nedan.' : 'Simulerad sammanfattning för demon.',
       summarize: () => this.summarize(),
-      filters: F.map((f) => ({ name: f.name, on: f.id === s.filter, bg: f.id === s.filter ? '#10151c' : '#ffffff', fg: f.id === s.filter ? '#ffffff' : '#10151c', border: f.id === s.filter ? '#10151c' : '#d3d6db', pick: () => this.setState({ filter: f.id }) })),
+      filters: F.map((f) => ({ name: f.name, on: f.id === s.filter, bg: f.id === s.filter ? '#0b1f3a' : '#ffffff', fg: f.id === s.filter ? '#ffffff' : '#0b1f3a', border: f.id === s.filter ? '#0b1f3a' : '#cfc8bc', pick: () => this.setState({ filter: f.id }) })),
       news: list.map((n) => { const t = T[n.kind]; const open = s.open === n.id; return { ...n, open, tag: t[0], tagBg: t[1], tagFg: t[2], toggle: () => this.setState({ open: open ? null : n.id }) }; })
     };
   }

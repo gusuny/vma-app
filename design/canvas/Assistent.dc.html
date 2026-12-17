@@ -8,26 +8,26 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1f4fd1}a:hover{color:#163a9c}
+a{color:#12305a}a:hover{color:#0b1f3a}
 button{font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
-input::placeholder{color:#6b6f76}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #12305a;outline-offset:2px}
+input::placeholder{color:#5d6675}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #10151c; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-  <div style="padding: 18px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eceef1">
+  <div style="padding: 18px 16px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e7e1d7">
     <div style="min-width: 0">
-      <div style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">Assistenten</div>
+      <div style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">Assistenten</div>
       <div style="font-size: 13px; color: {{ aiColor }}; font-weight: 600">{{ aiLabel }}</div>
     </div>
-    <div style="display: flex; background: #eef0f3; border-radius: 999px; padding: 3px">
-      <button onClick="{{ setPrep }}" aria-pressed="{{ isPrep }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ prepBg }}; color: {{ prepFg }}">Förbered</button>
-      <button onClick="{{ setCrisis }}" aria-pressed="{{ isCrisis }}" style="border: 0; border-radius: 999px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ crisisBg }}; color: {{ crisisFg }}">Kris</button>
+    <div style="display: flex; background: #efeae2; border-radius: 4px; padding: 3px">
+      <button onClick="{{ setPrep }}" aria-pressed="{{ isPrep }}" style="border: 0; border-radius: 4px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ prepBg }}; color: {{ prepFg }}">Förbered</button>
+      <button onClick="{{ setCrisis }}" aria-pressed="{{ isCrisis }}" style="border: 0; border-radius: 4px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ crisisBg }}; color: {{ crisisFg }}">Kris</button>
     </div>
   </div>
 
@@ -39,34 +39,34 @@ input::placeholder{color:#6b6f76}
         <sc-if value="{{ m.hasTools }}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 300px">
             <sc-for list="{{ m.tools }}" as="t" hint-placeholder-count="2">
-              <span style="font-size: 12px; font-weight: 600; color: #1f4fd1; background: #e8eefc; border-radius: 999px; padding: 3px 9px">{{ t }}</span>
+              <span style="font-size: 12px; font-weight: 600; color: #12305a; background: #e7ecf3; border-radius: 4px; padding: 3px 9px">{{ t }}</span>
             </sc-for>
           </div>
         </sc-if>
-        <div style="max-width: 300px; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; white-space: pre-line; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.text }}</div>
+        <div style="max-width: 300px; padding: 10px 14px; border-radius: 6px; font-size: 15px; line-height: 1.45; white-space: pre-line; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.text }}</div>
         <sc-if value="{{ m.photo }}" hint-placeholder-val="{{ false }}">
           <a href="Sarfoto.dc.html" style="font-size: 14px; font-weight: 600">Öppna sårfoto</a>
         </sc-if>
       </div>
     </sc-for>
     <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
-      <div style="align-self: flex-start; padding: 10px 14px; border-radius: 18px; background: #f0f1f4; font-size: 14px; color: #4a5160; animation: blink 1.2s ease-in-out infinite">Assistenten tänker…</div>
+      <div style="align-self: flex-start; padding: 10px 14px; border-radius: 6px; background: #efeae2; font-size: 14px; color: #3e4a5c; animation: blink 1.2s ease-in-out infinite">Assistenten tänker…</div>
     </sc-if>
   </div>
 
   <div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 8px; scrollbar-width: none">
     <sc-for list="{{ sugg }}" as="g" hint-placeholder-count="3">
-      <button onClick="{{ g.go }}" style="flex: none; height: 36px; border: 1.5px solid #d3d6db; border-radius: 999px; background: #ffffff; color: #10151c; padding: 0 12px; font-size: 14px; font-weight: 500">{{ g.text }}</button>
+      <button onClick="{{ g.go }}" style="flex: none; height: 36px; border: 1.5px solid #cfc8bc; border-radius: 4px; background: #ffffff; color: #0b1f3a; padding: 0 12px; font-size: 14px; font-weight: 500">{{ g.text }}</button>
     </sc-for>
   </div>
 
   <form onSubmit="{{ send }}" style="display: flex; gap: 8px; padding: 0 16px 12px">
     <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Skriv till assistenten</label>
-    <input id="msg" value="{{ q }}" onChange="{{ typeQ }}" placeholder="Skriv eller fråga…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 999px; padding: 0 18px; background: #f0f1f4; font-size: 16px; color: #10151c">
-    <a href="Sarfoto.dc.html" aria-label="Skicka foto av skada" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #f0f1f4; color: #10151c; display: grid; place-items: center">
+    <input id="msg" value="{{ q }}" onChange="{{ typeQ }}" placeholder="Skriv eller fråga…" autocomplete="off" style="flex: 1; min-width: 0; height: 48px; border: 0; border-radius: 4px; padding: 0 18px; background: #efeae2; font-size: 16px; color: #0b1f3a">
+    <a href="Sarfoto.dc.html" aria-label="Skicka foto av skada" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #efeae2; color: #0b1f3a; display: grid; place-items: center">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
     </a>
-    <button type="submit" aria-label="Skicka" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1f4fd1; color: #ffffff; display: grid; place-items: center">
+    <button type="submit" aria-label="Skicka" style="flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #12305a; color: #ffffff; display: grid; place-items: center">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
     </button>
   </form>
@@ -185,14 +185,14 @@ class Component extends DCLogic {
       aiLabel: s.real ? 'Riktig AI (Claude)' : 'Simulerad AI (demo)',
       aiColor: s.real ? '#0e7a45' : '#8a5a00',
       isPrep: !crisis, isCrisis: crisis,
-      prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#5b6068' : '#10151c',
-      crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#5b6068',
+      prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#4d5868' : '#0b1f3a',
+      crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#4d5868',
       setPrep: () => this.setState({ mode: 'prep', msgs: [this.greet('prep')] }),
       setCrisis: () => this.setState({ mode: 'kris', msgs: [this.greet('kris')] }),
       ctxBg: crisis ? '#fde8e7' : '#e6f3ea', ctxFg: crisis ? '#8f1712' : '#123d24',
       ctxText: crisis ? 'Assistenten vet: flyglarm 14.48 · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt' : 'Assistenten vet: inget larm · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt',
       msgs: s.msgs.map((m) => ({ text: m.text, tools: m.tools || [], hasTools: (m.tools || []).length > 0, photo: !!m.photo,
-        align: m.role === 'me' ? 'flex-end' : 'flex-start', bg: m.role === 'me' ? '#1f4fd1' : '#f0f1f4', fg: m.role === 'me' ? '#ffffff' : '#10151c' })),
+        align: m.role === 'me' ? 'flex-end' : 'flex-start', bg: m.role === 'me' ? '#12305a' : '#efeae2', fg: m.role === 'me' ? '#ffffff' : '#0b1f3a' })),
       busy: s.busy, sugg, q: s.q,
       typeQ: (e) => this.setState({ q: e.target.value }),
       send: (e) => { e.preventDefault(); const q = s.q.trim(); if (q && !s.busy) this.ask(q); }
