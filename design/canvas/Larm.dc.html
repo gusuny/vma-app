@@ -102,13 +102,19 @@ class Component extends DCLogic {
       catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo['redo-ok-tid'] = tid; } }
       this.setState({ ver: Date.now() });
     };
+    const tryckt = !!this.state.saker && !!okTid;
     return {
       showRoute: !i, showIndoor: i, toggle: () => this.setState({ indoor: !i }),
       // "Redan på säker plats" fungerar som OK-knappen. Ett tryck till ångrar.
-      okSkickat: !!okTid, okTid,
-      sakerText: okTid ? 'I säkerhet' : 'Redan på säker plats',
-      sakerBg: okTid ? '#0e7a45' : '#16a05a',
-      sakerPlats: () => { const d = new Date(); sparaOk(okTid ? '' : d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0')); }
+      // Rutan och texten "I säkerhet" visas bara när man har tryckt på knappen här.
+      okSkickat: tryckt, okTid,
+      sakerText: tryckt ? 'I säkerhet' : 'Redan på säker plats',
+      sakerBg: tryckt ? '#0e7a45' : '#16a05a',
+      sakerPlats: () => {
+        const d = new Date();
+        sparaOk(tryckt ? '' : d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0'));
+        this.setState({ saker: !tryckt });
+      }
     };
   }
 }
