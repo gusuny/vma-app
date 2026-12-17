@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Hemförrådet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#12305a}a:hover{color:#0b1f3a}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid #12305a;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 18px 16px 10px; display: flex; align-items: center; gap: 12px">
+    <a href="Hushallsplan.dc.html" aria-label="Tillbaka till hushållsplanen" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #efeae2; color: #0b1f3a; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+    </a>
+    <div style="flex: 1; min-width: 0">
+      <h1 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">Hemförrådet</h1>
+      <div style="font-size: 13px; color: #4d5868">{{ forWho }}</div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 16px">
+
+    <div style="border-radius: 20px; background: {{ meterBg }}; color: {{ meterFg }}; padding: 16px">
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <span style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 48px; line-height: 1">{{ days }}</span>
+        <span style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 20px">av 7 dagar</span>
+      </div>
+      <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px" role="img" aria-label="{{ meterAria }}">
+        <sc-for list="{{ dayCells }}" as="d" hint-placeholder-count="7">
+          <div style="height: 28px; border-radius: 6px; background: {{ d.bg }}; color: {{ d.fg }}; display: grid; place-items: center; font-size: 12px; font-weight: 700">{{ d.n }}</div>
+        </sc-for>
+      </div>
+      <div style="margin-top: 12px; font-size: 16px; line-height: 1.4; font-weight: 600">{{ headline }}</div>
+      <div style="margin-top: 4px; font-size: 15px; line-height: 1.4">{{ gapLine }}</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+        <div>
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="font-weight: 700">{{ c.name }}</span><span style="color: #4d5868">{{ c.text }}</span></div>
+          <div style="margin-top: 4px; height: 8px; border-radius: 4px; background: #e7e1d7; overflow: hidden"><div style="height: 100%; width: {{ c.pct }}; border-radius: 4px; background: {{ c.color }}"></div></div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 8px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px">Fota förrådet</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ zones }}" as="z" hint-placeholder-count="3">
+          <label style="position: relative; min-height: 96px; border-radius: 16px; border: 1.5px {{ z.borderStyle }} {{ z.border }}; background: {{ z.bg }}; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; cursor: pointer">
+            <span style="width: 32px; height: 32px; border-radius: 10px; background: #ffffff; color: #12305a; display: grid; place-items: center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+            </span>
+            <span>
+              <span style="display: block; font-size: 14px; font-weight: 700">{{ z.name }}</span>
+              <span style="display: block; font-size: 12px; color: #4d5868">{{ z.status }}</span>
+            </span>
+            <input type="file" accept="image/*" capture="environment" onChange="{{ z.pick }}" aria-label="{{ z.aria }}" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+          </label>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 8px; font-size: 13px; color: #6b2a00; background: #fff1e6; border-radius: 12px; padding: 8px 12px">{{ err }}</div>
+      </sc-if>
+    </div>
+
+    <div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+        <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px">Det här såg vi</h2>
+        <span style="font-size: 13px; color: #4d5868">{{ itemCount }}</span>
+      </div>
+      <div style="margin: 2px 0 6px; font-size: 13px; color: #4d5868">Stämmer det? Rätta antalet så räknar vi om.</div>
+      <sc-for list="{{ shown }}" as="it" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e7e1d7">
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.name }}</div>
+            <div style="font-size: 12px; color: #4d5868">{{ it.sub }}</div>
+          </div>
+          <button onClick="{{ it.dec }}" aria-label="{{ it.decAria }}" style="flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #e4ded4; background: #ffffff; color: #0b1f3a; display: grid; place-items: center; font-size: 18px; font-weight: 700">−</button>
+          <div style="flex: none; width: 64px; text-align: center; font-size: 14px; font-weight: 700">{{ it.qtyText }}</div>
+          <button onClick="{{ it.inc }}" aria-label="{{ it.incAria }}" style="flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #e4ded4; background: #ffffff; color: #0b1f3a; display: grid; place-items: center; font-size: 18px; font-weight: 700">+</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{ canMore }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ toggleAll }}" style="margin-top: 6px; height: 40px; border: 0; background: transparent; color: #12305a; padding: 0; font-size: 14px; font-weight: 600">{{ moreLabel }}</button>
+      </sc-if>
+    </div>
+
+    <div style="background: #f6f2ec; border-radius: 20px; padding: 14px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 18px">Att köpa</h2>
+        <button onClick="{{ share }}" style="height: 36px; border: 0; border-radius: 16px; background: #0b1f3a; color: #ffffff; padding: 0 14px; font-size: 14px; font-weight: 600">{{ shareLabel }}</button>
+      </div>
+      <sc-if value="{{ noBuy }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 8px; font-size: 15px">Ni har det som behövs för en vecka.</div>
+      </sc-if>
+      <sc-for list="{{ buy }}" as="b" hint-placeholder-count="4">
+        <button onClick="{{ b.toggle }}" aria-pressed="{{ b.done }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #e4ded4; background: transparent; text-align: left; color: #0b1f3a">
+          <span style="flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: {{ b.boxBg }}; border: 2px solid {{ b.boxBorder }}; color: #ffffff">
+            <sc-if value="{{ b.done }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+          </span>
+          <span style="flex: 1; min-width: 0">
+            <span style="display: block; font-size: 15px; font-weight: 700; text-decoration: {{ b.strike }}">{{ b.title }}</span>
+            <span style="display: block; font-size: 13px; color: #5b5346">{{ b.hint }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; line-height: 1.45; color: #5d6675">{{ source }} Bilderna sparas inte.</div>
+  </div>
+
+  <dc-import name="BottomNav" active="mer" hint-size="390px,88px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.sample = null; this.uid = 100;
+    let prof = null;
+    try { const raw = window.localStorage.getItem('vma.profil'); if (raw) prof = JSON.parse(raw); } catch (e) {}
+    this.ownProfile = !!(prof && prof.hushall);
+    this.profile = this.ownProfile ? prof : { hushall: { vuxna: 2, barn: 2, aldre: 0 }, mediciner: ['astma'], husdjur: ['katt'] };
+    const I = (zone, cat, name, qty, unit, per) => ({ id: 'x' + (this.uid++), zone, cat, name, qty, unit, per, ai: true });
+    this.example = [
+      I('skafferi', 'mat', 'Pasta, 500 g', 3, 'pkt', 1800), I('skafferi', 'mat', 'Ris, 1 kg', 2, 'pkt', 3500),
+      I('skafferi', 'mat', 'Havregryn, 1,5 kg', 1, 'pkt', 5500), I('skafferi', 'mat', 'Knäckebröd', 2, 'pkt', 1700),
+      I('skafferi', 'mat', 'Kidneybönor, burk', 5, 'st', 300), I('skafferi', 'mat', 'Tonfisk, burk', 6, 'st', 200),
+      I('skafferi', 'mat', 'Nötter, påse', 2, 'st', 1500), I('skafferi', 'mat', 'Jordnötssmör', 1, 'st', 2100),
+      I('skafferi', 'mat', 'Müsli', 1, 'pkt', 2800), I('skafferi', 'mat', 'Konserverad soppa', 4, 'st', 250),
+      I('skafferi', 'mat', 'Blåbärssoppa, 1 l', 2, 'st', 400), I('skafferi', 'husdjur', 'Kattmat, portionspåse', 10, 'st', 0.5),
+      I('forrad', 'vatten', 'Vatten, 1,5 l flaska', 16, 'st', 1.5), I('forrad', 'vatten', 'Vattendunk 10 l, fylld', 2, 'st', 10),
+      I('forrad', 'vatten', 'Vatten, 2 l flaska', 2, 'st', 2), I('forrad', 'batterier', 'Batterier AA', 2, 'st', 1),
+      I('forrad', 'ovrigt', 'Ficklampa', 1, 'st', 0), I('forrad', 'ovrigt', 'Värmeljus', 30, 'st', 0),
+      I('medicin', 'medicin', 'Astmainhalator', 1, 'st', 30), I('medicin', 'ovrigt', 'Febernedsättande', 1, 'förp', 0),
+      I('medicin', 'ovrigt', 'Plåster och förband', 1, 'förp', 0)
+    ];
+    this.state = { items: this.example, zone: { skafferi: 'ex', forrad: 'ex', medicin: 'ex' }, busy: {}, real: false, showAll: false, bought: {}, err: '', shared: false };
+  }
+  componentDidMount() {
+    try { const c = window.claude; if (c && c.use) c.use('sample').then((s) => { if (s) this.sample = s; }).catch(() => {}); } catch (e) {}
+  }
+  async scan(zone, file) {
+    this.setState({ busy: { ...this.state.busy, [zone]: true }, err: '' });
+    let found = null;
+    if (this.sample && file) {
+      try {
+        const lim = await this.sample.limits();
+        if (lim && lim.images) {
+          const out = await this.sample.json('Du hjälper en svensk beredskapsapp (prototyp) att inventera ett hemförråd. Bilden visar ' + ({ skafferi: 'ett skafferi', forrad: 'ett förråd', medicin: 'ett medicinskåp' }[zone]) + '. Räkna de varor du ser och uppskatta mängden. Svara ENDAST med JSON: {"varor":[{"namn": kort svenskt namn med storlek, "kategori": "vatten"|"mat"|"batterier"|"medicin"|"husdjur"|"ovrigt", "antal": heltal, "enhet": "st"|"pkt"|"förp", "perEnhet": tal}]}. perEnhet är liter per enhet för vatten, ungefärliga kilokalorier per enhet för mat, 1 för batterier, dagar som en enhet räcker för medicin och husdjursmat, 0 för övrigt. Hitta inte på varor du inte ser.', { images: [file], modelTier: 'default' });
+          if (out && Array.isArray(out.varor)) {
+            const ok = ['vatten', 'mat', 'batterier', 'medicin', 'husdjur', 'ovrigt'];
+            found = out.varor.filter((v) => v && v.namn).map((v) => ({ id: 'x' + (this.uid++), zone, cat: ok.includes(v.kategori) ? v.kategori : 'ovrigt', name: String(v.namn).slice(0, 40), qty: Math.max(0, Math.round(Number(v.antal) || 1)), unit: v.enhet || 'st', per: Math.max(0, Number(v.perEnhet) || 0), ai: true }));
+          }
+        }
+      } catch (e) { found = null; }
+    }
+    const s = this.state;
+    if (found) {
+      this.setState({ items: s.items.filter((i) => i.zone !== zone).concat(found), zone: { ...s.zone, [zone]: 'ai' }, busy: { ...s.busy, [zone]: false }, real: true });
+    } else {
+      await new Promise((r) => setTimeout(r, 1200));
+      const st = this.state;
+      this.setState({ items: st.items.filter((i) => i.zone !== zone).concat(this.example.filter((i) => i.zone === zone)), zone: { ...st.zone, [zone]: 'ex' }, busy: { ...st.busy, [zone]: false },
+        err: file ? 'Bildtolkning finns inte här, så vi visar exempelvaror. Rätta gärna i listan.' : '' });
+    }
+  }
+  renderVals() {
+    const s = this.state;
+    const p = this.profile;
+    const h = p.hushall || {};
+    const pers = (h.vuxna || 0) + (h.barn || 0) + (h.aldre || 0) || 1;
+    const pets = (p.husdjur || []).filter((x) => x && x !== 'inga');
+    const dog = pets.includes('hund');
+    const meds = (p.mediciner || []).filter((x) => x && x !== 'inga');
+    const kcalDay = (h.vuxna || 0) * 2000 + (h.barn || 0) * 1500 + (h.aldre || 0) * 1800 || 2000;
+    const waterDay = pers * 3 + (dog ? 1 : 0);
+    const sum = (cat) => s.items.filter((i) => i.cat === cat).reduce((a, i) => a + i.qty * i.per, 0);
+    const fmt = (n) => Math.round(n).toLocaleString('sv-SE');
+    const fmt1 = (n) => (Math.floor(n * 10) / 10).toLocaleString('sv-SE');
+    const water = sum('vatten'), kcal = sum('mat'), batt = sum('batterier'), pet = sum('husdjur'), med = sum('medicin');
+    const C = [
+      { id: 'vatten', name: 'Vatten', have: water / waterDay, need: 7, text: fmt(water) + ' av ' + fmt(waterDay * 7) + ' liter', miss: Math.max(0, waterDay * 7 - water), frac: water / (waterDay * 7), days: true },
+      { id: 'mat', name: 'Mat', have: kcal / kcalDay, text: fmt1(kcal / kcalDay) + ' av 7 dagar', miss: Math.max(0, kcalDay * 7 - kcal), frac: kcal / (kcalDay * 7), days: true }
+    ];
+    if (meds.length) C.push({ id: 'medicin', name: 'Mediciner', have: med, text: (med >= 7 ? '7+' : fmt1(med)) + ' av 7 dagar', miss: Math.max(0, 7 - med), frac: med / 7, days: true });
+    if (pets.length) C.push({ id: 'husdjur', name: dog && !pets.includes('katt') ? 'Hundmat' : (pets.includes('katt') && !dog ? 'Kattmat' : 'Djurmat'), have: pet, text: fmt1(pet) + ' av 7 dagar', miss: Math.max(0, 7 - pet), frac: pet / 7, days: true });
+    C.push({ id: 'batterier', name: 'Batterier', have: 0, text: fmt(batt) + ' av 8 st', miss: Math.max(0, 8 - batt), frac: batt / 8, days: false });
+    const dayVals = C.filter((c) => c.days).map((c) => c.have);
+    const d = Math.max(0, Math.min(7, Math.floor(Math.min.apply(null, dayVals))));
+    const word = { vatten: (c) => 'vatten (' + fmt(Math.ceil(c.miss)) + ' liter)', mat: (c) => 'mat (' + fmt1(7 - kcal / kcalDay) + ' dagar)', batterier: (c) => 'batterier (' + fmt(c.miss) + ' st)', medicin: () => 'medicin', husdjur: (c) => c.name.toLowerCase() };
+    const short = C.filter((c) => c.frac < 1).sort((a, b) => a.frac - b.frac);
+    const gaps = short.slice(0, 2).map((c) => word[c.id](c));
+    const persTxt = [h.vuxna ? h.vuxna + (h.vuxna === 1 ? ' vuxen' : ' vuxna') : '', h.barn ? h.barn + ' barn' : '', h.aldre ? h.aldre + ' pensionär' + (h.aldre > 1 ? 'er' : '') : ''].filter(Boolean).join(', ');
+    const petTxt = pets.length ? ' och ' + pets.map((x) => ({ katt: 'katt', hund: 'hund', annat: 'djur' }[x])).join(', ') : '';
+    const BUY = [];
+    short.forEach((c) => {
+      if (c.id === 'vatten') BUY.push({ id: 'vatten', title: 'Vatten, ' + fmt(Math.ceil(c.miss)) + ' liter', hint: 'Till exempel ' + Math.ceil(c.miss / 10) + ' dunkar à 10 liter, eller flaskor' });
+      if (c.id === 'mat') BUY.push({ id: 'mat', title: 'Mat för ' + fmt1(7 - kcal / kcalDay) + ' dagar till', hint: 'Cirka ' + fmt(Math.ceil(c.miss / 1000) * 1000) + ' kcal: pasta, bönor, knäckebröd, konserver' });
+      if (c.id === 'batterier') BUY.push({ id: 'batt', title: 'Batterier AA, ' + fmt(c.miss) + ' st', hint: 'Till radion och ficklampan' });
+      if (c.id === 'medicin') BUY.push({ id: 'med', title: 'Mediciner för ' + fmt1(c.miss) + ' dagar till', hint: 'Prata med apoteket eller vårdcentralen' });
+      if (c.id === 'husdjur') BUY.push({ id: 'djur', title: c.name + ' för ' + fmt1(c.miss) + ' dagar till', hint: 'Samma sort som djuret brukar äta' });
+    });
+    const ZN = { skafferi: 'Skafferi', forrad: 'Förråd', medicin: 'Medicinskåp' };
+    const UN = { vatten: (i) => fmt1(i.qty * i.per) + ' l', mat: (i) => fmt(i.qty * i.per) + ' kcal', medicin: (i) => fmt1(i.qty * i.per) + ' dagar', husdjur: (i) => fmt1(i.qty * i.per) + ' dagar', batterier: () => 'batterier', ovrigt: () => 'räknas inte' };
+    const setQty = (id, dq) => this.setState({ items: this.state.items.map((i) => (i.id === id ? { ...i, qty: Math.max(0, i.qty + dq) } : i)) });
+    const rows = s.items.map((i) => ({ name: i.name, sub: ZN[i.zone] + ' · ' + UN[i.cat](i), qtyText: i.qty + ' ' + i.unit,
+      dec: () => setQty(i.id, -1), inc: () => setQty(i.id, 1), decAria: 'Färre: ' + i.name, incAria: 'Fler: ' + i.name }));
+    const LIMIT = 6;
+    return {
+      forWho: 'Räknat för ' + persTxt + petTxt + (this.ownProfile ? ' · er profil' : ' · exempelprofil'),
+      days: d,
+      meterBg: d >= 7 ? '#e6f3ea' : (d >= 4 ? '#fff1e6' : '#fde8e7'), meterFg: d >= 7 ? '#123d24' : (d >= 4 ? '#5a2500' : '#7a1410'),
+      meterAria: 'Förrådet räcker ' + d + ' av 7 dagar',
+      dayCells: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ n, bg: n <= d ? (d >= 7 ? '#16a05a' : (d >= 4 ? '#e07b00' : '#d7261e')) : 'rgba(11,31,58,.08)', fg: n <= d ? '#ffffff' : 'rgba(11,31,58,.55)' })),
+      headline: d >= 7 ? 'Ert hushåll klarar en hel vecka.' : 'Ert hushåll klarar ' + d + ' av 7 dagar.',
+      gapLine: gaps.length ? 'Det som fattas mest är ' + gaps.join(' och ') + '.' : 'Inget saknas för en vecka. Kolla bäst före-datum två gånger om året.',
+      cats: C.map((c) => ({ name: c.name, text: c.text, pct: Math.round(Math.min(1, c.frac) * 100) + '%', color: c.frac >= 1 ? '#16a05a' : (c.frac >= 0.5 ? '#e07b00' : '#d7261e') })),
+      zones: ['skafferi', 'forrad', 'medicin'].map((z) => {
+        const n = s.items.filter((i) => i.zone === z).length;
+        const busy = !!s.busy[z];
+        return { name: ZN[z], aria: 'Fota ' + ZN[z].toLowerCase(),
+          status: busy ? 'Tolkar bilden…' : (s.zone[z] === 'ai' ? n + ' varor · fota igen' : (s.zone[z] === 'ex' ? n + ' varor (exempel)' : 'Fota')),
+          bg: busy ? '#e7ecf3' : '#f6f2ec', border: busy ? '#12305a' : '#e4ded4', borderStyle: s.zone[z] ? 'solid' : 'dashed',
+          pick: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.scan(z, f); e.target.value = ''; } };
+      }),
+      hasErr: !!s.err, err: s.err,
+      itemCount: s.items.length + ' varor',
+      shown: s.showAll ? rows : rows.slice(0, LIMIT),
+      canMore: rows.length > LIMIT, moreLabel: s.showAll ? 'Visa färre' : 'Visa alla ' + rows.length + ' varor',
+      toggleAll: () => this.setState({ showAll: !s.showAll }),
+      noBuy: BUY.length === 0,
+      buy: BUY.map((b) => {
+        const dn = !!s.bought[b.id];
+        return { ...b, done: dn, strike: dn ? 'line-through' : 'none', boxBg: dn ? '#16a05a' : '#ffffff', boxBorder: dn ? '#16a05a' : '#b9bec6',
+          toggle: () => this.setState({ bought: { ...s.bought, [b.id]: !dn } }) };
+      }),
+      shareLabel: s.shared ? 'Kopierad' : 'Dela listan',
+      share: async () => {
+        const txt = 'Att köpa till hemförrådet:\n' + BUY.filter((b) => !s.bought[b.id]).map((b) => '- ' + b.title).join('\n');
+        try { if (navigator.share) { await navigator.share({ text: txt }); return; } } catch (e) { return; }
+        try { await navigator.clipboard.writeText(txt); this.setState({ shared: true }); setTimeout(() => this.setState({ shared: false }), 2000); } catch (e) {}
+      },
+      source: s.real ? 'Varorna är tolkade av AI (Claude) från era foton och kan vara fel. Rätta i listan.' : 'Exempelvaror för demon. Fota för att tolka era egna.'
+    };
+  }
+}
+</script>
+</body>
+</html>
