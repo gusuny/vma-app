@@ -89,18 +89,21 @@ input::placeholder{color:#5d6675}
   </div>
 
   <sc-if value="{{ notisOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="margin: 8px 16px 0; border-radius: 20px; background: #f6f2ec; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+    <div style="flex: none; margin: 8px 16px 0; border-radius: 20px; background: #f6f2ec; padding: 12px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
         <strong style="font-size: 15px">Larm och notiser</strong>
         <button onClick="{{ notisToggle }}" aria-label="Stäng listan" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efeae2; color: #0b1f3a; display: grid; place-items: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
       <sc-if value="{{ ingaDolda }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #4d5868">Inga bortkryssade notiser. Kryssar du bort ett larm i en flik hamnar det här.</div></sc-if>
-      <sc-for list="{{ dolda }}" as="n" hint-placeholder-count="2">
-        <div style="display: flex; align-items: center; gap: 10px; border-radius: 16px; background: {{ n.farg }}; color: #ffffff; padding: 10px 12px">
-          <a href="{{ n.sida }}" style="flex: 1; min-width: 0; color: inherit; text-decoration: none; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">{{ n.titel }}</strong>{{ n.text }}</a>
-          <button onClick="{{ n.visa }}" style="flex: none; height: 32px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 16px; background: transparent; color: #ffffff; padding: 0 10px; font-size: 13px; font-weight: 600; cursor: pointer">Visa igen</button>
-        </div>
-      </sc-for>
+      <!-- Listan kan scrollas om det finns många notiser -->
+      <div style="max-height: 320px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{ dolda }}" as="n" hint-placeholder-count="2">
+          <div style="flex: none; display: flex; align-items: center; gap: 10px; border-radius: 16px; background: {{ n.farg }}; color: #ffffff; padding: 10px 12px">
+            <a href="{{ n.sida }}" style="flex: 1; min-width: 0; color: inherit; text-decoration: none; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">{{ n.titel }}</strong>{{ n.text }}</a>
+            <button onClick="{{ n.visa }}" style="flex: none; height: 32px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 16px; background: transparent; color: #ffffff; padding: 0 10px; font-size: 13px; font-weight: 600; cursor: pointer">Visa igen</button>
+          </div>
+        </sc-for>
+      </div>
       <sc-if value="{{ harDolda }}" hint-placeholder-val="{{ false }}"><button onClick="{{ visaAlla }}" style="height: 40px; border: 0; border-radius: 16px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Visa alla igen</button></sc-if>
     </div>
   </sc-if>
