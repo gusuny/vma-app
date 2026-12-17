@@ -171,7 +171,7 @@ class Component extends DCLogic {
       const o = { title: a.title, why: a.why, done: d,
         toggle: () => this.setState({ done: { ...s.done, [key]: { ...done, [a.id]: !d } } }),
         bg: d ? '#f6f2ec' : '#ffffff', border: d ? '#e7e1d7' : '#e7e1d7', strike: d ? 'line-through' : 'none',
-        iconBg: d ? '#e6f3ea' : PRI[a.pri].bg, iconFg: d ? '#0e5a36' : PRI[a.pri].fg,
+        iconBg: d ? '#e6f3ea' : (a.icon === 'water' ? '#e3f0fa' : PRI[a.pri].bg), iconFg: d ? '#0e5a36' : (a.icon === 'water' ? '#1d6fb8' : PRI[a.pri].fg),
         boxBg: d ? '#16a05a' : '#ffffff', boxBorder: d ? '#16a05a' : '#b9bec6' };
       ICON.forEach((k) => { o['is' + k.charAt(0).toUpperCase() + k.slice(1)] = a.icon === k; });
       return o;
