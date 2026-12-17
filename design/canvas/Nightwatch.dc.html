@@ -35,7 +35,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
         <span style="font-size: 12px; color: #6e675c">Demo: spela upp ett larm</span>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <sc-for list="{{ demos }}" as="dm" hint-placeholder-count="5">
-            <button onClick="{{ dm.go }}" style="height: 32px; border-radius: 10px; border: 1px solid #3a362f; background: #000000; color: #cfc8bb; padding: 0 12px; font-size: 13px; font-weight: 600">{{ dm.label }}</button>
+            <button onClick="{{ dm.go }}" style="height: 32px; border-radius: 16px; border: 1px solid #3a362f; background: #000000; color: #cfc8bb; padding: 0 12px; font-size: 13px; font-weight: 600">{{ dm.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -69,14 +69,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
         </sc-for>
       </div>
       <div style="font-size: 14px; line-height: 1.45; opacity: .95">{{ det.why }} · säkerhet {{ det.conf }}</div>
-      <div style="background: rgba(0,0,0,.28); border-radius: 14px; padding: 12px 14px">
+      <div style="background: rgba(0,0,0,.28); border-radius: 20px; padding: 12px 14px">
         <div style="font-size: 12px; font-weight: 600; opacity: .85">{{ det.aiLabel }}</div>
         <div style="margin-top: 6px; font-size: 16px; line-height: 1.5">{{ det.text }}</div>
       </div>
       <div style="font-size: 12px; line-height: 1.45; opacity: .85">Upptäckt av appen, inte bekräftat av myndigheter. Lyssna på Sveriges Radio P4 så snart du kan.</div>
       <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
-        <a href="{{ det.href }}" style="height: 52px; border-radius: 10px; background: #ffffff; color: #0b1f3a; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">{{ det.cta }}</a>
-        <button onClick="{{ dismiss }}" style="height: 48px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #ffffff; font-size: 15px; font-weight: 600">Det var inget larm</button>
+        <a href="{{ det.href }}" style="height: 52px; border-radius: 16px; background: #ffffff; color: #0b1f3a; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">{{ det.cta }}</a>
+        <button onClick="{{ dismiss }}" style="height: 48px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.7); background: transparent; color: #ffffff; font-size: 15px; font-weight: 600">Det var inget larm</button>
       </div>
     </div>
   </sc-if>
@@ -91,7 +91,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
         <span style="flex: none; font-size: 13px; color: #8a8274">{{ clock }}</span>
       </div>
 
-      <div style="border: 1px solid #2a2722; border-radius: 14px; padding: 12px 14px">
+      <div style="border: 1px solid #2a2722; border-radius: 20px; padding: 12px 14px">
         <div style="font-size: 12px; font-weight: 600; color: #8a8274">Sammanfattat av assistenten</div>
         <div style="margin-top: 6px; font-size: 15px; line-height: 1.5; white-space: pre-line; color: #ece6da">{{ summary }}</div>
       </div>
@@ -108,12 +108,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
         </sc-for>
       </div>
 
-      <button onClick="{{ toggleAlarm }}" aria-pressed="{{ alarmOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #2a2722; background: #000000; color: #ece6da; text-align: left">
+      <button onClick="{{ toggleAlarm }}" aria-pressed="{{ alarmOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 20px; border: 1px solid #2a2722; background: #000000; color: #ece6da; text-align: left">
         <span><span style="display: block; font-weight: 600; font-size: 15px">Väck mig vid nytt larm</span><span style="display: block; font-size: 13px; color: #8a8274">Även om telefonen är på ljudlöst</span></span>
         <span style="flex: none; width: 48px; height: 28px; border-radius: 999px; background: {{ swBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ knob }}; width: 22px; height: 22px; border-radius: 50%; background: #ece6da"></span></span>
       </button>
 
-      <button onClick="{{ toggleListen }}" aria-pressed="{{ listenOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #2a2722; background: #000000; color: #ece6da; text-align: left">
+      <button onClick="{{ toggleListen }}" aria-pressed="{{ listenOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 20px; border: 1px solid #2a2722; background: #000000; color: #ece6da; text-align: left">
         <span><span style="display: block; font-weight: 600; font-size: 15px">Lyssna efter utomhuslarm</span><span style="display: block; font-size: 13px; color: #8a8274">Känner igen VMA, flyglarm, beredskapslarm och faran över, även utan internet</span></span>
         <span style="flex: none; width: 48px; height: 28px; border-radius: 999px; background: {{ lsBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ lsKnob }}; width: 22px; height: 22px; border-radius: 50%; background: #ece6da"></span></span>
       </button>
@@ -122,7 +122,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
         <span style="font-size: 12px; color: #6e675c">Demo: spela upp ett larm</span>
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
           <sc-for list="{{ demos }}" as="dm" hint-placeholder-count="5">
-            <button onClick="{{ dm.go }}" style="height: 32px; border-radius: 10px; border: 1px solid #3a362f; background: #000000; color: #cfc8bb; padding: 0 12px; font-size: 13px; font-weight: 600">{{ dm.label }}</button>
+            <button onClick="{{ dm.go }}" style="height: 32px; border-radius: 16px; border: 1px solid #3a362f; background: #000000; color: #cfc8bb; padding: 0 12px; font-size: 13px; font-weight: 600">{{ dm.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -130,8 +130,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
     </div>
 
     <div style="padding: 10px 20px 20px; display: flex; gap: 10px">
-      <button onClick="{{ sleep }}" style="flex: 1; height: 52px; border-radius: 10px; border: 1px solid #3a362f; background: #000000; color: #ece6da; font-size: 15px; font-weight: 600">Somna igen</button>
-      <a href="Main.dc.html" style="flex: 1; height: 52px; border-radius: 10px; background: #ece6da; color: #000000; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; text-decoration: none">Öppna appen</a>
+      <button onClick="{{ sleep }}" style="flex: 1; height: 52px; border-radius: 16px; border: 1px solid #3a362f; background: #000000; color: #ece6da; font-size: 15px; font-weight: 600">Somna igen</button>
+      <a href="Main.dc.html" style="flex: 1; height: 52px; border-radius: 16px; background: #ece6da; color: #000000; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; text-decoration: none">Öppna appen</a>
     </div>
   </sc-if>
 </div>
