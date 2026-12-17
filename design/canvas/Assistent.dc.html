@@ -25,10 +25,6 @@ input::placeholder{color:#5d6675}
       <div style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.1">Assistenten</div>
       <div style="font-size: 13px; color: {{ aiColor }}; font-weight: 600">{{ aiLabel }}</div>
     </div>
-    <div style="display: flex; background: #efeae2; border-radius: 16px; padding: 3px">
-      <button onClick="{{ setPrep }}" aria-pressed="{{ isPrep }}" style="border: 0; border-radius: 16px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ prepBg }}; color: {{ prepFg }}">Förbered</button>
-      <button onClick="{{ setCrisis }}" aria-pressed="{{ isCrisis }}" style="border: 0; border-radius: 16px; height: 36px; padding: 0 12px; font-size: 14px; font-weight: 600; background: {{ crisisBg }}; color: {{ crisisFg }}">Kris</button>
-    </div>
   </div>
 
   <sc-if value="{{ visaLage }}" hint-placeholder-val="{{ true }}">
@@ -211,8 +207,6 @@ class Component extends DCLogic {
       isPrep: !crisis, isCrisis: crisis,
       prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#4d5868' : '#0b1f3a',
       crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#4d5868',
-      setPrep: () => this.setState({ mode: 'prep', msgs: [this.greet('prep')] }),
-      setCrisis: () => this.setState({ mode: 'kris', msgs: [this.greet('kris')] }),
       ctxBg: crisis ? '#fde8e7' : '#e6f3ea', ctxFg: crisis ? '#8f1712' : '#123d24',
       ctxText: crisis ? 'Assistenten vet: flyglarm 14.48 · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt' : 'Assistenten vet: inget larm · Södermalm · från Mitt kort: 2 vuxna, 2 barn (astma), katt',
       msgs: s.msgs.map((m) => ({ text: m.text, tools: m.tools || [], hasTools: (m.tools || []).length > 0, photo: !!m.photo,

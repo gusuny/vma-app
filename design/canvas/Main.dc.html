@@ -132,11 +132,10 @@ input::placeholder{color:#5d6675}
     </div>
 
     <sc-if value="{{ showDl }}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{ download }}" aria-label="{{ dlAria }}" style="position: absolute; left: 10px; bottom: 10px; height: 44px; max-width: 250px; border: 0; border-radius: 16px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px; background: {{ dlBg }}; color: {{ dlFg }}; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 14px; font-weight: 600; overflow: hidden">
-        <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ dlBar }}; background: rgba(31,79,209,.14)"></span>
-        <sc-if value="{{ dlDone }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
+      <button onClick="{{ download }}" aria-label="{{ dlAria }}" title="{{ dlAria }}" style="position: absolute; left: 10px; bottom: 10px; width: 44px; height: 44px; border: 0; border-radius: 16px; padding: 0; display: grid; place-items: center; overflow: hidden; background: {{ dlBg }}; color: {{ dlFg }}; box-shadow: 0 2px 8px rgba(0,0,0,.18); font-size: 14px; font-weight: 600; overflow: hidden">
+        <span style="position: absolute; left: 0; bottom: 0; right: 0; height: {{ dlBar }}; background: rgba(31,79,209,.22)"></span>
+        <sc-if value="{{ dlDone }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative; grid-area: 1 / 1"><path d="M4 12.5l5 5L20 6.5"></path></svg></sc-if>
         <sc-if value="{{ dlNotDone }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></sc-if>
-        <span style="position: relative; white-space: nowrap">{{ dlText }}</span>
       </button>
     </sc-if>
 
