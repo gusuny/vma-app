@@ -29,10 +29,13 @@ a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid #12305
     </div>
   </div>
 
+  <sc-if value="{{ visa112 }}" hint-placeholder-val="{{ true }}">
   <div style="margin: 0 16px; background: #c71f18; color: #ffffff; border-radius: 20px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 600">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"></path></svg>
     Ring 112 vid livsfara, medvetslöshet eller kraftig blödning.
+    <button onClick="{{ dolj112 }}" aria-label="Stäng meddelandet" style="flex: none; width: 32px; height: 32px; margin: -4px -6px -4px 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: inherit; display: grid; place-items: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
   </div>
+  </sc-if>
   <a href="Krisguide.dc.html" style="margin: 6px 16px 0; font-size: 14px; font-weight: 600">Kraftig blödning? Så stoppar du den</a>
 
   <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px">
@@ -87,6 +90,25 @@ a:focus-visible,button:focus-visible,label:focus-within{outline:3px solid #12305
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+  // Larmrutor som man kryssar bort sparas i telefonen, så att de kan visas igen
+  // med klockknappen på kartan (Main). Samma lista används i alla skärmar.
+  lasDolda() {
+    const w = typeof window !== 'undefined' ? window : {};
+    try { if (w.__redoDolda) return w.__redoDolda; return JSON.parse(localStorage.getItem('redo-dolda-notiser') || '[]'); }
+    catch (e) { return w.__redoDolda || []; }
+  }
+  sparaDolda(lista) {
+    const w = typeof window !== 'undefined' ? window : {};
+    w.__redoDolda = lista;
+    try { localStorage.setItem('redo-dolda-notiser', JSON.stringify(lista)); } catch (e) {}
+  }
+  dolj(notis) {
+    const lista = this.lasDolda().filter((n) => n.id !== notis.id);
+    this.sparaDolda([...lista, notis]);
+    this.setState({ doldaAndrad: Date.now() });
+  }
+  arDold(id) { return this.lasDolda().some((n) => n.id === id); }
+
   constructor(p) { super(p); this.sample = null; this.state = { img: null, example: false, busy: false, result: null, real: false }; }
   componentDidMount() {
     try { const c = window.claude; if (c && c.use) c.use('sample').then((s) => { if (s) this.sample = s; }).catch(() => {}); } catch (e) {}
@@ -114,6 +136,9 @@ class Component extends DCLogic {
     const r = s.result;
     const sev = r ? r.allvar : '';
     return {
+      // Den röda 112-rutan kan kryssas bort
+      visa112: !this.arDold('sarfoto-112'),
+      dolj112: () => this.dolj({ id: 'sarfoto-112', titel: 'Ring 112 vid livsfara', text: 'Vid medvetslöshet eller kraftig blödning.', sida: 'Sarfoto.dc.html', farg: '#c71f18' }),
       hasImg: !!s.img, img: s.img || '', isExample: !s.img && s.example, empty: !s.img && !s.example,
       busy: s.busy, hasResult: !!r,
       r: r ? { titel: r.titel, allvar: sev, steg: r.steg || [], sokVard: r.sokVard || '',

@@ -28,14 +28,37 @@ input::placeholder{color:#5d6675}
       <svg width="40" height="40" viewBox="0 0 64 64" role="img" aria-label="Skyddsrumssymbolen"><rect width="64" height="64" rx="12" fill="#f58220"></rect><path d="M32 12 L54 50 H10 Z" fill="#1d4f9c"></path></svg>
       <div>
         <div style="font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 1px; line-height: 1">REDO</div>
-        <div style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #4d5868; margin-top: 3px">KRIS &amp; BEREDSKAP</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; white-space: nowrap; color: #4d5868; margin-top: 3px">KRIS &amp; BEREDSKAP</div>
       </div>
     </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+    <button onClick="{{ notisToggle }}" aria-label="{{ notisLabel }}" aria-expanded="{{ notisOpen }}" style="position: relative; flex: none; width: 40px; height: 40px; border: 0; border-radius: 16px; background: {{ notisBg }}; color: #0b1f3a; display: grid; place-items: center; cursor: pointer; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2.2 2.2 0 0 0 4 0"></path></svg>
+      <sc-if value="{{ harDolda }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; border-radius: 10px; background: #f7934c; color: #0b1f3a; font-size: 12px; font-weight: 800; display: grid; place-items: center; padding: 0 5px; box-sizing: border-box; border: 2px solid #ffffff">{{ antalDolda }}</span></sc-if>
+    </button>
     <a href="Nightwatch.dc.html" style="display: flex; align-items: center; gap: 6px; height: 40px; border-radius: 16px; padding: 0 14px 0 10px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
       Nightwatch
     </a>
+    </div>
   </div>
+
+  <sc-if value="{{ notisOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 8px 16px 0; border-radius: 20px; background: #f6f2ec; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <strong style="font-size: 15px">Bortkryssade notiser</strong>
+        <button onClick="{{ notisToggle }}" aria-label="Stäng listan" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efeae2; color: #0b1f3a; display: grid; place-items: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <sc-if value="{{ ingaDolda }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #4d5868">Inga bortkryssade notiser. Kryssar du bort ett larm i en flik hamnar det här.</div></sc-if>
+      <sc-for list="{{ dolda }}" as="n" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 10px; border-radius: 16px; background: {{ n.farg }}; color: #ffffff; padding: 10px 12px">
+          <a href="{{ n.sida }}" style="flex: 1; min-width: 0; color: inherit; text-decoration: none; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">{{ n.titel }}</strong>{{ n.text }}</a>
+          <button onClick="{{ n.visa }}" style="flex: none; height: 32px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 16px; background: transparent; color: #ffffff; padding: 0 10px; font-size: 13px; font-weight: 600; cursor: pointer">Visa igen</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{ harDolda }}" hint-placeholder-val="{{ false }}"><button onClick="{{ visaAlla }}" style="height: 40px; border: 0; border-radius: 16px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Visa alla igen i flikarna</button></sc-if>
+    </div>
+  </sc-if>
 
   <sc-if value="{{ vmaOpen }}" hint-placeholder-val="{{ true }}">
   <div style="position: relative; margin: 8px 16px 0">
@@ -220,6 +243,29 @@ input::placeholder{color:#5d6675}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+  // Larmrutor som man har kryssat bort i andra flikar sparas i telefonen.
+  // Klockknappen bredvid Nightwatch visar dem och kan ta fram dem igen.
+  lasDolda() {
+    const w = typeof window !== 'undefined' ? window : {};
+    try { if (w.__redoDolda) return w.__redoDolda; return JSON.parse(localStorage.getItem('redo-dolda-notiser') || '[]'); }
+    catch (e) { return w.__redoDolda || []; }
+  }
+  sparaDolda(lista) {
+    const w = typeof window !== 'undefined' ? window : {};
+    w.__redoDolda = lista;
+    try { localStorage.setItem('redo-dolda-notiser', JSON.stringify(lista)); } catch (e) {}
+    this.setState({ doldaAndrad: Date.now() });
+  }
+  componentDidMount() {
+    // Kolla varannan sekund om något har kryssats bort i en annan flik
+    this.senast = JSON.stringify(this.lasDolda());
+    this.koll = setInterval(() => {
+      const nu = JSON.stringify(this.lasDolda());
+      if (nu !== this.senast) { this.senast = nu; this.setState({ doldaAndrad: Date.now() }); }
+    }, 2000);
+  }
+  componentWillUnmount() { clearInterval(this.koll); }
+
   constructor(p) {
     super(p);
     this.state = { base: 'standard', layers: { risk: true, strom: false, tack: false, evak: false }, panel: null, dl: 'idle', pct: 0, mode: 'kris', ai: 0, on: { shelter: true, water: true, med: true, meet: true, comms: true, threat: true }, sel: null, zoom: 7, cx: null, cy: null, dragging: false, ok: false, q: '', answer: null, routed: false };
@@ -390,7 +436,19 @@ class Component extends DCLogic {
     }
     const now = new Date();
     const hhmm = String(now.getHours()).padStart(2, '0') + '.' + String(now.getMinutes()).padStart(2, '0');
+    const dolda = this.lasDolda();
+    const antal = dolda.length + (s.vmaMin ? 1 : 0);
     return {
+      // Klockknappen och listan med bortkryssade notiser
+      notisOpen: !!s.notiser, notisBg: s.notiser ? '#e6dccb' : '#efeae2',
+      notisLabel: antal ? 'Notiser, ' + antal + ' bortkryssade' : 'Notiser',
+      notisToggle: () => this.setState({ notiser: !s.notiser }),
+      harDolda: antal > 0, ingaDolda: antal === 0, antalDolda: antal,
+      dolda: [
+        ...(s.vmaMin ? [{ titel: 'VMA', text: 'Meddelandet på kartan är ihopfällt.', sida: 'Main.dc.html', farg: crisis ? '#c71f18' : '#16a05a', visa: () => this.setState({ vmaMin: false }) }] : []),
+        ...dolda.map((n) => ({ ...n, visa: () => this.sparaDolda(this.lasDolda().filter((m) => m.id !== n.id)) }))
+      ],
+      visaAlla: () => { this.setState({ vmaMin: false, notiser: false }); this.sparaDolda([]); },
       isPrep: !crisis, isCrisis: crisis,
       prepBg: crisis ? 'transparent' : '#ffffff', prepFg: crisis ? '#4d5868' : '#0b1f3a',
       crisisBg: crisis ? '#d7261e' : 'transparent', crisisFg: crisis ? '#ffffff' : '#4d5868',

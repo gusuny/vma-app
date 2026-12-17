@@ -21,6 +21,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #8a8274;outline-offset:2p
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #000000; color: #cfc8bb; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
+  <div style="flex: none; padding: 8px 12px 0"><a href="Mer.dc.html" aria-label="Tillbaka till Mer" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; font-weight: 600; color: #8a8377; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mer</a></div>
+
   <sc-if value="{{ asleep }}" hint-placeholder-val="{{ false }}">
     <button onClick="{{ wake }}" aria-label="Visa läget" style="flex: 1; border: 0; background: #000000; color: #6e675c; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px">
       <span style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 64px; color: #4d473f; letter-spacing: -1px">{{ clock }}</span>
