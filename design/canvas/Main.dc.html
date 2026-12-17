@@ -103,13 +103,6 @@ input::placeholder{color:#5d6675}
             <button onClick="{{ n.visa }}" style="flex: none; height: 32px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 16px; background: transparent; color: #ffffff; padding: 0 10px; font-size: 13px; font-weight: 600; cursor: pointer">Visa igen</button>
           </div>
         </sc-for>
-        <div style="flex: none; font-size: 13px; font-weight: 700; color: #4d5868; margin-top: 4px">Tidigare idag</div>
-        <sc-for list="{{ tidigare }}" as="t" hint-placeholder-count="3">
-          <a href="{{ t.sida }}" style="flex: none; display: flex; gap: 10px; align-items: flex-start; border-radius: 16px; background: #ffffff; color: #0b1f3a; padding: 10px 12px; text-decoration: none; border-left: 4px solid {{ t.farg }}">
-            <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: #4d5868"><strong style="display: block; font-size: 14px; color: #0b1f3a">{{ t.titel }}</strong>{{ t.text }}</span>
-            <span style="flex: none; font-size: 12px; font-weight: 600; color: #4d5868">{{ t.tid }}</span>
-          </a>
-        </sc-for>
       </div>
       <sc-if value="{{ harDolda }}" hint-placeholder-val="{{ false }}"><button onClick="{{ visaAlla }}" style="height: 40px; border: 0; border-radius: 16px; background: #0b1f3a; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Visa alla igen</button></sc-if>
     </div>
@@ -485,7 +478,7 @@ class Component extends DCLogic {
     const now = new Date();
     const hhmm = String(now.getHours()).padStart(2, '0') + '.' + String(now.getMinutes()).padStart(2, '0');
     const dolda = this.lasDolda();
-    const antal = dolda.length + (s.vmaMin ? 1 : 0);
+    const antal = dolda.length + (s.vmaMin ? (crisis ? ALERTS.kris : ALERTS.prep).length : 0);
     return {
       // Nattläge (mörkt gränssnitt) slås på under Mer och sparas i telefonens minne
       tema: (() => { try { return localStorage.getItem('redo-tema') === 'mork' ? 'mork' : 'ljus'; } catch (e) { return 'ljus'; } })(),
@@ -497,17 +490,9 @@ class Component extends DCLogic {
       markeBg: s.vmaMin && crisis ? '#c71f18' : '#f7934c', markeFg: s.vmaMin && crisis ? '#ffffff' : '#0b1f3a',
       harDolda: antal > 0, ingaDolda: antal === 0, antalDolda: antal,
       dolda: [
-        ...(s.vmaMin ? [{ titel: 'VMA · ' + list[ai].t, text: list[ai].s, sida: 'Main.dc.html', farg: crisis ? '#c71f18' : '#16a05a', visa: () => this.setState({ vmaMin: false }) }] : []),
+        // Är VMA-rutan nerkryssad visas alla larmen här. "Visa igen" tar fram rutan med just det larmet.
+        ...(s.vmaMin ? list.map((l, k) => ({ titel: 'VMA · ' + l.t, text: l.s, sida: 'Main.dc.html', farg: crisis ? '#c71f18' : '#16a05a', visa: () => this.setState({ vmaMin: false, ai: k }) })) : []),
         ...dolda.map((n) => ({ ...n, visa: () => this.sparaDolda(this.lasDolda().filter((m) => m.id !== n.id)) }))
-      ],
-      // Exempel på tidigare notiser idag (simulerade), så att listan går att scrolla
-      tidigare: [
-        { titel: 'Drönaraktivitet över Gotland', text: 'Håll dig inomhus. Dela inte bilder eller positioner.', tid: '13.20', farg: '#c71f18', sida: 'Nyheter.dc.html' },
-        { titel: 'Strömavbrott på Södermalm', text: 'Spara batteri. Ladda telefonen när strömmen kommer tillbaka.', tid: '11.05', farg: '#e07b00', sida: 'Offline.dc.html' },
-        { titel: 'Nödvatten vid Hornstull', text: 'Tankbil kl. 12–18. Ta med egna dunkar.', tid: '10.30', farg: '#0b8fb0', sida: 'Main.dc.html' },
-        { titel: 'Ryktet om förgiftat kranvatten är falskt', text: 'Faktakoll: vattnet går att dricka.', tid: '09.40', farg: '#6b4bd6', sida: 'Nyheter.dc.html' },
-        { titel: 'Kollektivtrafiken går med begränsad trafik', text: 'Tunnelbanan stannar inte vid Slussen.', tid: '08.15', farg: '#12305a', sida: 'Nyheter.dc.html' },
-        { titel: 'Påminnelse: kontrollera hemberedskapen', text: 'Ni har vatten för 2 av 7 dagar.', tid: '07.00', farg: '#16a05a', sida: 'Forbered.dc.html' }
       ],
       visaAlla: () => { this.setState({ vmaMin: false, notiser: false }); this.sparaDolda([]); },
       isPrep: !crisis, isCrisis: crisis,
