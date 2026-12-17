@@ -72,13 +72,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+  // OK-status delas med OK-knappen i menyn ('redo-ok-tid' i telefonens minne)
+  okTid() { try { return localStorage.getItem('redo-ok-tid') || ''; } catch (e) { return ((typeof window !== 'undefined' && window.__redo) || {})['redo-ok-tid'] || ''; } }
+  sparaOk(tid) {
+    try { if (tid) localStorage.setItem('redo-ok-tid', tid); else localStorage.removeItem('redo-ok-tid'); }
+    catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo['redo-ok-tid'] = tid; } }
+    this.setState({ ver: Date.now() });
+  }
+
   constructor(p) { super(p); this.state = { ok: false, nudged: {} }; }
   renderVals() {
+    const tid = this.okTid(), ok = !!tid;
     const s = this.state;
     const P = [
       { id: 'a', name: 'Mamma', status: 'OK · i skydd 14.52', color: '#0e7a45' },
       { id: 'b', name: 'Johan', status: 'Har inte svarat', color: '#5d6675', canNudge: true },
-      { id: 'c', name: 'Lisa', status: 'Behöver hjälp · 1,2 km bort', color: '#b81e17', canNudge: true, help: true },
+      { id: 'c', name: 'Lisa', status: 'Inte OK · 14.49', color: '#b81e17', canNudge: true, help: true },
       { id: 'd', name: 'Pappa', status: 'OK · hemma i källaren 14.50', color: '#0e7a45' }
     ];
     const people = P.map(p => {
@@ -91,10 +100,10 @@ class Component extends DCLogic {
     return {
       people,
       summary: okCount + ' av ' + P.length + ' är OK',
-      okSent: s.ok, okIdle: !s.ok,
-      okBg: s.ok ? '#0e7a45' : '#16a05a', okRing: s.ok ? '#bfe8cf' : '#dff4e7',
-      okText: s.ok ? 'Skickat till familj (4) och vänner (8): ”Jag är OK, i Skyddsrum Katarina.”' : 'Tryck på OK så får familj och vänner veta att du är i skydd.',
-      toggleOk: () => this.setState({ ok: !s.ok })
+      okSent: ok, okIdle: !ok,
+      okBg: ok ? '#0e7a45' : '#16a05a', okRing: ok ? '#bfe8cf' : '#dff4e7',
+      okText: ok ? 'Skickat ' + tid + ' till familj (4) och vänner (8): ”Jag är OK, i Skyddsrum Katarina.”' : 'Tryck på OK så får familj och vänner veta att du är i skydd.',
+      toggleOk: () => { const d = new Date(); this.sparaOk(ok ? '' : d.getHours() + '.' + String(d.getMinutes()).padStart(2, '0')); }
     };
   }
 }

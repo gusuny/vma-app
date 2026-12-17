@@ -248,6 +248,8 @@ class Component extends DCLogic {
     this.setState({ doldaAndrad: Date.now() });
   }
   componentDidMount() {
+    // Flyglarm (krisläge) innebär risk för liv och hälsa: då ber OK-knappen i menyn användaren att trycka OK
+    if (this.state.mode === 'kris') { try { localStorage.setItem('redo-livsfara', 'Flyglarm – Stockholms län'); } catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo['redo-livsfara'] = 'Flyglarm – Stockholms län'; } } }
     // Kolla varannan sekund om något har kryssats bort i en annan flik
     this.senast = JSON.stringify(this.lasDolda());
     this.koll = setInterval(() => {

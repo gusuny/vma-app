@@ -79,6 +79,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffffff;outline-offset:3p
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+  // Flyglarm innebär risk för liv och hälsa: då ber OK-knappen i menyn användaren att trycka OK
+  componentDidMount() {
+    try { localStorage.setItem('redo-livsfara', 'Flyglarm – Stockholms län'); } catch (e) { if (typeof window !== 'undefined') { window.__redo = window.__redo || {}; window.__redo['redo-livsfara'] = 'Flyglarm – Stockholms län'; } }
+  }
+
   constructor(p) { super(p); this.state = { indoor: false }; }
   renderVals() {
     const i = this.state.indoor;
