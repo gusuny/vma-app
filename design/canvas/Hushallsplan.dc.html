@@ -165,8 +165,8 @@ class Component extends DCLogic {
     const key = s.which;
     const done = s.done[key] || {};
     const ICON = ['water', 'heat', 'med', 'food', 'radio', 'people', 'power', 'pet', 'cash'];
-    // Prioritet visas med nummer och en färgkant: mörkast = gör först.
-    const ACC = { 1: '#0b1f3a', 2: '#5d7aa3', 3: '#b8c4d6' };
+    // Prioritet visas med nummer och en färgkant: röd = gör först, orange = denna månad, grå = när ni har tid.
+    const ACC = { 1: '#d7261e', 2: '#c25e00', 3: '#6b7380' };
     const mk = (a) => {
       const d = !!done[a.id];
       const o = { title: a.title, why: a.why, done: d,
@@ -178,9 +178,9 @@ class Component extends DCLogic {
       return o;
     };
     const G = [
-      { pri: 1, title: 'Gör först', dot: '#0b1f3a', numFg: '#ffffff', prioLabel: 'Prioritet 1' },
-      { pri: 2, title: 'Gör den här månaden', dot: '#5d7aa3', numFg: '#ffffff', prioLabel: 'Prioritet 2' },
-      { pri: 3, title: 'När ni har tid', dot: '#b8c4d6', numFg: '#0b1f3a', prioLabel: 'Prioritet 3' }
+      { pri: 1, title: 'Gör först', dot: '#d7261e', numFg: '#ffffff', prioLabel: 'Prioritet 1' },
+      { pri: 2, title: 'Gör den här månaden', dot: '#c25e00', numFg: '#ffffff', prioLabel: 'Prioritet 2' },
+      { pri: 3, title: 'När ni har tid', dot: '#6b7380', numFg: '#ffffff', prioLabel: 'Prioritet 3' }
     ].map((g) => {
       const its = A.filter((a) => a.pri === g.pri);
       const n = its.filter((a) => done[a.id]).length;
