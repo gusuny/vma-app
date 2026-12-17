@@ -18,7 +18,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; color: #0b1f3a; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-  <div style="background: #e6f3ea; color: #123d24; padding: 20px 16px 16px; display: flex; gap: 16px; align-items: center">
+  <div style="background: #e6f3ea; padding: 8px 12px 0"><a href="Mer.dc.html" aria-label="Tillbaka till Mer" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; font-weight: 600; color: #123d24; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mer</a></div>
+  <div style="background: #e6f3ea; color: #123d24; padding: 6px 16px 16px; display: flex; gap: 16px; align-items: center">
     <div style="position: relative; flex: none; width: 76px; height: 76px; border-radius: 50%; background: conic-gradient(#16a05a {{ deg }}, #c8e3d1 0); display: grid; place-items: center">
       <div style="width: 58px; height: 58px; border-radius: 50%; background: #e6f3ea; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 20px">{{ pct }}</div>
     </div>
@@ -29,6 +30,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
   </div>
 
   <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="border: 1.5px solid #e7e1d7; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div>
+        <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Er egen beredskapsplan</h2>
+        <div style="font-size: 14px; line-height: 1.4; color: #4d5868; margin-top: 4px">Svara på några frågor om hushållet. Sedan anpassas råden efter er, och appen räknar hur många dagar förrådet räcker.</div>
+      </div>
+      <a href="Intervju.dc.html" style="height: 44px; border-radius: 16px; background: #0b1f3a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Starta intervjun · ca 10 min</a>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <a href="Hushallsplan.dc.html" style="height: 44px; border-radius: 16px; background: #efeae2; color: #0b1f3a; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Hushållsplan</a>
+        <a href="Forrad.dc.html" style="height: 44px; border-radius: 16px; background: #efeae2; color: #0b1f3a; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Fota förrådet</a>
+      </div>
+    </div>
+
     <div>
       <h2 style="margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Hemberedskap</h2>
       <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
