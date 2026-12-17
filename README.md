@@ -1,4 +1,4 @@
-# Skyddsrum – prototyp av en AI-stödd krisberedskapsapp
+# Redo (Kris & Beredskap) – prototyp av en AI-stödd krisberedskapsapp
 
 Skolprojekt. Prototypen ska vara klar **8 januari 2027**.
 
