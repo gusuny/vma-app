@@ -23,10 +23,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
       <a href="Mer.dc.html" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 15px; font-weight: 600; color: #0b1f3a; text-decoration: none">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Mer
       </a>
-      <button style="height: 34px; border: 1.5px solid #cfc8bc; border-radius: 4px; background: #ffffff; padding: 0 14px; font-size: 14px; font-weight: 600; color: #0b1f3a">Redigera</button>
+      <button style="height: 34px; border: 1.5px solid #cfc8bc; border-radius: 10px; background: #ffffff; padding: 0 14px; font-size: 14px; font-weight: 600; color: #0b1f3a">Redigera</button>
     </div>
 
-    <div style="background: #0b1f3a; color: #ffffff; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 20px rgba(20,48,111,.25)">
+    <div style="background: #0b1f3a; color: #ffffff; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 20px rgba(20,48,111,.25)">
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="flex: none; width: 56px; height: 56px; border-radius: 50%; background: #ffffff; color: #0b1f3a; display: grid; place-items: center; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 22px">KL</span>
         <div style="min-width: 0">
@@ -48,12 +48,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
       </div>
     </div>
 
-    <button onClick="{{ toggleLock }}" aria-pressed="{{ lockOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 6px; border: 0; background: #ffffff; color: #0b1f3a; text-align: left">
+    <button onClick="{{ toggleLock }}" aria-pressed="{{ lockOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 0; background: #ffffff; color: #0b1f3a; text-align: left">
       <span><span style="display: block; font-weight: 600; font-size: 15px">Visa på låsskärmen</span><span style="display: block; font-size: 13px; color: #4d5868">Räddningspersonal ser namn, anhörig och hälsa utan att låsa upp</span></span>
       <span style="flex: none; width: 48px; height: 28px; border-radius: 999px; background: {{ lockBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ lockKnob }}; width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span>
     </button>
 
-    <div style="background: #ffffff; border-radius: 6px; padding: 14px">
+    <div style="background: #ffffff; border-radius: 14px; padding: 14px">
       <h2 style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 19px">Får mitt OK</h2>
       <div style="font-size: 13px; color: #4d5868; margin: 2px 0 6px">Ett tryck på OK-knappen skickar direkt till dessa. Används också i Nödchatt.</div>
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
@@ -68,7 +68,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #12305a;outline-offset:2p
       <div style="font-size: 13px; color: #4d5868; margin-top: 8px">{{ countText }}</div>
     </div>
 
-    <button onClick="{{ toggleAi }}" aria-pressed="{{ aiOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 6px; border: 0; background: #ffffff; color: #0b1f3a; text-align: left">
+    <button onClick="{{ toggleAi }}" aria-pressed="{{ aiOn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 0; background: #ffffff; color: #0b1f3a; text-align: left">
       <span><span style="display: block; font-weight: 600; font-size: 15px">Assistenten får använda kortet</span><span style="display: block; font-size: 13px; color: #4d5868">Då kan den ge råd anpassade efter ditt hushåll</span></span>
       <span style="flex: none; width: 48px; height: 28px; border-radius: 999px; background: {{ aiBg }}; position: relative"><span style="position: absolute; top: 3px; left: {{ aiKnob }}; width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span>
     </button>

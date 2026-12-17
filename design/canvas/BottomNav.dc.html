@@ -15,9 +15,9 @@ body{margin:0}
 </helmet>
 <nav aria-label="Huvudmeny" style="position: relative; width: 390px; height: 88px; box-sizing: border-box; background: #ffffff; border-top: 1px solid #e6e7ea; font-family: Inter, system-ui, sans-serif; color: #0b1f3a; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding: 0 6px 14px">
   <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; align-items: center; gap: 10px; background: #0e5a36; color: #ffffff; border-radius: 6px; padding: 10px 12px; box-shadow: 0 6px 16px rgba(0,0,0,.25)">
+    <div role="status" style="position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; align-items: center; gap: 10px; background: #0e5a36; color: #ffffff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 16px rgba(0,0,0,.25)">
       <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.35"><strong style="display: block; font-size: 14px">Ditt OK är skickat</strong>Till Eva (mamma) ★, familjen (4) och vänner (8), enligt Mitt kort</span>
-      <button onClick="{{ undo }}" style="flex: none; height: 32px; border: 1.5px solid #9fd3b2; border-radius: 4px; background: transparent; color: #ffffff; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer">Ångra</button>
+      <button onClick="{{ undo }}" style="flex: none; height: 32px; border: 1.5px solid #9fd3b2; border-radius: 10px; background: transparent; color: #ffffff; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer">Ångra</button>
     </div>
   </sc-if>
   <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; justify-content: flex-end; text-decoration: none; font-size: 12px; font-weight: 600; color: {{ cKarta }}">
